@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { BotConfig, BotCommand, WelcomeConfig, TicketConfig, StaffAppConfig, SecurityConfig, RulesConfig, LeaveResignationConfig } from "../types";
 import { 
-  Globe, Cpu, Play, Square, Key, Shield, Info, ExternalLink, 
-  Trash2, RefreshCw, Server, MessageSquare, AlertCircle, HelpCircle, CheckCircle, Copy, Check, ChevronLeft, ChevronRight, BookOpen
+  Globe, Cpu, Play, Square, Key, ExternalLink, 
+  Trash2, RefreshCw, Server, AlertCircle, CheckCircle, Copy, Check, ChevronLeft, BookOpen
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -222,15 +222,15 @@ export default function LiveHost({
     if (!err) return "";
     const lower = err.toLowerCase();
     if (lower.includes("401") || lower.includes("token") || lower.includes("invalid token") || lower.includes("unauthorized") || lower.includes("incorrect")) {
-      return "🔑 الرمز السري للبوت غير صحيح: من الممكن أن يكون التوكن المدخل منتهي الصلاحية أو تم تغيير كلمة مروره. يرجى العودة للخطوة 1، والدخول لبوابة ديسكورد والنقر على 'Reset Token' لنسخ التوكن السري الصحيح بالكامل متبوعاً بلصقه هنا.";
+      return "الرمز السري للبوت غير صحيح: من الممكن أن يكون التوكن المدخل منتهي الصلاحية أو تم تغيير كلمة مروره. يرجى العودة للخطوة 1، والدخول لبوابة ديسكورد والنقر على 'Reset Token' لنسخ التوكن السري الصحيح بالكامل متبوعاً بلصقه هنا.";
     }
     if (lower.includes("client_id") || lower.includes("application_id") || lower.includes("match")) {
-      return "🆔 أيدي العميل (Client ID) غير مطابق: معرف التطبيق المدخل لا يتبع التوكن السري للبوت. تأكد من جلب رقم الـ Application ID الصحيح من حقل OAuth2 في بوابة مطوري ديسكورد.";
+      return "أيدي العميل (Client ID) غير مطابق: معرف التطبيق المدخل لا يتبع التوكن السري للبوت. تأكد من جلب رقم الـ Application ID الصحيح من حقل OAuth2 في بوابة مطوري ديسكورد.";
     }
     if (lower.includes("intent") || lower.includes("privileged") || lower.includes("disallowed")) {
-      return "🛡️ مشكلة بتفعيل خيارات الـ Intents: يمتنع ديسكورد عن بدء تشغيل البوت لتفعيل البنود المتقدمة. اذهب لبوابة مطوري ديسكورد (تبويب Bot ثم الخيارات الثلاث تحت Privileged Gateway Intents: Presence, Server Members, Message Content) وفَعّلها جميعاً ثم أعد التشغيل.";
+      return "مشكلة بتفعيل خيارات الـ Intents: يمتنع ديسكورد عن بدء تشغيل البوت لتفعيل البنود المتقدمة. اذهب لبوابة مطوري ديسكورد (تبويب Bot ثم الخيارات الثلاث تحت Privileged Gateway Intents: Presence, Server Members, Message Content) وفَعّلها جميعاً ثم أعد التشغيل.";
     }
-    return `⚠️ حدث خلاف تقني بالشبكة: ${err}. يرجى التحقق من اتصالك وإعادة تشغيل البث السحابي مرة أخرى.`;
+    return `حدث خلاف تقني بالشبكة: ${err}. يرجى التحقق من اتصالك وإعادة تشغيل البث السحابي مرة أخرى.`;
   };
 
   const handleCopyText = (text: string, type: "token" | "clientId" | "invite") => {
@@ -262,7 +262,7 @@ export default function LiveHost({
             <div className="flex items-center gap-2.5 justify-start">
               <Globe className="w-5 h-5 text-indigo-400" />
               <h2 className="text-md font-extrabold text-slate-100 flex items-center gap-2">
-                🌐 الاستضافة السحابية المباشرة (MJK Cloud Hosting Engine)
+                 الاستضافة السحابية المباشرة (MJK Cloud Hosting Engine)
               </h2>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-2xl font-medium">
@@ -274,7 +274,7 @@ export default function LiveHost({
             className="flex items-center gap-1.5 px-4.5 py-2.5 bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-bold transition cursor-pointer select-none shrink-0"
           >
             <BookOpen className="w-4 h-4 text-indigo-400" />
-            <span>عرض دليل المبتدئين 📖</span>
+            <span>عرض دليل المبتدئين </span>
           </button>
         </div>
       </div>
@@ -290,7 +290,7 @@ export default function LiveHost({
               <div className="flex items-center gap-2">
                 <Key className="w-4 h-4 text-indigo-400" />
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-                  ⚡ معالج الضبط السحابي الموحد
+                   معالج الضبط السحابي الموحد
                 </span>
               </div>
               
@@ -315,9 +315,9 @@ export default function LiveHost({
             {/* Responsive Sequential Step Tracker (Step Indicators) */}
             <div className="flex items-center gap-2 select-none" style={{ direction: "rtl" }}>
               {[
-                { step: 1, label: "1. رموز الاتصال 🔑" },
-                { step: 2, label: "2. الميزات ⚙️" },
-                { step: 3, label: "3. البث المباشر ⚡" }
+                { step: 1, label: "1. رموز الاتصال" },
+                { step: 2, label: "2. الميزات" },
+                { step: 3, label: "3. البث المباشر" }
               ].map((item) => (
                 <button
                   key={item.step}
@@ -340,7 +340,7 @@ export default function LiveHost({
               {wizardStep === 1 && (
                 <div className="space-y-4 animate-fade-in text-right" style={{ direction: "rtl" }}>
                   <div className="p-3.5 bg-[#06080a] border border-slate-900 rounded-xl space-y-1">
-                    <span className="text-slate-200 text-xs font-bold block">مرحباً بك في مرحلة الربط الأولى! 👋</span>
+                    <span className="text-slate-200 text-xs font-bold block">مرحباً بك في مرحلة الربط الأولى! </span>
                     <p className="text-slate-450 text-[10px] leading-relaxed">
                       نحتاج أولاً إلى ربط المنظومة بتطبيق ديسكورد الفريد الخاص بك ليتسنى له التكلم والتفاعل وسماع أوامر لوحتك بشكل حي.
                     </p>
@@ -409,7 +409,7 @@ export default function LiveHost({
                     onClick={() => setWizardStep(2)}
                     className="w-full mt-3 flex items-center justify-center gap-1 px-4 py-2 bg-slate-900 border border-indigo-950 hover:bg-slate-850 text-indigo-300 rounded-lg text-xs font-bold transition cursor-pointer"
                   >
-                    <span>أكمل الخطوة الثانية لتدشين الميزات ⚙️</span>
+                    <span>أكمل الخطوة الثانية لتدشين الميزات </span>
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                 </div>
@@ -419,7 +419,7 @@ export default function LiveHost({
               {wizardStep === 2 && (
                 <div className="space-y-4 animate-fade-in text-right" style={{ direction: "rtl" }}>
                   <div className="p-3 bg-[#06080a] border border-slate-900 rounded-xl">
-                    <span className="text-slate-200 text-xs font-bold block">مراجعة ميزات البوت المبرمجة ⚙️</span>
+                    <span className="text-slate-200 text-xs font-bold block">مراجعة ميزات البوت المبرمجة </span>
                     <p className="text-slate-450 text-[10px] leading-relaxed mt-0.5">
                       تأكد من تفعيل البوتات الإدارية الذكية التي برمجتها باللوحة قبل بثه حياً في السيرفر.
                     </p>
@@ -427,28 +427,28 @@ export default function LiveHost({
 
                   <div className="grid grid-cols-2 gap-2.5 font-sans">
                     <div className="p-2 bg-slate-950/50 border border-slate-900 rounded-lg flex items-center justify-between text-[11px]">
-                      <span className="text-slate-300">👋 الترحيب الفوري</span>
+                      <span className="text-slate-300"> الترحيب الفوري</span>
                       <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${welcome.enabled ? "bg-emerald-950 text-emerald-400" : "bg-slate-900 text-slate-500"}`}>
                         {welcome.enabled ? "نشط" : "غير مفعّل"}
                       </span>
                     </div>
 
                     <div className="p-2 bg-slate-950/50 border border-slate-900 rounded-lg flex items-center justify-between text-[11px]">
-                      <span className="text-slate-300">🎫 بوت التذاكر والدعم</span>
+                      <span className="text-slate-300"> بوت التذاكر والدعم</span>
                       <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${ticket.enabled ? "bg-emerald-950 text-emerald-400" : "bg-slate-900 text-slate-500"}`}>
                         {ticket.enabled ? "نشط" : "غير مفعّل"}
                       </span>
                     </div>
 
                     <div className="p-2 bg-slate-950/50 border border-slate-900 rounded-lg flex items-center justify-between text-[11px]">
-                      <span className="text-slate-300">🛡️ التوظيف واستقبال الإدارة</span>
+                      <span className="text-slate-300"> التوظيف واستقبال الإدارة</span>
                       <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${staffApp.enabled ? "bg-emerald-950 text-emerald-400" : "bg-slate-900 text-slate-500"}`}>
                         {staffApp.enabled ? "نشط" : "غير مفعّل"}
                       </span>
                     </div>
 
                     <div className="p-2 bg-slate-950/50 border border-slate-900 rounded-lg flex items-center justify-between text-[11px]">
-                      <span className="text-slate-300">🛡️ نظام الحماية</span>
+                      <span className="text-slate-300"> نظام الحماية</span>
                       <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${security.enabled ? "bg-[#E74C3C]/20 text-red-400" : "bg-slate-900 text-slate-500"}`}>
                         {security.enabled ? "نشط" : "غير مفعّل"}
                       </span>
@@ -470,7 +470,7 @@ export default function LiveHost({
                       onClick={() => setWizardStep(3)}
                       className="flex-1 py-2 bg-[#06080a] border border-indigo-950 hover:bg-indigo-950/20 text-indigo-300 rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1"
                     >
-                      <span>تشغيل واستضافة ⚡</span>
+                      <span>تشغيل واستضافة </span>
                       <ChevronLeft className="w-4 h-4" />
                     </button>
                   </div>
@@ -481,7 +481,7 @@ export default function LiveHost({
               {wizardStep === 3 && (
                 <div className="space-y-4 animate-fade-in text-right" style={{ direction: "rtl" }}>
                   <div className="p-3 bg-[#06080a] border border-slate-900 rounded-xl space-y-1">
-                    <span className="text-slate-200 text-xs font-bold block">مستعد للبث في خوادمنا 🚀</span>
+                    <span className="text-slate-200 text-xs font-bold block">مستعد للبث في خوادمنا </span>
                     <p className="text-slate-450 text-[10px] leading-relaxed">
                       التوكن مأمن ومحفوظ. هل أنت حائل لبث البوت؟ انقر على زر البث الأخضر بالأسفل لتشغيل البوت بضغطة زر.
                     </p>
@@ -497,7 +497,7 @@ export default function LiveHost({
                         className="w-full bg-red-650 hover:bg-red-750 text-white font-black rounded-xl text-xs py-2.5 flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-red-600/10 disabled:opacity-50"
                       >
                         <Square className="w-4 h-4 fill-white" />
-                        <span>🛑 إيقاف استضافة البوت | Stop Live Host</span>
+                        <span> إيقاف استضافة البوت | Stop Live Host</span>
                       </button>
                     ) : (
                       <button
@@ -509,12 +509,12 @@ export default function LiveHost({
                         {statusState.status === "logging_in" ? (
                           <>
                             <RefreshCw className="w-4 h-4 animate-spin" />
-                            <span>🔄 جاري الاستجابة والاتصال بديسكورد...</span>
+                            <span> جاري الاستجابة والاتصال بديسكورد...</span>
                           </>
                         ) : (
                           <>
                             <Play className="w-4 h-4 fill-white animate-pulse" />
-                            <span>⚡ تشغيل وبث البوت الآن حياً</span>
+                            <span> تشغيل وبث البوت الآن حياً</span>
                           </>
                         )}
                       </button>
@@ -555,7 +555,7 @@ export default function LiveHost({
                       referrerPolicy="no-referrer"
                     />
                   ) : (
-                    <span>🤖</span>
+                    <span></span>
                   )}
                   {/* Pulse active status dot based on status */}
                   <span className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-[#0d1017] flex items-center justify-center ${
@@ -571,13 +571,13 @@ export default function LiveHost({
                   </h3>
                   <div className="text-[10px] text-slate-400 font-sans">
                     {statusState.status === "online" ? (
-                      <span className="text-emerald-400 font-bold block">🟢 البوت متصل بالخادم ويعمل الآن بنجاح</span>
+                      <span className="text-emerald-400 font-bold block"> البوت متصل بالخادم ويعمل الآن بنجاح</span>
                     ) : statusState.status === "logging_in" ? (
-                      <span className="text-amber-400 font-bold block animate-pulse">🔄 جاري التحقق وتسجيل الدخول...</span>
+                      <span className="text-amber-400 font-bold block animate-pulse"> جاري التحقق وتسجيل الدخول...</span>
                     ) : statusState.status === "error" ? (
-                      <span className="text-rose-400 font-bold block">❌ فشل تسجيل الدخول للبوت (خطأ في الاتصال)</span>
+                      <span className="text-rose-400 font-bold block"> فشل تسجيل الدخول للبوت (خطأ في الاتصال)</span>
                     ) : (
-                      <span className="block text-slate-400">🔴 الاستضافة متوقفة حالياً (البوت غير نشط)</span>
+                      <span className="block text-slate-400"> الاستضافة متوقفة حالياً (البوت غير نشط)</span>
                     )}
                   </div>
                 </div>
@@ -657,7 +657,7 @@ export default function LiveHost({
               <div className="flex items-center gap-1.5">
                 <Server className="w-3.5 h-3.5 text-indigo-400" />
                 <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider font-mono">
-                  📟 مراقب المعالجة والمحاكاة الفوري (Host Logs Stream)
+                   مراقب المعالجة والمحاكاة الفوري (Host Logs Stream)
                 </span>
               </div>
               <button
@@ -728,14 +728,14 @@ export default function LiveHost({
                 <div className="flex items-center gap-2 text-indigo-400">
                   <BookOpen className="w-5 h-5" />
                   <h3 className="text-sm font-extrabold text-slate-100 font-sans">
-                    📖 دليل الربط السري السريع مع ديسكورد (Discord Application Guide)
+                     دليل الربط السري السريع مع ديسكورد (Discord Application Guide)
                   </h3>
                 </div>
                 <button
                   onClick={() => setShowGuideModal(false)}
                   className="text-xs text-slate-500 hover:text-slate-350 cursor-pointer text-right p-1"
                 >
-                  [ إغلاق الدليل ✕ ]
+                  [ إغلاق الدليل  ]
                 </button>
               </div>
 
@@ -782,7 +782,7 @@ export default function LiveHost({
                       <p className="text-slate-400 mt-1 leading-normal">
                         في نفس صفحة <strong>Bot</strong> ببوابة المطورين، انزل لأسفل وافرد قسم <strong>Privileged Gateway Intents</strong>. قم بتفعيل الخيارات الثلاثة بالكامل ليتمكن بوت MJK من التفاعل:
                         <br />
-                        • ✅ Presence Intent &nbsp;&nbsp;&nbsp;&nbsp; • ✅ Server Members Intent &nbsp;&nbsp;&nbsp;&nbsp; • ✅ Message Content Intent
+                        •  Presence Intent &nbsp;&nbsp;&nbsp;&nbsp; •  Server Members Intent &nbsp;&nbsp;&nbsp;&nbsp; •  Message Content Intent
                       </p>
                     </div>
                   </div>
@@ -797,7 +797,7 @@ export default function LiveHost({
                   className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-550 text-white font-black rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md shadow-indigo-650/10 shrink-0"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  <span>زيارة بوابة مطوري ديسكورد ↗️</span>
+                  <span>زيارة بوابة مطوري ديسكورد </span>
                 </a>
                 <button
                   onClick={() => setShowGuideModal(false)}

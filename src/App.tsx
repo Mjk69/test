@@ -1,28 +1,29 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import { BotConfig, BotCommand, Channel, Member, ServerLog, WelcomeConfig, TicketConfig, StaffAppConfig, SecurityConfig, RulesConfig, LeaveResignationConfig, SuggestionConfig, ReportConfig, WarningConfig, AutoResponseConfig, GiveawayConfig, LevelConfig, ReactionRolesConfig, VoiceStatsConfig } from "./types";
-import { Sparkles, Bot, Terminal, Download, Settings, RefreshCw, Layers, ShieldCheck, Globe, Database, Plus, Trash2, Save, Heart, Eye, EyeOff, ExternalLink } from "lucide-react";
-import CommandStudio from "./components/CommandStudio";
-import BotDashboard from "./components/BotDashboard";
-import CodeExporter from "./components/CodeExporter";
-import AdvancedModules from "./components/AdvancedModules";
-import LiveHost from "./components/LiveHost";
+import { Sparkles, Bot, Terminal, Download, Settings, RefreshCw, ShieldCheck, Globe, Database, Plus, Trash2, Heart, Eye, EyeOff, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
+const CommandStudio = lazy(() => import("./components/CommandStudio"));
+const BotDashboard = lazy(() => import("./components/BotDashboard"));
+const CodeExporter = lazy(() => import("./components/CodeExporter"));
+const AdvancedModules = lazy(() => import("./components/AdvancedModules"));
+const LiveHost = lazy(() => import("./components/LiveHost"));
+
 export const SYSTEM_MODULES_LIST = [
-  { id: "welcome", label: "👋 بوت الترحيب" },
-  { id: "ticket", label: "🎫 بوت الدعم والتذاكر" },
-  { id: "staff", label: "🛡️ بوت التوظيف والإشراف" },
-  { id: "security", label: "🛡️ نظام الحماية (Guard)" },
-  { id: "suggestions", label: "💡 بوت الاقتراحات" },
-  { id: "reports", label: "🚨 الشكاوى والبلاغات" },
-  { id: "warnings", label: "🔨 نظام التحذيرات" },
-  { id: "auto-responses", label: "💬 الردود التلقائية" },
-  { id: "giveaways", label: "🎁 قيف اواي والفعاليات" },
-  { id: "rules-bot", label: "⚖️ بوت القوانين" },
-  { id: "leave-resignation", label: "🌴 الإجازات والاستقالات" },
-  { id: "levels", label: "🏆 المستويات والخبرة" },
-  { id: "reaction-roles", label: "🎭 رتب التفاعل الذاتي" },
-  { id: "voice-stats", label: "📊 قنوات الإحصائيات" }
+  { id: "welcome", label: "بوت الترحيب" },
+  { id: "ticket", label: "بوت الدعم والتذاكر" },
+  { id: "staff", label: "بوت التوظيف والإشراف" },
+  { id: "security", label: "نظام الحماية (Guard)" },
+  { id: "suggestions", label: "بوت الاقتراحات" },
+  { id: "reports", label: "الشكاوى والبلاغات" },
+  { id: "warnings", label: "نظام التحذيرات" },
+  { id: "auto-responses", label: "الردود التلقائية" },
+  { id: "giveaways", label: "قيف اواي والفعاليات" },
+  { id: "rules-bot", label: "بوت القوانين" },
+  { id: "leave-resignation", label: "الإجازات والاستقالات" },
+  { id: "levels", label: "المستويات والخبرة" },
+  { id: "reaction-roles", label: "رتب التفاعل الذاتي" },
+  { id: "voice-stats", label: "قنوات الإحصائيات" }
 ];
 
 export default function App() {
@@ -271,7 +272,7 @@ export default function App() {
   // 1. Core Bot Config Profiles State
   const [config, setConfig] = useState<BotConfig>({
     name: "SystemAI",
-    avatar: "🤖",
+    avatar: "",
     status: "online",
     customStatus: "Developing amazing things!",
     activityType: "PLAYING",
@@ -284,44 +285,44 @@ export default function App() {
   const [welcome, setWelcome] = useState<WelcomeConfig>({
     enabled: true,
     bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
-    avatarEmoji: "👑",
-    welcomeTitle: "A Wild {username} Appeared! ✨",
-    welcomeMessage: "Welcome {user} to our community server! We are thrilled to have your profile added here. 🚀 Check `#bot-testing` to start.",
+    avatarEmoji: "",
+    welcomeTitle: "A Wild {username} Appeared!",
+    welcomeMessage: "Welcome {user} to our community server! We are thrilled to have your profile added here. Check `#bot-testing` to start.",
     channelId: "chan-1",
-    botName: "WelcomeBot 👋",
-    botAvatar: "✨",
+    botName: "WelcomeBot",
+    botAvatar: "",
     dmGreeting: true,
-    dmMessage: "🎉 Hey {username}, glad you landed in our server! Be sure to read the rules and introduce yourself."
+    dmMessage: "Hey {username}, glad you landed in our server! Be sure to read the rules and introduce yourself."
   });
 
   const [ticket, setTicket] = useState<TicketConfig>({
     enabled: true,
-    panelTitle: "🎫 نظام فتح التذاكر (Support Ticket Portal)",
+    panelTitle: "نظام فتح التذاكر (Support Ticket Portal)",
     panelDescription: "قوانين التذاكر:\n• الاحترام واجب وعدم التهجم في التكت.\n• يمنع النقاش معاً.\n• في حال قمت بفتح تكت أدخل بالموضوع مباشرة.\n• يمنع السب والشتم والإهانة.\n\nملاحظة:\nيجب عليك تعبئة البيانات قبل فتح التذكرة بشكل كامل، وخلاف ذلك يحق للإدارة إغلاق التذكرة مباشرة.",
-    buttonLabel: "فتح تذكرة | Open Ticket 📩",
-    welcomeMessage: "مرحباً بك في تذكرة الدعم الخاصة بك! سيتواصل معك أحد المسؤولين قريباً.\nلإغلاق التذكرة، اضغط على **إغلاق التذكرة 🔒**",
-    botName: "SupportBot 🎫",
-    botAvatar: "🛡️",
+    buttonLabel: "فتح تذكرة | Open Ticket",
+    welcomeMessage: "مرحباً بك في تذكرة الدعم الخاصة بك! سيتواصل معك أحد المسؤولين قريباً.\nلإغلاق التذكرة، اضغط على **إغلاق التذكرة **",
+    botName: "SupportBot",
+    botAvatar: "",
     showFeedbackOnClose: true,
-    ticketCategoryName: "💼 • تذاكر الدعم المفتوحة",
+    ticketCategoryName: "• تذاكر الدعم المفتوحة",
     activeTickets: [],
     bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fe2?w=1200&auto=format&fit=crop&q=80",
     ticketTypes: [
       {
         id: "type-inquiry",
         name: "استفسار وعام (Inquiries)",
-        emoji: "💬",
+        emoji: "",
         description: "للاستفسارات العامة والمساعدة والأسئلة الخاصة بالسيرفر",
         welcomeMessage: "مرحباً بك في تكنك الاستفسارات! يرجى توضيح سؤالك بالتفصيل، وسيجيبك الدعم الفني قريباً.",
-        ticketCategoryName: "💬 • استفسارات عامة"
+        ticketCategoryName: "• استفسارات عامة"
       },
       {
         id: "type-complaint",
         name: "شات شكاوى وبلاغات (Complaints)",
-        emoji: "⚠️",
+        emoji: "",
         description: "لتقديم شكوى ضد لاعب أو إبلاغ عن مشكلة فنية أو سلوكية",
         welcomeMessage: "مرحباً بك في تذكرة الشكاوى والبلاغات! يرجى تقديم تفاصيل الشكوى مع الإثباتات لتتم معالجتها سريعاً.",
-        ticketCategoryName: "⚠️ • شكاوى وبلاغات"
+        ticketCategoryName: "• شكاوى وبلاغات"
       }
     ]
   });
@@ -333,9 +334,9 @@ export default function App() {
       "لماذا تريد الانضمام لطاقمنا الإداري؟ (Why should we choose you?)",
       "ما هي الخبرات التي تمتلكها في إدارة السيرفرات? (What experiences do you have?)"
     ],
-    botName: "RecruiterBot 🛡️",
-    botAvatar: "💼",
-    autoMessageOnApprove: "🎉 تهانينا {user}! تم قبول طلب انضمامك لطاقم الإدارة بعد المراجعة الشاملة لخبراتك وسيرتك الإدارية المميزة. يرجى التواصل مع الإدارة العليا لترتيب مقابلة الترقية والتدريب الفوري. بالتوفيق لك!",
+    botName: "RecruiterBot",
+    botAvatar: "",
+    autoMessageOnApprove: "تهانينا {user}! تم قبول طلب انضمامك لطاقم الإدارة بعد المراجعة الشاملة لخبراتك وسيرتك الإدارية المميزة. يرجى التواصل مع الإدارة العليا لترتيب مقابلة الترقية والتدريب الفوري. بالتوفيق لك!",
     autoMessageOnReject: "مرحباً {user}. نشكرك جزيل الشكر على اهتمامك ووقتك في تقديم طلب الإشراف. للأسف، بعد مراجعة دقيقة لطلبك، لم نتمكن من قبول الطلب في الوقت الحالي. ندعوك للمشاركة بنشاط والتقديم مجدداً في المراحل القادمة. أطيب التمنيات!",
     approvedRoleId: "123456789012345678",
     bannerUrl: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&auto=format&fit=crop&q=80",
@@ -343,7 +344,7 @@ export default function App() {
       {
         id: "sub-1",
         username: "DiscordGamer",
-        avatar: "🎮",
+        avatar: "",
         answers: [
           { question: "كم عمرك؟ (What is your age?)", answer: "19 years old" },
           { question: "لماذا تريد الانضمام لطاقمنا الإداري? (Why should we choose you?)", answer: "I love helping people and keeping the community friendly and clean!" },
@@ -357,14 +358,14 @@ export default function App() {
 
   const [rulesBot, setRulesBot] = useState<RulesConfig>({
     enabled: true,
-    botName: "LawyerBot 📜",
-    botAvatar: "⚖️",
+    botName: "LawyerBot",
+    botAvatar: "",
     bannerUrl: "https://images.unsplash.com/photo-1453733190148-c44698c265a8?w=1200&auto=format&fit=crop&q=80",
     categories: [
       {
         id: "cat-general",
-        name: "القوانين العامة 📜",
-        icon: "🛡️",
+        name: "القوانين العامة",
+        icon: "",
         rules: [
           "احترام جميع الأعضاء في السيرفر وعدم الإساءة لأي شخص بالقول أو المنشن.",
           "يمنع منعاً باتاً نشر محتوى خارج عن الذوق العام أو الصور الفاضحة والمخلة بالآداب.",
@@ -373,8 +374,8 @@ export default function App() {
       },
       {
         id: "cat-chat",
-        name: "قوانين الدردشة 💬",
-        icon: "💬",
+        name: "قوانين الدردشة",
+        icon: "",
         rules: [
           "يمنع السبام أو التكرار العالي للرسائل وتخريب متعة الشات العام.",
           "منشن الإدارة بدون داعي قد يعرضك للعقوبة، استخدم التكت أو تواصل بأدب."
@@ -382,8 +383,8 @@ export default function App() {
       },
       {
         id: "cat-staff",
-        name: "قوانين الإشراف 👔",
-        icon: "👔",
+        name: "قوانين الإشراف",
+        icon: "",
         rules: [
           "يُمنع على المشرف استخدام صلاحيات السجن أو الميوت كأداة شخصية بل لتطبيق القانون فقط.",
           "يجب على كل إداري توثيق جميع الإجراءات في الشات المخصص للوجوهات فوراً.",
@@ -395,8 +396,8 @@ export default function App() {
 
   const [leaveConfig, setLeaveConfig] = useState<LeaveResignationConfig>({
     enabled: true,
-    botName: "OfficeBot 📁",
-    botAvatar: "📇",
+    botName: "OfficeBot",
+    botAvatar: "",
     bannerUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80",
     leaveRoleId: "987654321098765432",
     resignationRemoveRoleIds: "111111111111111111, 222222222222222222",
@@ -404,7 +405,7 @@ export default function App() {
       {
         id: "req-1",
         username: "DiscordGamer",
-        avatar: "🎮",
+        avatar: "",
         type: "leave",
         reason: "أرغب بطلب إجازة قصيرة لمدة 10 أيام ابتداءً من الغد لدواعي الامتحانات الدراسية والمهام الشاقة.",
         status: "pending",
@@ -415,12 +416,12 @@ export default function App() {
 
   const [security, setSecurity] = useState<SecurityConfig>({
     enabled: true,
-    botName: "GuardBot 🛡️",
-    botAvatar: "⚡",
+    botName: "GuardBot",
+    botAvatar: "",
     verificationEnabled: true,
     verificationChannelId: "chan-1",
-    verificationButtonLabel: "تفعيل الحساب (Verify Profile) ✅",
-    verificationSuccessMessage: "تهانينا! لقد رصد نظام الحماية هويتك البشرية وتم منحك رتبة العضو وتفعيل الحساب بنجاح. 🔓",
+    verificationButtonLabel: "تفعيل الحساب (Verify Profile)",
+    verificationSuccessMessage: "تهانينا! لقد رصد نظام الحماية هويتك البشرية وتم منحك رتبة العضو وتفعيل الحساب بنجاح.",
     spamProtectionEnabled: true,
     maxMessagesPerMinute: 6,
     wordFilterEnabled: true,
@@ -434,8 +435,8 @@ export default function App() {
 
   const [suggestion, setSuggestion] = useState<SuggestionConfig>({
     enabled: true,
-    botName: "SuggestBot 💡",
-    botAvatar: "💡",
+    botName: "SuggestBot",
+    botAvatar: "",
     channelId: "chan-suggestions",
     autoReact: true,
     anonymous: false,
@@ -444,7 +445,7 @@ export default function App() {
       {
         id: "sug-1",
         username: "papy615",
-        avatar: "🎮",
+        avatar: "",
         content: "اقترح إضافة روم خاص للفعاليات والمسابقات الأسبوعية لزيادة تفاعل الأعضاء في السيرفر وتوزيع الجوائز.",
         status: "pending",
         timestamp: "Today at 08:31 AM",
@@ -457,8 +458,8 @@ export default function App() {
 
   const [report, setReport] = useState<ReportConfig>({
     enabled: true,
-    botName: "ReportBot ⚠️",
-    botAvatar: "⚠️",
+    botName: "ReportBot",
+    botAvatar: "",
     logsChannelId: "chan-staff-logs",
     bannerUrl: "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?w=1200&auto=format&fit=crop&q=80",
     reportsList: [
@@ -476,8 +477,8 @@ export default function App() {
 
   const [warning, setWarning] = useState<WarningConfig>({
     enabled: true,
-    botName: "PunishBot 🔨",
-    botAvatar: "🔨",
+    botName: "PunishBot",
+    botAvatar: "",
     maxWarningsBeforeBan: 3,
     bannerUrl: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80",
     warningsList: [
@@ -493,19 +494,19 @@ export default function App() {
 
   const [autoResponse, setAutoResponse] = useState<AutoResponseConfig>({
     enabled: true,
-    botName: "ResponderBot 💬",
-    botAvatar: "🤖",
+    botName: "ResponderBot",
+    botAvatar: "",
     responses: [
       {
         id: "ar-1",
         trigger: "السلام عليكم",
-        response: "وعليكم السلام ورحمة الله وبركاته يا هلا بك نورت السيرفر! ❤️👋",
+        response: "وعليكم السلام ورحمة الله وبركاته يا هلا بك نورت السيرفر!",
         matchType: "contains"
       },
       {
         id: "ar-2",
         trigger: "كيف افعل حسابي",
-        response: "أهلاً بك! يمكنك تفعيل حسابك من خلال الذهاب لقناة تفعيل الحساب والضغط على زر التفعيل الأخضر. ✅",
+        response: "أهلاً بك! يمكنك تفعيل حسابك من خلال الذهاب لقناة تفعيل الحساب والضغط على زر التفعيل الأخضر.",
         matchType: "contains"
       }
     ]
@@ -513,14 +514,14 @@ export default function App() {
 
   const [giveaway, setGiveaway] = useState<GiveawayConfig>({
     enabled: true,
-    botName: "GiveawayBot 🎉",
-    botAvatar: "🎁",
+    botName: "GiveawayBot",
+    botAvatar: "",
     channelId: "chan-giveaways",
     bannerUrl: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200&auto=format&fit=crop&q=80",
     giveawaysList: [
       {
         id: "gw-1",
-        prize: "رتبة VIP خاصة + 50,000 كاش 🪙",
+        prize: "رتبة VIP خاصة + 50,000 كاش",
         winnerCount: 1,
         durationMinutes: 60,
         status: "active",
@@ -533,44 +534,44 @@ export default function App() {
 
   const [levelConfig, setLevelConfig] = useState<LevelConfig>({
     enabled: false,
-    botName: "LevelBot 🏆",
-    botAvatar: "⭐",
+    botName: "LevelBot",
+    botAvatar: "",
     xpPerMessage: 15,
-    levelUpMessage: "🎉 تهانينا {user}! لقد غادرت للمستوى الفارق {level}! استمر في تفاعلك الرائع! 🚀⭐",
+    levelUpMessage: "تهانينا {user}! لقد غادرت للمستوى الفارق {level}! استمر في تفاعلك الرائع!",
     levelUpChannelId: "chan-general",
     leaderboard: [
-      { id: "xp-1", username: "papy615", avatar: "👑", xp: 1250, level: 8 },
-      { id: "xp-2", username: "GamerPro", avatar: "🎮", xp: 850, level: 5 },
-      { id: "xp-3", username: "LoungeQueen", avatar: "💅", xp: 430, level: 3 }
+      { id: "xp-1", username: "papy615", avatar: "", xp: 1250, level: 8 },
+      { id: "xp-2", username: "GamerPro", avatar: "", xp: 850, level: 5 },
+      { id: "xp-3", username: "LoungeQueen", avatar: "", xp: 430, level: 3 }
     ],
     roleRewards: [
-      { id: "rr-1", level: 5, roleName: "متفاعل فضي 🥈" },
-      { id: "rr-2", level: 10, roleName: "متفاعل ذهبي 🥇" }
+      { id: "rr-1", level: 5, roleName: "متفاعل فضي" },
+      { id: "rr-2", level: 10, roleName: "متفاعل ذهبي" }
     ]
   });
 
   const [reactionRoles, setReactionRoles] = useState<ReactionRolesConfig>({
     enabled: true,
-    botName: "RoleBot 🏷️",
-    botAvatar: "🏷️",
-    panelTitle: "🎭 نظام اختيار الرتب تلقائياً (Reaction & Button Roles Portal)",
-    panelDescription: "فضلاً اضغط على الأزرار أدناه للحصول على الرتب التي تناسب اهتماماتك وتخصص سلفاً:\n\n• 🎮 **رتبة الألعاب** -> لتلقي إشعارات فعاليات الأسطورية.\n• 🔔 **أخبار وتحديثات** -> لمعرفة أخبار السيرفر أولاً بأول.\n• 🎁 **منشن فعاليات** -> لتنبيهك عند حدوث قيف_اواي جديد.",
+    botName: "RoleBot",
+    botAvatar: "",
+    panelTitle: "نظام اختيار الرتب تلقائياً (Reaction & Button Roles Portal)",
+    panelDescription: "فضلاً اضغط على الأزرار أدناه للحصول على الرتب التي تناسب اهتماماتك وتخصص سلفاً:\n\n• **رتبة الألعاب** -> لتلقي إشعارات فعاليات الأسطورية.\n• **أخبار وتحديثات** -> لمعرفة أخبار السيرفر أولاً بأول.\n• **منشن فعاليات** -> لتنبيهك عند حدوث قيف_اواي جديد.",
     channelId: "chan-roles",
     bannerUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80",
     rolesList: [
-      { id: "rrole-1", label: "العاب وبثث 🎮", roleName: "العاب وبثث", emoji: "🎮", color: "blue" },
-      { id: "rrole-2", label: "إشعار التحديثات 🔔", roleName: "إشعار التحديثات", emoji: "🔔", color: "green" },
-      { id: "rrole-3", label: "منشن فعاليات 🎁", roleName: "منشن الفعاليات", emoji: "🎁", color: "yellow" }
+      { id: "rrole-1", label: "العاب وبثث", roleName: "العاب وبثث", emoji: "", color: "blue" },
+      { id: "rrole-2", label: "إشعار التحديثات", roleName: "إشعار التحديثات", emoji: "", color: "green" },
+      { id: "rrole-3", label: "منشن فعاليات", roleName: "منشن الفعاليات", emoji: "", color: "yellow" }
     ]
   });
 
   const [voiceStats, setVoiceStats] = useState<VoiceStatsConfig>({
     enabled: true,
-    botName: "StatsBot 📊",
-    botAvatar: "📊",
-    totalMembersName: "📊 إجمالي الأعضاء: {count}",
-    activeMembersName: "🟢 المتصلين: {count}",
-    voiceUsersName: "🔊 بالقرية الصوتية: {count}"
+    botName: "StatsBot",
+    botAvatar: "",
+    totalMembersName: "إجمالي الأعضاء: {count}",
+    activeMembersName: "المتصلين: {count}",
+    voiceUsersName: "بالقرية الصوتية: {count}"
   });
 
   // 2. Default Initial Commands
@@ -582,7 +583,7 @@ export default function App() {
       description: "Lists active triggers and commands of SystemAI bot.",
       responseType: "embed",
       responseText: "",
-      embedTitle: "SystemAI commands checklist 🤖",
+      embedTitle: "SystemAI commands checklist",
       embedDescription: "You can execute the following custom commands inside this sandbox server:\n\n• **`!ping`** — Check system API roundtrip latencies.\n• **`/ai-chat`** — Commences real-time natural dialogues with my cognitive Gemini subroutines.\n• **`!welcome`** — Plays a beautiful custom embedded greeting illustration.",
       embedColor: "#5865F2",
       embedFooter: "Designed with Discord Bot Builder",
@@ -595,7 +596,7 @@ export default function App() {
       type: "prefix",
       description: "Outputs bot latency statistics.",
       responseType: "text",
-      responseText: "Pong! 🏓 Active system API latency is **14ms**. Simulated roundtrip complete."
+      responseText: "Pong! Active system API latency is **14ms**. Simulated roundtrip complete."
     },
     {
       id: "cmd-default-3",
@@ -612,8 +613,8 @@ export default function App() {
       description: "Welcomes a user with a rich embedded layout.",
       responseType: "embed",
       responseText: "",
-      embedTitle: "A Wild {username} Appeared! ✨",
-      embedDescription: "Welcome {user} to the Server! We are thrilled to have you here.\n\nMake sure to check `#bot-testing` to interact with our integrations, join `🔊 voice-lounge` for voice playbacks, or test more tools.",
+      embedTitle: "A Wild {username} Appeared!",
+      embedDescription: "Welcome {user} to the Server! We are thrilled to have you here.\n\nMake sure to check `#bot-testing` to interact with our integrations, join `voice-lounge` for voice playbacks, or test more tools.",
       embedColor: "#57F287",
       embedFooter: "Guild Member Count: {memberCount}",
       embedImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60"
@@ -624,11 +625,11 @@ export default function App() {
   const [channels, setChannels] = useState<Channel[]>([
     { id: "chan-1", name: "general", type: "text" },
     { id: "chan-2", name: "bot-testing", type: "text" },
-    { id: "chan-rules", name: "⚖️-قوانين-السيرفر", type: "text" },
-    { id: "chan-hr", name: "✈️-طلبات-الإجازات", type: "text" },
-    { id: "chan-staff-logs", name: "📋-تقديمات-الإدارة", type: "text" },
-    { id: "chan-suggestions", name: "💡-اقتراحات-الأعضاء", type: "text" },
-    { id: "chan-giveaways", name: "🎉-قيف_اواي-ومسابقات", type: "text" },
+    { id: "chan-rules", name: "قوانين-السيرفر", type: "text" },
+    { id: "chan-hr", name: "طلبات-الإجازات", type: "text" },
+    { id: "chan-staff-logs", name: "تقديمات-الإدارة", type: "text" },
+    { id: "chan-suggestions", name: "اقتراحات-الأعضاء", type: "text" },
+    { id: "chan-giveaways", name: "قيف_اواي-ومسابقات", type: "text" },
     { id: "chan-3", name: "music-room", type: "text" },
     { id: "chan-voice", name: "speaker-lounge", type: "voice" }
   ]);
@@ -639,61 +640,61 @@ export default function App() {
       id: "m-1", 
       username: "papy615", 
       discriminator: "0001", 
-      avatar: "🎮", 
+      avatar: "", 
       isBot: false, 
       status: "online", 
       role: "Developer", 
       roleColor: "#3498DB",
-      rpJob: "رئيس الشرطة 👮",
+      rpJob: "رئيس الشرطة",
       rpCash: 12500,
       rpBank: 45000,
       rpLicense: "Active",
-      rpCars: ["أودي R8 🏎️", "فورد موستانج 🏁"],
+      rpCars: ["أودي R8", "فورد موستانج"],
       rpWarnings: 0
     },
     { 
       id: "m-2", 
       username: "Moderator", 
       discriminator: "1122", 
-      avatar: "⚙️", 
+      avatar: "", 
       isBot: false, 
       status: "online", 
       role: "Mod Staff", 
       roleColor: "#2ECC71",
-      rpJob: "قاضي المحكمة ⚖️",
+      rpJob: "قاضي المحكمة",
       rpCash: 8500,
       rpBank: 32000,
       rpLicense: "Active",
-      rpCars: ["كاديلاك إسكاليد 🚙"],
+      rpCars: ["كاديلاك إسكاليد"],
       rpWarnings: 0
     },
-    { id: "m-3", username: "CoolBot", discriminator: "9999", avatar: "🤖", isBot: true, status: "idle", role: "System Utility", roleColor: "#9B59B6" },
+    { id: "m-3", username: "CoolBot", discriminator: "9999", avatar: "", isBot: true, status: "idle", role: "System Utility", roleColor: "#9B59B6" },
     { 
       id: "m-4", 
       username: "GamerPro", 
       discriminator: "2024", 
-      avatar: "👾", 
+      avatar: "", 
       isBot: false, 
       status: "offline", 
       role: "Level 10", 
       roleColor: "#E67E22",
-      rpJob: "مسعف البلدية 🩺",
+      rpJob: "مسعف البلدية",
       rpCash: 2400,
       rpBank: 8900,
       rpLicense: "Active",
-      rpCars: ["إسعاف البلدية 🚑"],
+      rpCars: ["إسعاف البلدية"],
       rpWarnings: 1
     },
     { 
       id: "m-5", 
       username: "LoungeQueen", 
       discriminator: "7777", 
-      avatar: "🌸", 
+      avatar: "", 
       isBot: false, 
       status: "offline", 
       role: "VIP Active", 
       roleColor: "#E91E63",
-      rpJob: "عاطل عن العمل 👤",
+      rpJob: "عاطل عن العمل",
       rpCash: 450,
       rpBank: 1200,
       rpLicense: "None",
@@ -875,7 +876,7 @@ export default function App() {
         id: crypto.randomUUID(),
         timestamp: new Date().toLocaleTimeString(),
         type: "system",
-        message: `📁 تم تحميل بروفايل السيرفر: "${found.name}" بنجاح وتطبيق كامل الإعدادات والإنظمة.`
+        message: `تم تحميل بروفايل السيرفر: "${found.name}" بنجاح وتطبيق كامل الإعدادات والإنظمة.`
       });
     }
   };
@@ -912,7 +913,7 @@ export default function App() {
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `💾 تم حفظ وتحديث الإعدادات الحالية لبروفايل: "${active?.name}" بنجاح في ذاكرة المتصفح الفورية.`
+      message: `تم حفظ وتحديث الإعدادات الحالية لبروفايل: "${active?.name}" بنجاح في ذاكرة المتصفح الفورية.`
     });
   };
 
@@ -949,7 +950,7 @@ export default function App() {
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `✨ تم إنشاء بروفايل سيرفر جديد باسم: "${newProfileName}" وتم الانتقال إليه تلقائياً.`
+      message: `تم إنشاء بروفايل سيرفر جديد باسم: "${newProfileName}" وتم الانتقال إليه تلقائياً.`
     });
   };
 
@@ -959,7 +960,7 @@ export default function App() {
         id: crypto.randomUUID(),
         timestamp: new Date().toLocaleTimeString(),
         type: "system",
-        message: `⚠️ لا يمكن حذف بروفايل السيرفر الأخير النشط. يجب وجود بروفايل واحد على الأقل.`
+        message: `لا يمكن حذف بروفايل السيرفر الأخير النشط. يجب وجود بروفايل واحد على الأقل.`
       });
       return;
     }
@@ -975,7 +976,7 @@ export default function App() {
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "info",
-      message: `🗑️ تم حذف بروفايل السيرفر المحدد من الذاكرة.`
+      message: `تم حذف بروفايل السيرفر المحدد من الذاكرة.`
     });
   };
 
@@ -985,19 +986,19 @@ export default function App() {
       id: "l-init-1",
       timestamp: new Date().toLocaleTimeString(),
       type: "info",
-      message: "🚀 Initiating Discord Bot Builder VM environment..."
+      message: "Initiating Discord Bot Builder VM environment..."
     },
     {
       id: "l-init-2",
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `✅ Loaded custom bot configuration for: ${config?.name || "SystemAI"}`
+      message: `Loaded custom bot configuration for: ${config?.name || "SystemAI"}`
     },
     {
       id: "l-init-3",
       timestamp: new Date().toLocaleTimeString(),
       type: "command",
-      message: `⚙️ Registered custom command triggers into active memory cache.`
+      message: `Registered custom command triggers into active memory cache.`
     }
   ]);
 
@@ -1012,7 +1013,7 @@ export default function App() {
         id: crypto.randomUUID(),
         timestamp: new Date().toLocaleTimeString(),
         type: "system",
-        message: `🔄 Reconfigured profile parameters: [${key}] changed to "${val}"`
+        message: `Reconfigured profile parameters: [${key}] changed to "${val}"`
       });
       return updated;
     });
@@ -1067,13 +1068,13 @@ export default function App() {
 
               {activationError && (
                 <div className="bg-red-500/10 border border-red-500/35 text-red-300 text-[11px] px-3 py-2 rounded-lg text-center">
-                  ⚠️ {activationError}
+                   {activationError}
                 </div>
               )}
 
               {activationSuccess && (
                 <div className="bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[11px] px-3 py-2 rounded-lg text-center font-bold">
-                  ✅ {activationSuccess}
+                   {activationSuccess}
                 </div>
               )}
 
@@ -1097,7 +1098,7 @@ export default function App() {
                 {isActivating ? (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <span>تأكيد التفعيل والدخول 🔓</span>
+                  <span>تأكيد التفعيل والدخول </span>
                 )}
               </button>
 
@@ -1132,7 +1133,7 @@ export default function App() {
                 <form onSubmit={handleAdminLogin} className="space-y-4">
                   {adminError && (
                     <div className="bg-red-500/10 border border-red-500/35 text-red-305 text-[11px] px-3 py-2 rounded-lg text-center">
-                      ⚠️ {adminError}
+                       {adminError}
                     </div>
                   )}
 
@@ -1164,7 +1165,7 @@ export default function App() {
                 // Hardened Admin Interface for Subscription Key management
                 <div className="space-y-5 animate-fade-in">
                   <div className="bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[10px] p-2.5 rounded-lg flex items-center justify-between">
-                    <span>بوابة المسؤول نشطة ومصرحة ✅</span>
+                    <span>بوابة المسؤول نشطة ومصرحة </span>
                     <button
                       onClick={handleAdminLogout}
                       className="text-emerald-400 font-bold hover:underline text-[9px] cursor-pointer"
@@ -1274,7 +1275,7 @@ export default function App() {
                       onClick={handleGenerateKeys}
                       className="w-full py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold rounded-lg transition cursor-pointer flex items-center justify-center gap-1"
                     >
-                      توليد وحفظ الأكواد ⚡
+                      توليد وحفظ الأكواد 
                     </button>
                   </div>
 
@@ -1286,7 +1287,7 @@ export default function App() {
                         onClick={fetchAdminKeys}
                         className="text-[10px] text-purple-400 hover:underline flex items-center gap-0.5 cursor-pointer font-bold"
                       >
-                        {loadingKeys ? 'جاري التحميل...' : 'تحديث الرموز 🔄'}
+                        {loadingKeys ? 'جاري التحميل...' : 'تحديث الرموز'}
                       </button>
                     </div>
 
@@ -1336,7 +1337,7 @@ export default function App() {
                                     ? "جميع الأنظمة المتقدمة كاملة" 
                                     : kObj.allowedModules.map((mId: string) => {
                                         const foundMod = SYSTEM_MODULES_LIST.find(sm => sm.id === mId);
-                                        return foundMod ? foundMod.label.replace(/👋|🎫|🛡️|💡|🚨|🔨|💬|🎁|⚖|🌴|🏆|🎭|📊/g, '').trim() : mId;
+                                        return foundMod ? foundMod.label.replace(/||||||||||||/g, '').trim() : mId;
                                       }).join("، ")
                                   }
                                 </span>
@@ -1410,7 +1411,7 @@ export default function App() {
                         ? "bg-gradient-to-r from-amber-500 to-yellow-600 text-black shadow-sm"
                         : "bg-indigo-500/15 text-indigo-300 border border-indigo-500/20"
                     }`}>
-                      {subDetails.duration === "Lifetime" ? "مدى الحياة ✨" : subDetails.duration}
+                      {subDetails.duration === "Lifetime" ? "مدى الحياة" : subDetails.duration}
                     </span>
                   </div>
                   <div className="text-[10px] text-slate-500 font-mono mt-0.5 flex items-center gap-1 select-none">
@@ -1437,7 +1438,7 @@ export default function App() {
 
                 {isAdminLoggedIn && (
                   <span className="bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[8px] px-1 py-0.5 rounded font-black sm:inline hidden">
-                    التحكم بالإدارة نشط ⚙️
+                    التحكم بالإدارة نشط 
                   </span>
                 )}
 
@@ -1453,7 +1454,7 @@ export default function App() {
                     }}
                     className="px-2 py-1 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 text-[10px] font-black rounded-lg transition cursor-pointer"
                   >
-                    بوابة الإدارة ⚙️
+                    بوابة الإدارة 
                   </button>
 
                   <button
@@ -1461,7 +1462,7 @@ export default function App() {
                     className="px-2 py-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-[10px] font-black rounded-lg transition cursor-pointer"
                     title="تسجيل خروج من هذا الترخيص"
                   >
-                    تبديل الحساب 🚪
+                    تبديل الحساب 
                   </button>
                 </div>
               </div>
@@ -1533,7 +1534,7 @@ export default function App() {
               </span>
               <div className="flex flex-col text-right">
                 <span className="text-xs font-black text-slate-200">
-                  {syncStatus === 'saving' ? 'جاري مزامنة التغييرات...' : 'المزامنة التلقائية نشطة ⚡'}
+                  {syncStatus === 'saving' ? 'جاري مزامنة التغييرات...' : 'المزامنة التلقائية نشطة'}
                 </span>
                 <span className="text-[10px] text-slate-400">
                   {lastSaved ? `تم التحديث تلقائياً: ${lastSaved}` : 'جميع الإعدادات والأنظمة محفوظة بلحظتها'}
@@ -1546,7 +1547,7 @@ export default function App() {
             
             {/* Right side: Switcher Dropdown and Info */}
             <div className="lg:col-span-5 space-y-3.5">
-              <label className="block text-xs font-black text-slate-300">📁 الملف النشط حالياً (Active Server Config Profile)</label>
+              <label className="block text-xs font-black text-slate-300"> الملف النشط حالياً (Active Server Config Profile)</label>
               
               <div className="flex items-stretch gap-2">
                 <select
@@ -1580,7 +1581,7 @@ export default function App() {
 
             {/* Left side: Create New Profile Form */}
             <div className="lg:col-span-7 bg-slate-950/35 border border-slate-850/80 rounded-xl p-4.5 space-y-3.5">
-              <label className="block text-xs font-black text-slate-300">✨ إنشاء وحفظ بروفايل سيرفر جديد (New Profile Template)</label>
+              <label className="block text-xs font-black text-slate-300"> إنشاء وحفظ بروفايل سيرفر جديد (New Profile Template)</label>
               
               <div className="flex gap-2">
                 <input
@@ -1627,7 +1628,7 @@ export default function App() {
             
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-3.5 mb-4.5 gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="p-2 bg-gradient-to-tr from-indigo-500 to-purple-500 text-white rounded-xl text-sm font-black shadow-lg shadow-indigo-500/10">💡</span>
+                <span className="p-2 bg-gradient-to-tr from-indigo-500 to-purple-500 text-white rounded-xl text-sm font-black shadow-lg shadow-indigo-500/10"></span>
                 <div className="space-y-0.5 text-right">
                   <h3 className="text-sm font-black text-slate-100 flex items-center gap-1.5 justify-start flex-row-reverse">
                     <span>مرشد الإعداد الفوري والتشغيل التفاعلي (Interactive Setup Companion)</span>
@@ -1648,11 +1649,11 @@ export default function App() {
             {/* Horizontal 5-Step Milestones Tracker */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 mb-5">
               {[
-                { step: 0, icon: "🔑", num: "الخطوة ١", title: "كود الترخيص" },
-                { step: 1, icon: "🤖", num: "الخطوة ٢", title: "تعديل الهوية" },
-                { step: 2, icon: "🛡️", num: "الخطوة ٣", title: "تفعيل الأنظمة" },
-                { step: 3, icon: "⚡", num: "الخطوة ٤", title: "استضافة البوت" },
-                { step: 4, icon: "💬", num: "الخطوة ٥", title: "البث بديسكورد" },
+                { step: 0, icon: "", num: "الخطوة ١", title: "كود الترخيص" },
+                { step: 1, icon: "", num: "الخطوة ٢", title: "تعديل الهوية" },
+                { step: 2, icon: "", num: "الخطوة ٣", title: "تفعيل الأنظمة" },
+                { step: 3, icon: "", num: "الخطوة ٤", title: "استضافة البوت" },
+                { step: 4, icon: "", num: "الخطوة ٥", title: "البث بديسكورد" },
               ].map((stepObj) => {
                 const isSelected = selectedGuideStep === stepObj.step;
                 // Determine step status
@@ -1660,18 +1661,18 @@ export default function App() {
                 let statusColor = "border-slate-800 bg-slate-950/40 text-slate-500";
                 
                 if (stepObj.step === 0) {
-                  statusBadge = "نشط ومفعل ✅";
+                  statusBadge = "نشط ومفعل";
                   statusColor = "border-emerald-500/30 bg-emerald-500/5 text-emerald-400";
                 } else if (stepObj.step === 1) {
                   const changed = config.name !== "SystemAI" || config.prefix !== "!";
-                  statusBadge = changed ? "تم التعديل ✅" : "اضبط الهوية ⚙️";
+                  statusBadge = changed ? "تم التعديل" : "اضبط الهوية";
                   statusColor = changed ? "border-emerald-500/30 bg-emerald-500/5 text-emerald-400" : "border-indigo-500/20 bg-indigo-550/5 text-indigo-300";
                 } else if (stepObj.step === 2) {
                   const anyActive = welcome.enabled || ticket.enabled || rulesBot.enabled || staffApp.enabled || suggestion?.enabled;
-                  statusBadge = anyActive ? "نشطة ومجهزة ✅" : "قيد الإعداد";
+                  statusBadge = anyActive ? "نشطة ومجهزة" : "قيد الإعداد";
                   statusColor = anyActive ? "border-emerald-500/30 bg-emerald-500/5 text-emerald-400" : "border-slate-800 bg-slate-900 text-slate-400";
                 } else if (stepObj.step === 3) {
-                  statusBadge = "ربط التوكن 🌐";
+                  statusBadge = "ربط التوكن";
                   statusColor = "border-slate-800 bg-slate-900 text-slate-400";
                 } else {
                   statusBadge = "البث المباشر";
@@ -1713,7 +1714,7 @@ export default function App() {
               {selectedGuideStep === 0 && (
                 <div className="space-y-2 text-right">
                   <h4 className="text-xs font-black text-emerald-400 flex items-center gap-1.5 justify-end">
-                    <span>الخطوة ١: رخصة السيرفر وترخيص الاستوديو الذكي 🔑</span>
+                    <span>الخطوة ١: رخصة السيرفر وترخيص الاستوديو الذكي </span>
                   </h4>
                   <p className="text-xs text-slate-350">
                     أهلاً بك يا باحث البرمجة! الترخيص الخاص بك نشط بنجاح حالياً في المنصة. تم فحص وتأمين بيئة السحابة البرمجية الخاصة بك، وتم تفعيل كافة أنظمة اللوحات المتقدمة المخصصة للتحكم بذكاء.
@@ -1727,10 +1728,10 @@ export default function App() {
               {selectedGuideStep === 1 && (
                 <div className="space-y-2 text-right">
                   <h4 className="text-xs font-black text-indigo-400 flex items-center gap-1.5 justify-end">
-                     <span>الخطوة ٢: تعديل وضبط هوية البوت وتواجد السيرفر 👤</span>
+                     <span>الخطوة ٢: تعديل وضبط هوية البوت وتواجد السيرفر </span>
                   </h4>
                   <p className="text-xs text-slate-350">
-                    اضبط مظهر بوت المساعد الخاص بك! يمكنك تفصيل الاسم الفريد، وحالة التواجد (متصل 🟢، مشغول 🔴، خارج الخدمة 🟡)، ونوع النشاط الذي يمارسه البوت (أمثلة: تلعب لعبة معينة أو تستمع لأغنية ما).
+                    اضبط مظهر بوت المساعد الخاص بك! يمكنك تفصيل الاسم الفريد، وحالة التواجد (متصل ، مشغول ، خارج الخدمة )، ونوع النشاط الذي يمارسه البوت (أمثلة: تلعب لعبة معينة أو تستمع لأغنية ما).
                   </p>
                   <div className="flex items-center gap-2 pt-1 justify-end">
                     <button
@@ -1743,7 +1744,7 @@ export default function App() {
                       }}
                       className="bg-indigo-600 hover:bg-indigo-500 text-white font-black text-[10px] px-3.5 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1"
                     >
-                      <span>تفتيت لفتح نافذة إعدادات الهوية 🤖</span>
+                      <span>تفتيت لفتح نافذة إعدادات الهوية </span>
                     </button>
                   </div>
                 </div>
@@ -1752,13 +1753,13 @@ export default function App() {
               {selectedGuideStep === 2 && (
                 <div className="space-y-2 text-right">
                   <h4 className="text-xs font-black text-indigo-400 flex items-center gap-1.5 justify-end">
-                    <span>الخطوة ٣: تفعيل وتكامل برمجيات الأنظمة المتقدمة 🛡️</span>
+                    <span>الخطوة ٣: تفعيل وتكامل برمجيات الأنظمة المتقدمة </span>
                   </h4>
                   <p className="text-xs text-slate-350">
                     المنصة تحتوي على 14 نظاماً متقدماً يعملون باتصال فوري داخل بوت واحد! يمكنك تفعيل وإعداد كل نظام ليناسب طراز سيرفرك:
                   </p>
                   <p className="text-[11px] text-slate-450 leading-relaxed bg-[#10141e]/50 p-2.5 border border-slate-900 rounded-lg">
-                    • 🎫 نظام الدعم والتذاكر بالتصنيفات • 🛡️ نظام التقديم والتوظيف الإداري والفرز • ⚖️ بوت القوانين مع معاينة وتفاعلات القائمة • 💡 لوحة وتفاعلات استقبال الاقتراحات • 🌴 ونظام إجازات الاستقالات والمستويات المتقدمة وغيرها!
+                    •  نظام الدعم والتذاكر بالتصنيفات •  نظام التقديم والتوظيف الإداري والفرز •  بوت القوانين مع معاينة وتفاعلات القائمة •  لوحة وتفاعلات استقبال الاقتراحات •  ونظام إجازات الاستقالات والمستويات المتقدمة وغيرها!
                   </p>
                   <div className="flex items-center gap-2 pt-1 justify-end">
                     <button
@@ -1769,7 +1770,7 @@ export default function App() {
                       }}
                       className="bg-[#1e1f22] hover:bg-[#2b2d31] hover:text-white text-indigo-300 font-extrabold text-[10px] px-3.5 py-1.5 rounded-lg border border-indigo-500/20 transition-all cursor-pointer"
                     >
-                      <span>انتقل فوراً لتبويب الأنظمة المتقدمة 🛡️</span>
+                      <span>انتقل فوراً لتبويب الأنظمة المتقدمة </span>
                     </button>
                   </div>
                 </div>
@@ -1778,7 +1779,7 @@ export default function App() {
               {selectedGuideStep === 3 && (
                 <div className="space-y-2 text-right font-sans">
                   <h4 className="text-xs font-black text-indigo-400 flex items-center gap-1.5 justify-end">
-                    <span>الخطوة ٤: إشعال شفرة البوت والتشغيل في الاستضافة السحابية ⚡</span>
+                    <span>الخطوة ٤: إشعال شفرة البوت والتشغيل في الاستضافة السحابية </span>
                   </h4>
                   <p className="text-xs text-slate-350">
                     لجعل البوت متاحاً على مدار الساعة (24/7) مجاناً، سنقوم بجلبه للعمل مباشرة من استديو الاستضافة:
@@ -1797,7 +1798,7 @@ export default function App() {
                       }}
                       className="bg-indigo-600 hover:bg-indigo-500 text-white font-black text-[10px] px-3.5 py-1.5 rounded-lg transition-all cursor-pointer"
                     >
-                      <span>دخول لوحة الاستضافة السريعة 🌐</span>
+                      <span>دخول لوحة الاستضافة السريعة </span>
                     </button>
                   </div>
                 </div>
@@ -1806,7 +1807,7 @@ export default function App() {
               {selectedGuideStep === 4 && (
                 <div className="space-y-2 text-right">
                   <h4 className="text-xs font-black text-purple-400 flex items-center gap-1.5 justify-end">
-                    <span>الخطوة ٥: بث وطباعة لوحات الأنظمة التفاعلية داخل قناة ديسكورد 💬</span>
+                    <span>الخطوة ٥: بث وطباعة لوحات الأنظمة التفاعلية داخل قناة ديسكورد </span>
                   </h4>
                   <p className="text-xs text-slate-350">
                     بمجرد أن يصبح بوتك <span className="text-emerald-400 font-bold">متصلاً بالإنترنت (Online)</span>، يمكنك توليد الأزرار والبطاقات الجاهزة داخل ديسكورد!
@@ -1834,7 +1835,7 @@ export default function App() {
                           }}
                           className="bg-purple-900/40 hover:bg-purple-900 text-[8px] font-bold px-1.5 py-1 rounded text-purple-200 transition cursor-pointer self-center"
                         >
-                          نسخ 📋
+                          نسخ 
                         </button>
                         <div className="text-right">
                           <code className="text-purple-400 font-mono text-[9.5px] font-bold block">{c.cmd}</code>
@@ -1886,7 +1887,7 @@ export default function App() {
             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-slate-300">
               <Settings className="w-4 h-4 text-indigo-400 group-hover:rotate-45 transition-transform duration-300" />
               <div className="space-y-0.5 text-right" style={{ direction: "rtl" }}>
-                <span className="block font-black text-sm text-slate-200">🤖 إعدادات الهوية الأساسية والعملية (Bot Profile & Presence)</span>
+                <span className="block font-black text-sm text-slate-200"> إعدادات الهوية الأساسية والعملية (Bot Profile & Presence)</span>
                 <span className="text-[10px] text-slate-550 font-sans tracking-wide">انقر هنا لتعديل اسم البوت، البادئة (Prefix)، والحالة الحركية</span>
               </div>
             </div>
@@ -1914,7 +1915,7 @@ export default function App() {
                 type="button"
                 className="p-1 px-3 bg-indigo-500/10 border border-indigo-500/20 group-hover:bg-indigo-600/30 group-hover:text-white rounded-lg text-xs font-bold text-indigo-400 transition cursor-pointer"
               >
-                {isConfigExpanded ? "إخفاء التخصيص 🔼" : "تعديل الهوية 🔽"}
+                {isConfigExpanded ? "إخفاء التخصيص" : "تعديل الهوية"}
               </button>
             </div>
           </div>
@@ -1965,12 +1966,12 @@ export default function App() {
                       onChange={(e) => handleUpdateConfigValue("avatar", e.target.value)}
                       className="w-full px-3 py-2 bg-slate-950 border border-slate-850 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer focus:border-indigo-500"
                     >
-                      <option value="🤖">🤖 Robust Robot</option>
-                      <option value="👾">👾 Cyber Alien</option>
-                      <option value="🦊">🦊 Smart Fox</option>
-                      <option value="🐱">🐱 Space Kitten</option>
-                      <option value="🌸">🌸 Sakura Blossom</option>
-                      <option value="🔥">🔥 Plasma Core</option>
+                      <option value=""> Robust Robot</option>
+                      <option value=""> Cyber Alien</option>
+                      <option value=""> Smart Fox</option>
+                      <option value=""> Space Kitten</option>
+                      <option value=""> Sakura Blossom</option>
+                      <option value=""> Plasma Core</option>
                     </select>
                   </div>
 
@@ -1982,10 +1983,10 @@ export default function App() {
                       onChange={(e) => handleUpdateConfigValue("status", e.target.value as any)}
                       className="w-full px-3 py-2 bg-slate-950 border border-slate-850 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer font-sans focus:border-indigo-500"
                     >
-                      <option value="online">🟢 Online (متصل)</option>
-                      <option value="idle">🟡 Idle (خارج الخدمة)</option>
-                      <option value="dnd">🔴 Do Not Disturb (مشغول)</option>
-                      <option value="offline">⚪ Invisible (مخفي)</option>
+                      <option value="online"> Online (متصل)</option>
+                      <option value="idle"> Idle (خارج الخدمة)</option>
+                      <option value="dnd"> Do Not Disturb (مشغول)</option>
+                      <option value="offline"> Invisible (مخفي)</option>
                     </select>
                   </div>
 
@@ -1997,10 +1998,10 @@ export default function App() {
                       onChange={(e) => handleUpdateConfigValue("activityType", e.target.value as any)}
                       className="w-full px-3 py-2 bg-slate-950 border border-slate-850 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer focus:border-indigo-500"
                     >
-                      <option value="PLAYING">🎮 Playing (يلعب)</option>
-                      <option value="LISTENING">🎧 Listening (يستمع إلى)</option>
-                      <option value="WATCHING">📺 Watching (يشاهد)</option>
-                      <option value="STREAMING">🎬 Streaming (يبث)</option>
+                      <option value="PLAYING"> Playing (يلعب)</option>
+                      <option value="LISTENING"> Listening (يستمع إلى)</option>
+                      <option value="WATCHING"> Watching (يشاهد)</option>
+                      <option value="STREAMING"> Streaming (يبث)</option>
                     </select>
                   </div>
 
@@ -2054,11 +2055,13 @@ export default function App() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.2 }}
               >
+                <Suspense fallback={null}>
                 <CommandStudio
                   commands={commands}
                   setCommands={setCommands}
                   prefix={config.prefix}
                 />
+                </Suspense>
               </motion.div>
             )}
 
@@ -2070,6 +2073,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.2 }}
               >
+                <Suspense fallback={null}>
                 <AdvancedModules
                   welcome={welcome}
                   setWelcome={setWelcome}
@@ -2107,6 +2111,7 @@ export default function App() {
                   allowedModules={subDetails?.allowedModules}
                   isAdmin={isAdminLoggedIn}
                 />
+                </Suspense>
               </motion.div>
             )}
 
@@ -2118,11 +2123,13 @@ export default function App() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.2 }}
               >
+                <Suspense fallback={null}>
                 <BotDashboard
                   logs={logs}
                   setLogs={setLogs}
                   commandsCount={commands.length}
                 />
+                </Suspense>
               </motion.div>
             )}
 
@@ -2134,6 +2141,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.2 }}
               >
+                <Suspense fallback={null}>
                 <CodeExporter
                   config={config}
                   commands={commands}
@@ -2152,6 +2160,7 @@ export default function App() {
                   reactionRoles={reactionRoles}
                   voiceStats={voiceStats}
                 />
+                </Suspense>
               </motion.div>
             )}
 
@@ -2163,6 +2172,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.2 }}
               >
+                <Suspense fallback={null}>
                 <LiveHost
                   config={config}
                   commands={commands}
@@ -2181,6 +2191,7 @@ export default function App() {
                   reactionRoles={reactionRoles}
                   voiceStats={voiceStats}
                 />
+                </Suspense>
               </motion.div>
             )}
           </AnimatePresence>
@@ -2208,7 +2219,7 @@ export default function App() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span>💡 دليل تشغيل البوت السريع</span>
+            <span> دليل تشغيل البوت السريع</span>
           </button>
         </motion.div>
       )}

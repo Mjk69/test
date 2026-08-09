@@ -105,7 +105,7 @@ export default function CommandStudio({ commands, setCommands, prefix }: Command
       <div className="lg:col-span-4 bg-slate-900/80 border border-slate-800/60 backdrop-blur-md rounded-2xl p-4.5 flex flex-col h-[700px] shadow-xl">
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
           <div className="text-right" style={{ direction: "rtl" }}>
-            <h2 className="text-sm font-extrabold text-slate-200 uppercase tracking-wide font-sans">📁 دليل الأوامر (Triggers)</h2>
+            <h2 className="text-sm font-extrabold text-slate-200 uppercase tracking-wide font-sans"> دليل الأوامر (Triggers)</h2>
             <p className="text-[11px] text-slate-500 font-sans mt-0.5">إدارة محفزات البوت والردود</p>
           </div>
           <button
@@ -207,7 +207,7 @@ export default function CommandStudio({ commands, setCommands, prefix }: Command
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
               <div className="text-right" style={{ direction: "rtl" }}>
                 <h3 className="text-base font-extrabold text-slate-200 font-mono flex items-center gap-2">
-                  <span>⚙️ تعديل وتخصيص الأمر:</span>
+                  <span> تعديل وتخصيص الأمر:</span>
                   <span className="text-indigo-400 font-mono tracking-tight">{selectedCmd.type === 'slash' ? '/' : prefix}{selectedCmd.trigger.replace('/', '').trim()}</span>
                 </h3>
                 <p className="text-xs text-slate-550 font-sans mt-0.5">حدّد خصائص الاستجابة وبادئات المحاكي</p>
@@ -321,7 +321,7 @@ export default function CommandStudio({ commands, setCommands, prefix }: Command
               <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-xl">
                 <div className="flex items-center justify-between mb-2 font-sans text-xs">
                   <span className="text-[10px] text-slate-500">(انقر لنسخ المتغير ولصقه في الرد)</span>
-                  <span className="font-extrabold text-slate-300 uppercase block">💡 متغيرات النصوص السريعة (Variables)</span>
+                  <span className="font-extrabold text-slate-300 uppercase block"> متغيرات النصوص السريعة (Variables)</span>
                 </div>
                 <div className="flex flex-wrap gap-2 justify-end">
                   {placeholders.map(p => {

@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { WelcomeConfig, TicketConfig, StaffAppConfig, StaffSubmission, Channel, TicketInstance, SecurityConfig, Member, RulesConfig, LeaveResignationConfig, SuggestionConfig, ReportConfig, WarningConfig, AutoResponseConfig, GiveawayConfig, LevelConfig, ReactionRolesConfig, VoiceStatsConfig } from "../types";
+import { WelcomeConfig, TicketConfig, StaffAppConfig, StaffSubmission, Channel, SecurityConfig, Member, RulesConfig, LeaveResignationConfig, SuggestionConfig, ReportConfig, WarningConfig, AutoResponseConfig, GiveawayConfig, LevelConfig, ReactionRolesConfig, VoiceStatsConfig } from "../types";
 import { 
-  Sparkles, Bot, Ticket, Users, CheckCircle, XCircle, Trash2, ChevronRight,
-  Settings, Layout, Heart, AlertCircle, Plus, PenTool, Image, UserCheck, Trophy, Layers,
-  Star, MessageSquare, Clipboard, Send, Lock, UserPlus, Shield, Check, ListFilter, AlertTriangle, Play, Terminal, BookOpen, Scaling, FileText, Hash, CheckSquare
+  Sparkles, Bot, Ticket, Users, XCircle, Trash2, ChevronRight,
+  Settings, Layout, AlertCircle, Plus, Image, UserCheck, Trophy, Layers,
+  Star, MessageSquare, Lock, Shield, ListFilter, AlertTriangle, Play, Terminal, BookOpen, FileText, Hash
 } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -111,12 +111,12 @@ export default function AdvancedModules({
   // Reaction Roles Form States
   const [newRRoleLabel, setNewRRoleLabel] = useState<string>("");
   const [newRRoleName, setNewRRoleName] = useState<string>("");
-  const [newRRoleEmoji, setNewRRoleEmoji] = useState<string>("🏆");
+  const [newRRoleEmoji, setNewRRoleEmoji] = useState<string>("");
   const [newRRoleColor, setNewRRoleColor] = useState<'blue' | 'gray' | 'green' | 'red' | 'yellow'>("blue");
 
   // Ticket types custom form states
   const [newTypeName, setNewTypeName] = useState("");
-  const [newTypeEmoji, setNewTypeEmoji] = useState("💬");
+  const [newTypeEmoji, setNewTypeEmoji] = useState("");
   const [newTypeDesc, setNewTypeDesc] = useState("");
   const [newTypeWelcome, setNewTypeWelcome] = useState("");
   const [newTypeCategory, setNewTypeCategory] = useState("");
@@ -136,7 +136,7 @@ export default function AdvancedModules({
 
     // reset inputs
     setNewTypeName("");
-    setNewTypeEmoji("💬");
+    setNewTypeEmoji("");
     setNewTypeDesc("");
     setNewTypeWelcome("");
     setNewTypeCategory("");
@@ -150,7 +150,7 @@ export default function AdvancedModules({
 
   // Rules Bot UI Input States
   const [newCatName, setNewCatName] = useState("");
-  const [newCatIcon, setNewCatIcon] = useState("⚖️");
+  const [newCatIcon, setNewCatIcon] = useState("");
   const [newRuleTexts, setNewRuleTexts] = useState<Record<string, string>>({});
   const [previewCatId, setPreviewCatId] = useState<string | null>(null);
 
@@ -160,7 +160,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `⚖️ تم تحديث إعدادات بوت القوانين: [${key}] حفظ التغير.`
+      message: `تم تحديث إعدادات بوت القوانين: [${key}] حفظ التغير.`
     });
   };
 
@@ -170,7 +170,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `🌴 تم تحديث إعدادات الإجازات والاستقالات: [${key}] حفظ التغير.`
+      message: `تم تحديث إعدادات الإجازات والاستقالات: [${key}] حفظ التغير.`
     });
   };
 
@@ -185,7 +185,7 @@ export default function AdvancedModules({
     const updated = [...rulesBot.categories, newCat];
     handleUpdateRulesBot("categories", updated);
     setNewCatName("");
-    setNewCatIcon("⚖️");
+    setNewCatIcon("");
   };
 
   const handleRemoveRulesCategory = (catId: string) => {
@@ -224,7 +224,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "automod",
-      message: `⚡ تم تحديث نظام الحماية والسيكيورتي: [${key}] تم إعداده.`
+      message: `تم تحديث نظام الحماية والسيكيورتي: [${key}] تم إعداده.`
     });
   };
 
@@ -256,7 +256,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `⚙️ Welcome system updated: [${key}] configured.`
+      message: `Welcome system updated: [${key}] configured.`
     });
   };
 
@@ -266,7 +266,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `⚙️ Ticket bot updated: [${key}] configured.`
+      message: `Ticket bot updated: [${key}] configured.`
     });
   };
 
@@ -276,7 +276,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `⚙️ Levels system updated: [${key}] configured.`
+      message: `Levels system updated: [${key}] configured.`
     });
   };
 
@@ -290,7 +290,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `🏆 Level rewards updated: Added reward at milestone Level ${newRewardLevel}.`
+      message: `Level rewards updated: Added reward at milestone Level ${newRewardLevel}.`
     });
   };
 
@@ -301,7 +301,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `🏆 Level rewards updated: Removed reward milestone.`
+      message: `Level rewards updated: Removed reward milestone.`
     });
   };
 
@@ -311,7 +311,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `⚙️ Reaction roles updated: [${key}] configured.`
+      message: `Reaction roles updated: [${key}] configured.`
     });
   };
 
@@ -332,7 +332,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `🎭 Button Roles updated: Added interactive role "${newRRoleName.trim()}"`
+      message: `Button Roles updated: Added interactive role "${newRRoleName.trim()}"`
     });
   };
 
@@ -343,7 +343,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `🎭 Button Roles updated: Removed role.`
+      message: `Button Roles updated: Removed role.`
     });
   };
 
@@ -353,7 +353,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `⚙️ Voice stats updated: [${key}] configured.`
+      message: `Voice stats updated: [${key}] configured.`
     });
   };
 
@@ -366,7 +366,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `📝 Added application questionnaire item: "${newQuestion.trim()}"`
+      message: `Added application questionnaire item: "${newQuestion.trim()}"`
     });
   };
 
@@ -377,7 +377,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "system",
-      message: `🗑️ Removed application questionnaire item at index ${idx + 1}`
+      message: `Removed application questionnaire item at index ${idx + 1}`
     });
   };
 
@@ -401,7 +401,7 @@ export default function AdvancedModules({
         if (m.username === targetSub.username) {
           return {
             ...m,
-            role: `${assignedRole} 🏅`,
+            role: `${assignedRole}`,
             roleColor: "#E2a522"
           };
         }
@@ -412,7 +412,7 @@ export default function AdvancedModules({
         id: crypto.randomUUID(),
         timestamp: new Date().toLocaleTimeString(),
         type: "application",
-        message: `🏅 Member @${targetSub.username} approved from advanced panel. Rank [${assignedRole}] assigned.`
+        message: `Member @${targetSub.username} approved from advanced panel. Rank [${assignedRole}] assigned.`
       });
     }
   };
@@ -426,7 +426,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "application",
-      message: `📡 Broadcast Alert: RecruiterBot sent a formal notification to @${sub.username} (${sub.status.toUpperCase()})`
+      message: `Broadcast Alert: RecruiterBot sent a formal notification to @${sub.username} (${sub.status.toUpperCase()})`
     });
 
     // Mark as notified in state
@@ -442,7 +442,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "ticket",
-      message: `🤝 Admin panel claimed Ticket channel #${chanName}. Claim status broadcasted.`
+      message: `Admin panel claimed Ticket channel #${chanName}. Claim status broadcasted.`
     });
 
     // We can also save this ticket inside a managed list on ticket.activeTickets
@@ -455,7 +455,7 @@ export default function AdvancedModules({
       updatedTickets.push({
         id: "t-" + Date.now(),
         channelId: chanId,
-        username: chanName.replace("🎫-تذكرة-", ""),
+        username: chanName.replace("-تذكرة-", ""),
         status: 'claimed',
         claimedBy: 'Admin Desk (لوحة التحكم)',
         openedAt: new Date().toLocaleTimeString()
@@ -479,7 +479,7 @@ export default function AdvancedModules({
       updatedTickets.push({
         id: "t-" + Date.now(),
         channelId: chanId,
-        username: chanName.replace("🎫-تذكرة-", ""),
+        username: chanName.replace("-تذكرة-", ""),
         status: 'closed',
         openedAt: new Date().toLocaleTimeString()
       });
@@ -490,7 +490,7 @@ export default function AdvancedModules({
       id: crypto.randomUUID(),
       timestamp: new Date().toLocaleTimeString(),
       type: "ticket",
-      message: `🔒 Private ticket room #${chanName} was successfully closed and cleared via administration command desk.`
+      message: `Private ticket room #${chanName} was successfully closed and cleared via administration command desk.`
     });
   };
 
@@ -505,7 +505,7 @@ export default function AdvancedModules({
       updatedTickets.push({
         id: "t-" + Date.now(),
         channelId: chanId,
-        username: chan ? chan.name.replace("🎫-تذكرة-", "") : "User",
+        username: chan ? chan.name.replace("-تذكرة-", "") : "User",
         status: 'open',
         adminNotes: notes,
         rating: rating,
@@ -548,20 +548,20 @@ export default function AdvancedModules({
               onChange={(e) => setActiveSubTab(e.target.value as any)}
               className="w-full bg-[#0d1017] border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-bold"
             >
-              <option value="welcome">👋 الترحيب التلقائي (WelcomeBot)</option>
-              <option value="ticket">🎫 الدعم والتذاكر (TicketBot)</option>
-              <option value="staff">🛡️ التوظيف والإشراف (RecruitBot)</option>
-              <option value="security">🛡️ الحماية المتطورة (Guard & Security)</option>
-              <option value="suggestions">💡 بوت الاقتراحات (Suggestions)</option>
-              <option value="reports">🚨 الشكاوى والبلاغات (Reports)</option>
-              <option value="warnings">🔨 نظام التحذيرات (Warnings)</option>
-              <option value="auto-responses">💬 الردود التلقائية (Auto-Responses)</option>
-              <option value="giveaways">🎁 قيف اواي والفعاليات (Giveaways)</option>
-              <option value="rules-bot">⚖️ بوت القوانين (RulesBot)</option>
-              <option value="leave-resignation">🌴 الإجازات والاستقالات (HR Bot)</option>
-              <option value="levels">🏆 المستويات والخبرة (Levels & XP)</option>
-              <option value="reaction-roles">🎭 رتب التفاعل الذاتي (Button Roles)</option>
-              <option value="voice-stats">📊 قنوات الإحصائيات (Voice Stats)</option>
+              <option value="welcome"> الترحيب التلقائي (WelcomeBot)</option>
+              <option value="ticket"> الدعم والتذاكر (TicketBot)</option>
+              <option value="staff"> التوظيف والإشراف (RecruitBot)</option>
+              <option value="security"> الحماية المتطورة (Guard & Security)</option>
+              <option value="suggestions"> بوت الاقتراحات (Suggestions)</option>
+              <option value="reports"> الشكاوى والبلاغات (Reports)</option>
+              <option value="warnings"> نظام التحذيرات (Warnings)</option>
+              <option value="auto-responses"> الردود التلقائية (Auto-Responses)</option>
+              <option value="giveaways"> قيف اواي والفعاليات (Giveaways)</option>
+              <option value="rules-bot"> بوت القوانين (RulesBot)</option>
+              <option value="leave-resignation"> الإجازات والاستقالات (HR Bot)</option>
+              <option value="levels"> المستويات والخبرة (Levels & XP)</option>
+              <option value="reaction-roles"> رتب التفاعل الذاتي (Button Roles)</option>
+              <option value="voice-stats"> قنوات الإحصائيات (Voice Stats)</option>
             </select>
           </div>
 
@@ -582,7 +582,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Layout className="w-3.5 h-3.5" />
-                <span>👋 الترحيب التلقائي</span>
+                <span> الترحيب التلقائي</span>
               </span>
               {!isModuleAllowed("welcome") && <Lock className="w-3 h-3 text-red-500" />}
             </button>
@@ -597,7 +597,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Ticket className="w-3.5 h-3.5 text-amber-400" />
-                <span>🎫 الدعم والتذاكر</span>
+                <span> الدعم والتذاكر</span>
               </span>
               <div className="flex items-center gap-1">
                 {activeTicketChannels.length > 0 && isModuleAllowed("ticket") && (
@@ -619,7 +619,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>🛡️ التوظيف والإشراف</span>
+                <span> التوظيف والإشراف</span>
               </span>
               <div className="flex items-center gap-1">
                 {staffApp.submissions.filter(s => s.status === "pending" || s.status === "reviewing").length > 0 && isModuleAllowed("staff") && (
@@ -641,7 +641,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Shield className="w-3.5 h-3.5 text-red-400" />
-                <span>🛡️ نظام الحماية المتطور</span>
+                <span> نظام الحماية المتطور</span>
               </span>
               <div className="flex items-center gap-1">
                 {isModuleAllowed("security") ? (
@@ -666,7 +666,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <MessageSquare className="w-3.5 h-3.5 text-teal-400" />
-                <span>💡 بوت الاقتراحات</span>
+                <span> بوت الاقتراحات</span>
               </span>
               <div className="flex items-center gap-1">
                 {suggestion.suggestionsList.filter(s => s.status === "pending").length > 0 && isModuleAllowed("suggestions") && (
@@ -688,7 +688,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <AlertTriangle className="w-3.5 h-3.5 text-[#E67E22]" />
-                <span>🚨 الشكاوى والبلاغات</span>
+                <span> الشكاوى والبلاغات</span>
               </span>
               <div className="flex items-center gap-1">
                 {report.reportsList.filter(r => r.status === "pending").length > 0 && isModuleAllowed("reports") && (
@@ -710,7 +710,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
-                <span>🔨 نظام التحذيرات</span>
+                <span> نظام التحذيرات</span>
               </span>
               {!isModuleAllowed("warnings") && <Lock className="w-3 h-3 text-red-500" />}
             </button>
@@ -725,7 +725,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Terminal className="w-3.5 h-3.5 text-sky-450" />
-                <span>💬 الردود التلقائية</span>
+                <span> الردود التلقائية</span>
               </span>
               {!isModuleAllowed("auto-responses") && <Lock className="w-3 h-3 text-red-500" />}
             </button>
@@ -740,7 +740,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Star className="w-3.5 h-3.5 text-pink-400" />
-                <span>🎁 قيف_اواي والفعاليات</span>
+                <span> قيف_اواي والفعاليات</span>
               </span>
               {!isModuleAllowed("giveaways") && <Lock className="w-3 h-3 text-red-500" />}
             </button>
@@ -755,7 +755,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <BookOpen className="w-3.5 h-3.5 text-purple-400" />
-                <span>⚖️ بوت القوانين</span>
+                <span> بوت القوانين</span>
               </span>
               {!isModuleAllowed("rules-bot") && <Lock className="w-3 h-3 text-red-500" />}
             </button>
@@ -770,7 +770,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-[#1ABC9C]" />
-                <span>🌴 الإجازات والاستقالات</span>
+                <span> الإجازات والاستقالات</span>
               </span>
               <div className="flex items-center gap-1">
                 {leaveConfig.requests.filter(r => r.status === "pending").length > 0 && isModuleAllowed("leave-resignation") && (
@@ -792,7 +792,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Trophy className="w-3.5 h-3.5 text-yellow-500" />
-                <span>🏆 نظام الخبرة والمستويات</span>
+                <span> نظام الخبرة والمستويات</span>
               </span>
               <div className="flex items-center gap-1">
                 {isModuleAllowed("levels") ? (
@@ -817,7 +817,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5 text-pink-500" />
-                <span>🎭 رتب التفاعل الذاتي</span>
+                <span> رتب التفاعل الذاتي</span>
               </span>
               <div className="flex items-center gap-1">
                 {isModuleAllowed("reaction-roles") ? (
@@ -842,7 +842,7 @@ export default function AdvancedModules({
             >
               <span className="flex items-center gap-2">
                 <Hash className="w-3.5 h-3.5 text-sky-400" />
-                <span>📊 قنوات الإحصائيات صوت</span>
+                <span> قنوات الإحصائيات صوت</span>
               </span>
               <div className="flex items-center gap-1">
                 {isModuleAllowed("voice-stats") ? (
@@ -868,23 +868,23 @@ export default function AdvancedModules({
             <div className="w-16 h-16 rounded-full bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-500 animate-pulse">
               <Lock className="w-7 h-7" />
             </div>
-            <h3 className="text-base font-extrabold text-slate-100 font-mono tracking-tight">هذا النظام غير متاح في اشتراكك 🔒</h3>
+            <h3 className="text-base font-extrabold text-slate-100 font-mono tracking-tight">هذا النظام غير متاح في اشتراكك </h3>
             <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
               عذراً، هذا النظام الموحد المتقدم (<strong>{
-                activeSubTab === "welcome" ? "👋 الترحيب التلقائي" :
-                activeSubTab === "ticket" ? "🎫 الدعم الفني والتذاكر" :
-                activeSubTab === "staff" ? "🛡️ التوظيف واستقبال الإدارة" :
-                activeSubTab === "security" ? "🛡️ الحماية ومكافحة الانتهاكات" :
-                activeSubTab === "suggestions" ? "💡 الاقتراحات السيرفرية" :
-                activeSubTab === "reports" ? "🚨 الشكاوى والبلاغات والمخالفات" :
-                activeSubTab === "warnings" ? "🔨 نظام التحذيرات والعقوبات" :
-                activeSubTab === "auto-responses" ? "💬 الردود التلقائية والذكية" :
-                activeSubTab === "giveaways" ? "🎁 قيف اواي والهدايا التفاعلية" :
-                activeSubTab === "rules-bot" ? "⚖️ بوت القوانين والبنود" :
-                activeSubTab === "leave-resignation" ? "🌴 الإجازات والاستقالات" :
-                activeSubTab === "levels" ? "🏆 نظام الخبرة والرانكات" :
-                activeSubTab === "reaction-roles" ? "🎭 رتب الأزرار والتفاعل" :
-                activeSubTab === "voice-stats" ? "📊 قنوات إحصاءات الصوت" : activeSubTab
+                activeSubTab === "welcome" ? "الترحيب التلقائي" :
+                activeSubTab === "ticket" ? "الدعم الفني والتذاكر" :
+                activeSubTab === "staff" ? "التوظيف واستقبال الإدارة" :
+                activeSubTab === "security" ? "الحماية ومكافحة الانتهاكات" :
+                activeSubTab === "suggestions" ? "الاقتراحات السيرفرية" :
+                activeSubTab === "reports" ? "الشكاوى والبلاغات والمخالفات" :
+                activeSubTab === "warnings" ? "نظام التحذيرات والعقوبات" :
+                activeSubTab === "auto-responses" ? "الردود التلقائية والذكية" :
+                activeSubTab === "giveaways" ? "قيف اواي والهدايا التفاعلية" :
+                activeSubTab === "rules-bot" ? "بوت القوانين والبنود" :
+                activeSubTab === "leave-resignation" ? "الإجازات والاستقالات" :
+                activeSubTab === "levels" ? "نظام الخبرة والرانكات" :
+                activeSubTab === "reaction-roles" ? "رتب الأزرار والتفاعل" :
+                activeSubTab === "voice-stats" ? "قنوات إحصاءات الصوت" : activeSubTab
               }</strong>) مقفل حالياً للاستخدام بناءً على خطة مفتاح الترخيص النشط.
             </p>
             <div className="bg-slate-950 px-4 py-3 rounded-lg border border-slate-850 w-full text-slate-500 text-[10px] font-mono leading-relaxed select-all">
@@ -899,7 +899,7 @@ export default function AdvancedModules({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-3">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-                  <span className="text-lg">🤖</span>
+                  <span className="text-lg"></span>
                   <span>إعدادات بوت الترحيب الذكي (WelcomeBot Setup)</span>
                 </h3>
                 <p className="text-xs text-slate-500">Customize identity, channel outputs, and graphical representations for your server welcome assistant.</p>
@@ -937,24 +937,24 @@ export default function AdvancedModules({
                         <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1.5 font-mono">اسم البوت ومظهره (Welcome Bot Name)</label>
                         <input
                           type="text"
-                          value={welcome.botName || "WelcomeBot 👋"}
+                          value={welcome.botName || "WelcomeBot"}
                           onChange={(e) => handleUpdateWelcome("botName", e.target.value)}
                           className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-250 focus:border-indigo-500 focus:outline-none font-bold"
-                          placeholder="WelcomeBot 👋"
+                          placeholder="WelcomeBot"
                         />
                       </div>
                       <div>
                         <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1.5 font-mono">أيقونة رمز البوت (Bot Avatar Emoji)</label>
                         <select
-                          value={welcome.botAvatar || "✨"}
+                          value={welcome.botAvatar || ""}
                           onChange={(e) => handleUpdateWelcome("botAvatar", e.target.value)}
                           className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer"
                         >
-                          <option value="✨">✨ Magical Sparkles</option>
-                          <option value="🤖">🤖 Standard Robot</option>
-                          <option value="👑">👑 Royalty Crown</option>
-                          <option value="🎉">🎉 Celebration Confetti</option>
-                          <option value="🌟">🌟 Bright Star</option>
+                          <option value=""> Magical Sparkles</option>
+                          <option value=""> Standard Robot</option>
+                          <option value=""> Royalty Crown</option>
+                          <option value=""> Celebration Confetti</option>
+                          <option value=""> Bright Star</option>
                         </select>
                       </div>
                     </div>
@@ -986,7 +986,7 @@ export default function AdvancedModules({
                           />
                         </div>
                       </div>
-                      <span className="block text-[10px] text-slate-500 mt-1 font-sans">💡 للمحاكي اختر من القائمة، وللبوت المباشر في سيرفرك انسخ الـ ID وضعه في حقل الديسكورد.</span>
+                      <span className="block text-[10px] text-slate-500 mt-1 font-sans"> للمحاكي اختر من القائمة، وللبوت المباشر في سيرفرك انسخ الـ ID وضعه في حقل الديسكورد.</span>
                     </div>
 
                     {/* Choose Preset Background */}
@@ -1049,12 +1049,12 @@ export default function AdvancedModules({
                           onChange={(e) => handleUpdateWelcome("avatarEmoji", e.target.value)}
                           className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer"
                         >
-                          <option value="👑">👑 Gold Crown</option>
-                          <option value="👾">👾 Retro Alien</option>
-                          <option value="🎮">🎮 Gaming Controller</option>
-                          <option value="🦊">🦊 Quick Fox</option>
-                          <option value="⭐">⭐ Galactic Star</option>
-                          <option value="🔥">🔥 Hellfire Core</option>
+                          <option value=""> Gold Crown</option>
+                          <option value=""> Retro Alien</option>
+                          <option value=""> Gaming Controller</option>
+                          <option value=""> Quick Fox</option>
+                          <option value=""> Galactic Star</option>
+                          <option value=""> Hellfire Core</option>
                         </select>
                       </div>
 
@@ -1115,7 +1115,7 @@ export default function AdvancedModules({
                             onChange={(e) => handleUpdateWelcome("dmMessage", e.target.value)}
                             rows={2}
                             className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-300 focus:border-indigo-500 focus:outline-none leading-relaxed"
-                            placeholder="🎉 Salam {username}! Welcome privately..."
+                            placeholder="Salam {username}! Welcome privately..."
                           />
                         </div>
                       )}
@@ -1136,6 +1136,8 @@ export default function AdvancedModules({
                       src={welcome.bannerUrl}
                       alt="Banner background preview" 
                       className="absolute inset-0 w-full h-full object-cover opacity-35"
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=800'; }}
                     />
 
@@ -1185,7 +1187,7 @@ export default function AdvancedModules({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-3">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-                  <span className="text-lg">🎫</span>
+                  <span className="text-lg"></span>
                   <span>لوحة قيادة وإدارة بوت التذاكر الذكي (TicketBot Desk)</span>
                 </h3>
                 <p className="text-xs text-slate-500">Configures ticket panel designs, bot identities, support feedback metrics, and live ticket administration.</p>
@@ -1226,24 +1228,24 @@ export default function AdvancedModules({
                           <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1.5 font-mono">اسم بوت التذاكر (Custom Bot Name)</label>
                           <input
                             type="text"
-                            value={ticket.botName || "SupportBot 🎫"}
+                            value={ticket.botName || "SupportBot"}
                             onChange={(e) => handleUpdateTicket("botName", e.target.value)}
                             className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:border-indigo-500 focus:outline-none font-bold"
-                            placeholder="SupportBot 🎫"
+                            placeholder="SupportBot"
                           />
                         </div>
                         <div>
                           <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1.5 font-mono">لوجو بوت الدعم (Bot Avatar)</label>
                           <select
-                            value={ticket.botAvatar || "🛡️"}
+                            value={ticket.botAvatar || ""}
                             onChange={(e) => handleUpdateTicket("botAvatar", e.target.value)}
                             className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer"
                           >
-                            <option value="🛡️">🛡️ Support Shield</option>
-                            <option value="🎟️">🎟️ Ticket Pass</option>
-                            <option value="🦾">🦾 High Tech Cyborg</option>
-                            <option value="🚨">🚨 Alarm Beacon</option>
-                            <option value="🤝">🤝 Helpful Handshake</option>
+                            <option value=""> Support Shield</option>
+                            <option value=""> Ticket Pass</option>
+                            <option value=""> High Tech Cyborg</option>
+                            <option value=""> Alarm Beacon</option>
+                            <option value=""> Helpful Handshake</option>
                           </select>
                         </div>
                       </div>
@@ -1412,6 +1414,8 @@ export default function AdvancedModules({
                             src={ticket.bannerUrl}
                             alt="Ticket Banner"
                             className="w-full h-full object-cover"
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                           />
                         </div>
@@ -1419,8 +1423,8 @@ export default function AdvancedModules({
 
                       <div className="p-4 space-y-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-sm">{ticket.botAvatar || "🛡️"}</span>
-                          <span className="text-xs font-bold text-indigo-400">{ticket.botName || "SupportBot 🎫"}</span>
+                          <span className="text-sm">{ticket.botAvatar || ""}</span>
+                          <span className="text-xs font-bold text-indigo-400">{ticket.botName || "SupportBot"}</span>
                           <span className="text-[10px] bg-[#5865f2] px-1 rounded text-white text-[9px] scale-90 font-mono font-bold">BOT</span>
                         </div>
                         <h4 className="font-extrabold text-[#f2f3f5] text-sm truncate">{ticket.panelTitle}</h4>
@@ -1435,7 +1439,7 @@ export default function AdvancedModules({
                             <div className="relative w-full">
                               <div className="w-full flex items-center justify-between px-3 py-2 bg-[#1e1f22] border border-[#3f4147] rounded text-xs text-[#dbdee1] font-semibold select-none">
                                 <span className="flex items-center gap-2">
-                                  <span>📥</span>
+                                  <span></span>
                                   <span>فتح تذكرة | Open Ticket...</span>
                                 </span>
                                 <ChevronRight className="w-3.5 h-3.5 transform rotate-90 text-[#949ba4]" />
@@ -1444,12 +1448,12 @@ export default function AdvancedModules({
                                 {ticket.ticketTypes.map((typ) => (
                                   <div key={typ.id} className="px-3 py-2 flex items-center justify-between text-[#dbdee1] text-xs">
                                     <div className="flex items-center gap-1.5 font-bold">
-                                      <span>{typ.emoji || "🎫"}</span>
+                                      <span>{typ.emoji || ""}</span>
                                       <span>{typ.name}</span>
                                     </div>
                                     {typ.ticketCategoryName && (
                                       <span className="text-[9px] bg-indigo-950 text-indigo-300 px-1.5 py-0.5 rounded font-mono">
-                                        📁 {typ.ticketCategoryName}
+                                         {typ.ticketCategoryName}
                                       </span>
                                     )}
                                   </div>
@@ -1470,7 +1474,7 @@ export default function AdvancedModules({
                     </div>
 
                     <div className="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-xs text-slate-400 leading-relaxed font-sans space-y-2">
-                      <span className="font-bold text-white block">💡 كيفية بث اللوحة في سيرفرك وبدء استقبال تذاكر عملائك:</span>
+                      <span className="font-bold text-white block"> كيفية بث اللوحة في سيرفرك وبدء استقبال تذاكر عملائك:</span>
                       <p className="text-[11px] leading-relaxed">
                         عند ربط البوت بسيرفرك، استخدم الأمر <strong>/setup-tickets</strong> في قنوات التحكم الإدارية داخل ديسكورد، لتفويض البوت بإرسال لوحة الدعم المجهزة بنظام الأزرار والأقسام المتعددة فورياً. سيكون بإمكان اللاعبين والمشتركين الضغط على الرزم وفتح غرف شخصية خاصة مشفرة بضغطة زر واحدة.
                       </p>
@@ -1490,7 +1494,7 @@ export default function AdvancedModules({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Add new Ticket Type Form */}
                     <div className="p-4 bg-[#0a0c10] border border-slate-900 rounded-xl space-y-3">
-                      <span className="block text-[10px] font-black text-indigo-400 uppercase tracking-wide">➕ إضافة فئة/نوع تكت مخصص جديد</span>
+                      <span className="block text-[10px] font-black text-indigo-400 uppercase tracking-wide"> إضافة فئة/نوع تكت مخصص جديد</span>
                       
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="sm:col-span-2">
@@ -1510,14 +1514,14 @@ export default function AdvancedModules({
                             onChange={(e) => setNewTypeEmoji(e.target.value)}
                             className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-slate-200 focus:outline-none cursor-pointer"
                           >
-                            <option value="💬">💬 استفسار عام</option>
-                            <option value="⚠️">⚠️ شكوى وبلاغات</option>
-                            <option value="💼">💼 إدارة عليا</option>
-                            <option value="🛒">🛒 متجر وشراء</option>
-                            <option value="🛠️">🛠️ صيانة ومساعدة</option>
-                            <option value="🔒">🔒 سرية تامة</option>
-                            <option value="🤝">🤝 شراكات وتواصل</option>
-                            <option value="💡">💡 اقتراحات وأفكار</option>
+                            <option value=""> استفسار عام</option>
+                            <option value=""> شكوى وبلاغات</option>
+                            <option value=""> إدارة عليا</option>
+                            <option value=""> متجر وشراء</option>
+                            <option value=""> صيانة ومساعدة</option>
+                            <option value=""> سرية تامة</option>
+                            <option value=""> شراكات وتواصل</option>
+                            <option value=""> اقتراحات وأفكار</option>
                           </select>
                         </div>
                       </div>
@@ -1529,7 +1533,7 @@ export default function AdvancedModules({
                           value={newTypeCategory}
                           onChange={(e) => setNewTypeCategory(e.target.value)}
                           className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-slate-200 focus:border-indigo-500 focus:outline-none font-mono"
-                          placeholder="مثال: 📁 • شكاوى اللاعبين أو Category ID"
+                          placeholder="مثال: • شكاوى اللاعبين أو Category ID"
                         />
                         <p className="text-[9px] text-slate-500 mt-0.5">البوت سينشئ غرف هذا القسم داخل هذه الفئة المعينة حصرياً.</p>
                       </div>
@@ -1560,13 +1564,13 @@ export default function AdvancedModules({
                         onClick={handleAddTicketType}
                         className="w-full py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded transition cursor-pointer"
                       >
-                        إضافة نوع تذكرة جديد 🚀
+                        إضافة نوع تذكرة جديد 
                       </button>
                     </div>
 
                     {/* Show List of existing categories */}
                     <div className="space-y-3">
-                      <span className="block text-[10px] font-black text-slate-400 uppercase tracking-wide">📋 أنواع وتصنيفات التذاكر المدعومة حالياً ({ (ticket.ticketTypes || []).length })</span>
+                      <span className="block text-[10px] font-black text-slate-400 uppercase tracking-wide"> أنواع وتصنيفات التذاكر المدعومة حالياً ({ (ticket.ticketTypes || []).length })</span>
                       
                       <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                         {(ticket.ticketTypes || []).map((typ) => (
@@ -1584,7 +1588,7 @@ export default function AdvancedModules({
                               <p className="text-[10px] text-slate-400">{typ.description || "لا يوجد وصف مصاحب."}</p>
                               {typ.welcomeMessage && (
                                 <p className="text-[9px] text-slate-500 bg-black/30 p-1.5 rounded mt-1 italic leading-relaxed">
-                                  💬 رسالة ترحيب: {typ.welcomeMessage}
+                                   رسالة ترحيب: {typ.welcomeMessage}
                                 </p>
                               )}
                             </div>
@@ -1641,7 +1645,7 @@ export default function AdvancedModules({
                               <span className={`text-[9px] font-bold px-2 py-0.5 rounded uppercase ${
                                 ticketMeta?.status === 'claimed' ? 'bg-indigo-950/40 text-indigo-400 border border-indigo-900/30' : 'bg-amber-950/40 text-amber-500 border border-amber-900/30'
                               }`}>
-                                {ticketMeta?.status === 'claimed' ? `🤝 مستلمة • By: ${ticketMeta.claimedBy || "Staff"}` : "🟢 بانتظار إداري"}
+                                {ticketMeta?.status === 'claimed' ? `مستلمة • By: ${ticketMeta.claimedBy || "Staff"}` : "بانتظار إداري"}
                               </span>
                             </div>
 
@@ -1707,7 +1711,7 @@ export default function AdvancedModules({
                         {(ticket.activeTickets || []).filter(t => t.status === 'closed').map((archive, aid) => (
                           <div key={aid} className="p-2.5 bg-slate-950 border border-slate-850 rounded flex items-center justify-between">
                             <div className="space-y-0.5">
-                              <span className="font-bold text-slate-300 block">👤 @{archive.username} (Closed Ticket case)</span>
+                              <span className="font-bold text-slate-300 block"> @{archive.username} (Closed Ticket case)</span>
                               <p className="text-[10px] text-slate-500 font-mono">Notes: {archive.adminNotes || "N/A"}</p>
                             </div>
                             <div className="flex flex-col items-end gap-1">
@@ -1745,7 +1749,7 @@ export default function AdvancedModules({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-3">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-                  <span className="text-lg">🛡️</span>
+                  <span className="text-lg"></span>
                   <span>بوت التوظيف ومراجعة طلبات الانضمام للإدارة (RecruitBot Central)</span>
                 </h3>
                 <p className="text-xs text-slate-500">Formulates interactive staff requests, reviews submissions, manages ratings, and broadcasts automated notification responses.</p>
@@ -1785,7 +1789,7 @@ export default function AdvancedModules({
                         <label className="block text-[9px] font-extrabold uppercase text-slate-500 mb-1">اسم بوت التقديم (Bot Name)</label>
                         <input
                           type="text"
-                          value={staffApp.botName || "RecruiterBot 🛡️"}
+                          value={staffApp.botName || "RecruiterBot"}
                           onChange={(e) => setStaffApp({ ...staffApp, botName: e.target.value })}
                           className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded font-bold text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
                         />
@@ -1793,14 +1797,14 @@ export default function AdvancedModules({
                       <div>
                         <label className="block text-[9px] font-extrabold uppercase text-slate-500 mb-1">لوجو البوت (Bot Avatar)</label>
                         <select
-                          value={staffApp.botAvatar || "💼"}
+                          value={staffApp.botAvatar || ""}
                           onChange={(e) => setStaffApp({ ...staffApp, botAvatar: e.target.value })}
                           className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-slate-200 focus:outline-none cursor-pointer"
                         >
-                          <option value="💼">💼 Recruiter Suitcase</option>
-                          <option value="🛡️">🛡️ Staff Security</option>
-                          <option value="✒️">✒️ Application Quill</option>
-                          <option value="🧠">🧠 Smart Intelligence</option>
+                          <option value=""> Recruiter Suitcase</option>
+                          <option value=""> Staff Security</option>
+                          <option value=""> Application Quill</option>
+                          <option value=""> Smart Intelligence</option>
                         </select>
                       </div>
                     </div>
@@ -1838,7 +1842,7 @@ export default function AdvancedModules({
                           onChange={(e) => setStaffApp({ ...staffApp, reviewChannelId: e.target.value })}
                           className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-slate-200 focus:outline-none cursor-pointer"
                         >
-                          <option value="">🚫 الأولى (بحث تلقائي بالاسم أو أول روم)</option>
+                          <option value=""> الأولى (بحث تلقائي بالاسم أو أول روم)</option>
                           {channels.filter(c => c.type === 'text').map(ch => (
                             <option key={ch.id} value={ch.id}>#{ch.name}</option>
                           ))}
@@ -1969,6 +1973,8 @@ export default function AdvancedModules({
                             src={staffApp.bannerUrl}
                             alt="Recruitment Banner"
                             className="w-full h-full object-cover"
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                           />
                         </div>
@@ -1976,12 +1982,12 @@ export default function AdvancedModules({
 
                       <div className="p-4 space-y-2.5">
                         <div className="flex items-center gap-1.5 justify-start flex-row-reverse">
-                          <span className="text-sm">{staffApp.botAvatar || "💼"}</span>
-                          <span className="text-xs font-bold text-indigo-400">{staffApp.botName || "RecruiterBot 🛡️"}</span>
+                          <span className="text-sm">{staffApp.botAvatar || ""}</span>
+                          <span className="text-xs font-bold text-indigo-400">{staffApp.botName || "RecruiterBot"}</span>
                           <span className="text-[10px] bg-[#5865f2] px-1 rounded text-white text-[9px] scale-90 font-mono font-bold">BOT</span>
                         </div>
                         
-                        <h4 className="font-extrabold text-[#f2f3f5] text-sm truncate">🛡️ تقديم طلبات الانضمام لطاقم الإدارة</h4>
+                        <h4 className="font-extrabold text-[#f2f3f5] text-sm truncate"> تقديم طلبات الانضمام لطاقم الإدارة</h4>
                         <p className="text-xs text-[#dbdee1] leading-relaxed whitespace-pre-wrap">
                           {staffApp.questions.length > 0
                             ? `إذا كنت تجد في نفسك الكفاءة، الخبرة والالتزام لمساعدتنا في تنظيم شؤون السيرفر، يرجى الضغط على زر التقديم والإجابة على الاستبيان الذي يحتوي على ${staffApp.questions.length} أسئلة مخصصة.`
@@ -2004,7 +2010,7 @@ export default function AdvancedModules({
                         {/* Button mockup */}
                         <div className="pt-1.5">
                           <button className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#248046] text-white rounded font-bold text-xs shadow hover:bg-[#1a6535] transition select-none cursor-pointer">
-                            <span>تقديم على الإدارة 🛡️ Apply for Staff</span>
+                            <span>تقديم على الإدارة  Apply for Staff</span>
                           </button>
                         </div>
                       </div>
@@ -2063,10 +2069,10 @@ export default function AdvancedModules({
                                 'bg-slate-900 border-slate-800'
                               }`}
                             >
-                              <option value="pending" className="bg-slate-900">⏱️ بانتظار المراجعة</option>
-                              <option value="reviewing" className="bg-slate-900">🔎 تحت الفحص والتدقيق</option>
-                              <option value="approved" className="bg-slate-900">🟢 قبول وانضمام للطاقم</option>
-                              <option value="rejected" className="bg-slate-900">🔴 رفض مع تجميد الطلب</option>
+                              <option value="pending" className="bg-slate-900">⏱ بانتظار المراجعة</option>
+                              <option value="reviewing" className="bg-slate-900"> تحت الفحص والتدقيق</option>
+                              <option value="approved" className="bg-slate-900"> قبول وانضمام للطاقم</option>
+                              <option value="rejected" className="bg-slate-900"> رفض مع تجميد الطلب</option>
                             </select>
 
                             {/* Broadcast Alerts trigger */}
@@ -2079,7 +2085,7 @@ export default function AdvancedModules({
                                 disabled={sub.notified}
                                 title={sub.notified ? "المرشح مستلم للتنبيه حالياً" : "بث إشعار من البث اللاسلكي للبوت لتنبيه العضو فوراً"}
                               >
-                                {sub.notified ? "⚡ تم التبليغ" : "📡 بث التنبيه"}
+                                {sub.notified ? "تم التبليغ" : "بث التنبيه"}
                               </button>
                             )}
                           </div>
@@ -2214,7 +2220,7 @@ export default function AdvancedModules({
                     المستوى الحالي: {
                       (security.securityLevel || "medium") === "low" ? "منخفض (Standard)" :
                       (security.securityLevel || "medium") === "medium" ? "متوازن (Balanced)" :
-                      "حالة الطوارئ (Lockdown! 🚨)"
+                      "حالة الطوارئ (Lockdown! )"
                     }
                   </span>
                 </div>
@@ -2236,7 +2242,7 @@ export default function AdvancedModules({
                         id: crypto.randomUUID(),
                         timestamp: new Date().toLocaleTimeString(),
                         type: "automod",
-                        message: "⚠️ [SECURITY PRESET] Switched security shield to LOW standard level. Heavy restrictions bypassed."
+                        message: "[SECURITY PRESET] Switched security shield to LOW standard level. Heavy restrictions bypassed."
                       });
                     }}
                     className={`p-3 rounded-lg border text-right transition cursor-pointer select-none ${
@@ -2245,7 +2251,7 @@ export default function AdvancedModules({
                         : "bg-slate-950/50 border-slate-850 hover:border-slate-800 hover:bg-slate-900/30"
                     }`}
                   >
-                    <span className="block text-xs font-bold text-green-400 mb-0.5">🟢 أمن طبيعي (Normal Shield)</span>
+                    <span className="block text-xs font-bold text-green-400 mb-0.5"> أمن طبيعي (Normal Shield)</span>
                     <span className="block text-[10px] text-slate-400 leading-relaxed">تعطيل نظام الفلترة الشامل لمنع الكتم، مناسب للدردشات الودية مع الأصدقاء.</span>
                   </button>
 
@@ -2266,7 +2272,7 @@ export default function AdvancedModules({
                         id: crypto.randomUUID(),
                         timestamp: new Date().toLocaleTimeString(),
                         type: "automod",
-                        message: "🛡️ [SECURITY PRESET] Switched security shield to MEDIUM/BALANCED setup. All standard guards online."
+                        message: "[SECURITY PRESET] Switched security shield to MEDIUM/BALANCED setup. All standard guards online."
                       });
                     }}
                     className={`p-3 rounded-lg border text-right transition cursor-pointer select-none ${
@@ -2275,7 +2281,7 @@ export default function AdvancedModules({
                         : "bg-slate-950/50 border-slate-850 hover:border-slate-800 hover:bg-slate-900/30"
                     }`}
                   >
-                    <span className="block text-xs font-bold text-amber-400 mb-0.5">🟡 أمن معزز (Balanced Guards)</span>
+                    <span className="block text-xs font-bold text-amber-400 mb-0.5"> أمن معزز (Balanced Guards)</span>
                     <span className="block text-[10px] text-slate-400 leading-relaxed">تشغيل مضاد السبامات والتصرفات اللفظية مع فلترة كفؤة للروابط الترويجية ومصادقات الدخول.</span>
                   </button>
 
@@ -2296,7 +2302,7 @@ export default function AdvancedModules({
                         id: crypto.randomUUID(),
                         timestamp: new Date().toLocaleTimeString(),
                         type: "automod",
-                        message: "🚨 [SECURITY LOCKDOWN] WARNING: Active server under maximum EMERGENCY lock mode. Rapid fire messages heavily stricted (max 3/min)."
+                        message: "[SECURITY LOCKDOWN] WARNING: Active server under maximum EMERGENCY lock mode. Rapid fire messages heavily stricted (max 3/min)."
                       });
                     }}
                     className={`p-3 rounded-lg border text-right transition cursor-pointer select-none ${
@@ -2307,7 +2313,7 @@ export default function AdvancedModules({
                   >
                     <span className="block text-xs font-bold text-red-400 mb-0.5 flex items-center gap-1.5 justify-end">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping inline-block" />
-                      <span>🔴 أمن طوارئ (Raid Emergency)</span>
+                      <span> أمن طوارئ (Raid Emergency)</span>
                     </span>
                     <span className="block text-[10px] text-slate-400 leading-relaxed">تفعيل حالة الطوارئ والحظر الإلكتروني الفوري وعقوبات الكتم الشاملة لمنع أي اختراق هجومي.</span>
                   </button>
@@ -2333,24 +2339,24 @@ export default function AdvancedModules({
                         <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1.5 font-mono">اسم البوت (Bot Name)</label>
                         <input
                           type="text"
-                          value={security.botName || "GuardBot 🛡️"}
+                          value={security.botName || "GuardBot"}
                           onChange={(e) => handleUpdateSecurity("botName", e.target.value)}
                           className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:border-red-500 focus:outline-none"
-                          placeholder="GuardBot 🛡️"
+                          placeholder="GuardBot"
                         />
                       </div>
                       <div>
                         <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1.5 font-mono">أيقونة رمز البوت (Avatar Emoji)</label>
                         <select
-                          value={security.botAvatar || "⚡"}
+                          value={security.botAvatar || ""}
                           onChange={(e) => handleUpdateSecurity("botAvatar", e.target.value)}
                           className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer"
                         >
-                          <option value="⚡">⚡ High Voltage Spark</option>
-                          <option value="🛡️">🛡️ Iron Shield</option>
-                          <option value="🤖">🤖 Robust Guardian</option>
-                          <option value="☣️">☣️ Cyber Threat Shield</option>
-                          <option value="🔥">🔥 Plasma Protection</option>
+                          <option value=""> High Voltage Spark</option>
+                          <option value=""> Iron Shield</option>
+                          <option value=""> Robust Guardian</option>
+                          <option value=""> Cyber Threat Shield</option>
+                          <option value=""> Plasma Protection</option>
                         </select>
                       </div>
                     </div>
@@ -2407,7 +2413,7 @@ export default function AdvancedModules({
                               value={security.verificationButtonLabel}
                               onChange={(e) => handleUpdateSecurity("verificationButtonLabel", e.target.value)}
                               className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:border-red-500 focus:outline-none"
-                              placeholder="تفعيل الحساب (Verify Profile) ✅"
+                              placeholder="تفعيل الحساب (Verify Profile)"
                             />
                           </div>
                         </div>
@@ -2419,7 +2425,7 @@ export default function AdvancedModules({
                             onChange={(e) => handleUpdateSecurity("verificationSuccessMessage", e.target.value)}
                             rows={3}
                             className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:border-red-500 focus:outline-none leading-relaxed"
-                            placeholder="تهانينا! لقد رصد نظام الحماية هويتك البشرية وتم منحك رتبة العضو وتفعيل الحساب بنجاح. 🔓"
+                            placeholder="تهانينا! لقد رصد نظام الحماية هويتك البشرية وتم منحك رتبة العضو وتفعيل الحساب بنجاح."
                           />
                         </div>
 
@@ -2649,7 +2655,7 @@ export default function AdvancedModules({
                           onChange={(e) => handleUpdateSecurity("logsChannelId", e.target.value)}
                           className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none cursor-pointer"
                         >
-                          <option value="">🚫 تعطيل تقارير سجلات الوقاية</option>
+                          <option value=""> تعطيل تقارير سجلات الوقاية</option>
                           {channels.filter(c => c.type === 'text').map(ch => (
                             <option key={ch.id} value={ch.id}>#{ch.name}</option>
                           ))}
@@ -2683,9 +2689,9 @@ export default function AdvancedModules({
                           id: crypto.randomUUID(),
                           timestamp: new Date().toLocaleTimeString(),
                           type: "automod",
-                          message: "🛡️ [SHIELD INTEGRITY] All quarantine pipelines & security rules checked. Protection is 100% active."
+                          message: "[SHIELD INTEGRITY] All quarantine pipelines & security rules checked. Protection is 100% active."
                         });
-                        alert("✔️ اكتمل فحص النظام بنجاح! تم التحقق من سلامة دروع الحماية ومكافحة الانتهاكات بنسبة 100% ورصد قنوات السجلات بنجاح.");
+                        alert("اكتمل فحص النظام بنجاح! تم التحقق من سلامة دروع الحماية ومكافحة الانتهاكات بنسبة 100% ورصد قنوات السجلات بنجاح.");
                       }}
                       className="w-full p-2 bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-800/40 hover:border-indigo-700/60 rounded-lg text-[11px] font-bold text-indigo-300 flex items-center justify-center gap-1.5 transition-all text-center cursor-pointer"
                     >
@@ -2727,7 +2733,7 @@ export default function AdvancedModules({
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-black text-slate-100">دليل المبتدئين المتكامل لقراند الحياة الواقعية 💡</h4>
+                  <h4 className="text-xs font-black text-slate-100">دليل المبتدئين المتكامل لقراند الحياة الواقعية </h4>
                   <p className="text-[10px] text-slate-400">تابع الخطوات البسيطة أدناه لتصبح خبيراً في تسيير السيرفر خلال دقيقة واحدة!</p>
                 </div>
               </div>
@@ -2769,7 +2775,7 @@ export default function AdvancedModules({
 
               {/* Commands Cheat-Sheet Section */}
               <div className="bg-slate-950/80 p-3.5 rounded-lg border border-slate-900 text-right space-y-2">
-                <span className="text-[10px] font-black text-indigo-400 uppercase tracking-widest block font-mono">📋 قائمة الأوامر المدعومة للمواطنين (شات المحاكي)</span>
+                <span className="text-[10px] font-black text-indigo-400 uppercase tracking-widest block font-mono"> قائمة الأوامر المدعومة للمواطنين (شات المحاكي)</span>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10.5px]">
                   <div className="bg-slate-900 p-2 rounded border border-slate-850 flex flex-col justify-between">
                     <code className="text-[#3498db] font-bold font-mono">!id أو !هوية</code>
@@ -2828,7 +2834,7 @@ export default function AdvancedModules({
                       <label className="block text-[9px] font-black text-slate-500 mb-1 font-sans">اسم بوت المرور المخصص (DMV Bot Name)</label>
                       <input 
                         type="text" 
-                        defaultValue="مرور لوس سانتوس 🚗"
+                        defaultValue="مرور لوس سانتوس"
                         className="w-full px-3 py-1.5 bg-slate-900 border border-slate-850 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
                         id="gta-dmv-bot-name"
                       />
@@ -2857,7 +2863,7 @@ export default function AdvancedModules({
                       <label className="block text-[9px] font-black text-slate-450 mb-1 font-sans">اسم بوت حماية السيرفر (Police Bot Name)</label>
                       <input 
                         type="text" 
-                        defaultValue="شرطة لوس سانتوس 👮"
+                        defaultValue="شرطة لوس سانتوس"
                         className="w-full px-3 py-1.5 bg-slate-900 border border-slate-850 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
                         id="gta-police-bot-name"
                       />
@@ -2945,7 +2951,7 @@ export default function AdvancedModules({
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-right">
                             <div className="bg-slate-950 p-2 rounded border border-slate-850/60">
                               <span className="block text-[8px] text-slate-500 font-extrabold font-sans">الوظيفة (GTA Job)</span>
-                              <span className="text-[11px] font-black text-slate-350">{citizen.rpJob || "عاطل عن العمل 👤"}</span>
+                              <span className="text-[11px] font-black text-slate-350">{citizen.rpJob || "عاطل عن العمل"}</span>
                             </div>
                             <div className="bg-slate-950 p-2 rounded border border-slate-850/60 font-mono">
                               <span className="block text-[8px] text-slate-500 font-extrabold font-sans">الكاش (Wallet)</span>
@@ -2964,7 +2970,7 @@ export default function AdvancedModules({
                                     ? "text-amber-500" 
                                     : "text-red-400"
                               }`}>
-                                {citizen.rpLicense === 'Active' ? "فعّالة ✅" : citizen.rpLicense === 'Suspended' ? "موقوفة ⚠️" : "غير متوفرة ❌"}
+                                {citizen.rpLicense === 'Active' ? "فعّالة" : citizen.rpLicense === 'Suspended' ? "موقوفة" : "غير متوفرة"}
                               </span>
                             </div>
                           </div>
@@ -3005,12 +3011,12 @@ export default function AdvancedModules({
                                 id: crypto.randomUUID(),
                                 timestamp: new Date().toLocaleTimeString(),
                                 type: "system",
-                                message: `🪪 [DMV ADMIN] Changed driving license status of @${citizen.username} to [${next}]`
+                                message: `[DMV ADMIN] Changed driving license status of @${citizen.username} to [${next}]`
                               });
                             }}
                             className="px-2.5 py-1 bg-indigo-950/40 hover:bg-indigo-950 border border-indigo-900/30 text-indigo-300 rounded text-[10px] font-bold active:scale-95 transition cursor-pointer"
                           >
-                            🪪 رخصة سير ({citizen.rpLicense === 'Active' ? "إلغاء رخصة" : "تفعيل رخصة"})
+                             رخصة سير ({citizen.rpLicense === 'Active' ? "إلغاء رخصة" : "تفعيل رخصة"})
                           </button>
 
                           {/* Give cash bonuses */}
@@ -3023,18 +3029,18 @@ export default function AdvancedModules({
                                 id: crypto.randomUUID(),
                                 timestamp: new Date().toLocaleTimeString(),
                                 type: "system",
-                                message: `💰 [ECONOMY ADMIN] Dispatched $5,000 allowance to Bank of @${citizen.username}`
+                                message: `[ECONOMY ADMIN] Dispatched $5,000 allowance to Bank of @${citizen.username}`
                               });
                             }}
                             className="px-2.5 py-1 bg-emerald-950/40 hover:bg-emerald-950 border border-emerald-900/30 text-emerald-300 rounded text-[10px] font-bold active:scale-95 transition cursor-pointer font-mono"
                           >
-                            💰 صرف منحة $5K
+                             صرف منحة $5K
                           </button>
 
                           {/* Job change selector dropdown */}
                           <div className="flex items-center gap-1">
                             <select
-                              value={citizen.rpJob || "عاطل عن العمل 👤"}
+                              value={citizen.rpJob || "عاطل عن العمل"}
                               onChange={(e) => {
                                 const newJobVal = e.target.value;
                                 setMembers(prev => prev.map(m => m.id === citizen.id ? { ...m, rpJob: newJobVal } : m));
@@ -3042,19 +3048,19 @@ export default function AdvancedModules({
                                   id: crypto.randomUUID(),
                                   timestamp: new Date().toLocaleTimeString(),
                                   type: "system",
-                                  message: `💼 [CITIZEN JOBS] Reassigned @${citizen.username} to new roleplay job: [${newJobVal}]`
+                                  message: `[CITIZEN JOBS] Reassigned @${citizen.username} to new roleplay job: [${newJobVal}]`
                                 });
                               }}
                               className="px-2 py-1 bg-slate-950 border border-slate-800 text-slate-300 rounded text-[10px] font-bold cursor-pointer focus:outline-none"
                             >
-                              <option value="عاطل عن العمل 👤">👤 عاطل عن العمل (Unemployed)</option>
-                              <option value="رئيس الشرطة 👮">👮 رئيس الشرطة (Police Captain)</option>
-                              <option value="شرطي مرور 👮">👮 شرطي مرور (Traffic Police)</option>
-                              <option value="مسعف البلدية 🩺">🩺 مسعف البلدية (Medic Dispatch)</option>
-                              <option value="سائق تاكسي 🚕">🚕 سائق تاكسي (Taxi Chauffeur)</option>
-                              <option value="ملاك معرض سيارات 🏎️">🏎️ معارض سيارات (DMV Showroom)</option>
-                              <option value="قاضي المحكمة ⚖️">⚖️ قاضي المحكمة (Judiciary Court)</option>
-                              <option value="عصابة تهريب 🕶️">🕶️ عصابات تهريب (Smuggler Cartel)</option>
+                              <option value="عاطل عن العمل"> عاطل عن العمل (Unemployed)</option>
+                              <option value="رئيس الشرطة"> رئيس الشرطة (Police Captain)</option>
+                              <option value="شرطي مرور"> شرطي مرور (Traffic Police)</option>
+                              <option value="مسعف البلدية"> مسعف البلدية (Medic Dispatch)</option>
+                              <option value="سائق تاكسي"> سائق تاكسي (Taxi Chauffeur)</option>
+                              <option value="ملاك معرض سيارات"> معارض سيارات (DMV Showroom)</option>
+                              <option value="قاضي المحكمة"> قاضي المحكمة (Judiciary Court)</option>
+                              <option value="عصابة تهريب"> عصابات تهريب (Smuggler Cartel)</option>
                             </select>
                             <span className="text-[9px] text-slate-500 font-sans pr-1">:تعديل المهنية</span>
                           </div>
@@ -3069,12 +3075,12 @@ export default function AdvancedModules({
                                   id: crypto.randomUUID(),
                                   timestamp: new Date().toLocaleTimeString(),
                                   type: "system",
-                                  message: `😇 [JAIL ADMIN] Amnesty for @${citizen.username}: warnings counter cleared successfully`
+                                  message: `[JAIL ADMIN] Amnesty for @${citizen.username}: warnings counter cleared successfully`
                                 });
                               }}
                               className="px-2 py-1 bg-rose-955 bg-rose-950/40 border border-rose-900/40 hover:bg-rose-950 text-rose-300 rounded text-[9px] font-bold transition cursor-pointer"
                             >
-                              😇 عفو وتصفير السوابق ({citizen.rpWarnings} مخالفات)
+                               عفو وتصفير السوابق ({citizen.rpWarnings} مخالفات)
                             </button>
                           )}
 
@@ -3083,8 +3089,8 @@ export default function AdvancedModules({
                             type="button"
                             onClick={() => {
                               const carChoices = [
-                                "بوقاتي تشيرون 🏎️", "رولز رويس فانتوم 🚘", "مكلارين P1 🏁", 
-                                "شفروليه تاهو 🚔", "شفروليه كورفيت 🏎️", "مرسيدس G-Class 🚙"
+                                "بوقاتي تشيرون", "رولز رويس فانتوم", "مكلارين P1", 
+                                "شفروليه تاهو", "شفروليه كورفيت", "مرسيدس G-Class"
                               ];
                               const r = carChoices[Math.floor(Math.random() * carChoices.length)];
                               const updatedCars = [...(citizen.rpCars || []), r];
@@ -3094,7 +3100,7 @@ export default function AdvancedModules({
                                 id: crypto.randomUUID(),
                                 timestamp: new Date().toLocaleTimeString(),
                                 type: "system",
-                                message: `🚗 [DMV REGISTRATION] Issued dynamic car keys of "${r}" to Citizen @${citizen.username}`
+                                message: `[DMV REGISTRATION] Issued dynamic car keys of "${r}" to Citizen @${citizen.username}`
                               });
                             }}
                             className="px-2.5 py-1 bg-amber-955 bg-amber-950/40 border border-amber-900/30 hover:bg-amber-950 text-amber-300 rounded text-[10px] font-bold active:scale-95 transition cursor-pointer ml-auto"
@@ -3122,7 +3128,7 @@ export default function AdvancedModules({
             <div className="p-4 bg-emerald-950/20 border border-emerald-950 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <MessageSquare className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-emerald-300">💡 نظام الاقتراحات وإشراك المجتمع المتكامل (Suggestions Bot)</h4>
+                <h4 className="text-xs font-black text-emerald-300"> نظام الاقتراحات وإشراك المجتمع المتكامل (Suggestions Bot)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
                   قم بتمكين هذا النظام لنشر اقتراحات الأعضاء مباشرة في الروم المخصص للتصويت مع تفعيل التصويت التلقائي بأزرار الموافقة والرفض. تستقبل الإدارة كافة الاقتراحات هنا لتعديل لوائحه من "معلق" إلى "مقبول" أو "مرفوض" مع إرفاق تعليق إداري مبرر.
                 </p>
@@ -3138,7 +3144,7 @@ export default function AdvancedModules({
                   value={suggestion.botName}
                   onChange={(e) => setSuggestion({ ...suggestion, botName: e.target.value })}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-emerald-500 focus:outline-none text-slate-200"
-                  placeholder="SuggestBot 💡"
+                  placeholder="SuggestBot"
                 />
               </div>
 
@@ -3149,7 +3155,7 @@ export default function AdvancedModules({
                   value={suggestion.botAvatar}
                   onChange={(e) => setSuggestion({ ...suggestion, botAvatar: e.target.value })}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-emerald-500 focus:outline-none text-slate-200"
-                  placeholder="💡"
+                  placeholder=""
                 />
               </div>
 
@@ -3230,6 +3236,8 @@ export default function AdvancedModules({
                       src={suggestion.bannerUrl}
                       alt="Suggestions Banner"
                       className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </div>
@@ -3237,31 +3245,31 @@ export default function AdvancedModules({
 
                 <div className="p-4 space-y-2.5">
                   <div className="flex items-center gap-1.5 justify-start flex-row-reverse">
-                    <span className="text-sm">{suggestion.botAvatar || "💡"}</span>
-                    <span className="text-xs font-bold text-slate-200">{suggestion.botName || "SuggestBot 💡"}</span>
+                    <span className="text-sm">{suggestion.botAvatar || ""}</span>
+                    <span className="text-xs font-bold text-slate-200">{suggestion.botName || "SuggestBot"}</span>
                     <span className="text-[10px] bg-[#5865f2] px-1 rounded text-white text-[9px] scale-90 font-mono font-bold">BOT</span>
                   </div>
                   
                   <div className="border-t border-[#3f4147] pt-2 space-y-1 text-right">
-                    <span className="text-[10px] text-[#2ecc71] font-bold block">💡 اقتراح جديد للترقية والتطوير:</span>
+                    <span className="text-[10px] text-[#2ecc71] font-bold block"> اقتراح جديد للترقية والتطوير:</span>
                     <p className="text-xs text-[#dbdee1] bg-[#111214]/65 p-2.5 rounded border border-[#1e1f22] italic font-sans leading-relaxed">
                       "نقترح إضافة متجر متكامل بالكامل يُمكّن الأعضاء من شراء رتب صوتية مخصصة ومميزة ومحفزة للتفاعل اليومي بالسيرفر."
                     </p>
                   </div>
                   
                   {suggestion.anonymous ? (
-                    <div className="text-[10px] text-[#949ba4] font-semibold text-right">👤 كاتب الاقتراح: عضو مجهول الهوية (Anonymous)</div>
+                    <div className="text-[10px] text-[#949ba4] font-semibold text-right"> كاتب الاقتراح: عضو مجهول الهوية (Anonymous)</div>
                   ) : (
-                    <div className="text-[10px] text-[#949ba4] font-semibold text-right">👤 كاتب الاقتراح: @papy615 (المعرف الرقمي للمقترح: #1004)</div>
+                    <div className="text-[10px] text-[#949ba4] font-semibold text-right"> كاتب الاقتراح: @papy615 (المعرف الرقمي للمقترح: #1004)</div>
                   )}
 
                   {/* Vote Mockup Buttons */}
                   <div className="flex gap-2 pt-1 font-sans justify-start flex-row-reverse">
                     <button className="flex items-center gap-1.5 px-3 py-1 bg-[#248046] text-white rounded font-bold text-[11px] shadow hover:bg-opacity-95 select-none cursor-pointer">
-                      <span>👍 موافق (25)</span>
+                      <span> موافق (25)</span>
                     </button>
                     <button className="flex items-center gap-1.5 px-3 py-1 bg-[#da373c] text-white rounded font-bold text-[11px] shadow hover:bg-opacity-95 select-none cursor-pointer">
-                      <span>👎 معارض (3)</span>
+                      <span> معارض (3)</span>
                     </button>
                   </div>
                 </div>
@@ -3280,7 +3288,7 @@ export default function AdvancedModules({
                       id: crypto.randomUUID(),
                       timestamp: new Date().toLocaleTimeString(),
                       type: "system",
-                      message: `💡 Suggestions Engine state toggled: ${e.target.checked ? 'ENABLED' : 'DISABLED'}`
+                      message: `Suggestions Engine state toggled: ${e.target.checked ? 'ENABLED' : 'DISABLED'}`
                     });
                   }}
                   className="accent-indigo-550 w-4 h-4 cursor-pointer font-sans"
@@ -3295,7 +3303,7 @@ export default function AdvancedModules({
                   onChange={(e) => setSuggestion({ ...suggestion, autoReact: e.target.checked })}
                   className="accent-indigo-550 w-4 h-4 cursor-pointer"
                 />
-                <span>تفعيل التفاعل التلقائي بالايموجيات (Auto-Reaction ✅/❌)</span>
+                <span>تفعيل التفاعل التلقائي بالايموجيات (Auto-Reaction /)</span>
               </label>
 
               <label className="flex items-center gap-2 bg-slate-950 border border-slate-850 px-4 py-2.5 rounded-lg cursor-pointer hover:bg-slate-900 transition text-xs font-bold font-sans">
@@ -3311,11 +3319,11 @@ export default function AdvancedModules({
 
             {/* Table of active suggestions */}
             <div className="space-y-3 text-right font-sans" style={{ direction: "rtl" }}>
-              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2">📋 الاقتراحات المرفوعة من المجتمع ومراجعتها</h4>
+              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2"> الاقتراحات المرفوعة من المجتمع ومراجعتها</h4>
 
               {suggestion.suggestionsList.length === 0 ? (
                 <div className="py-8 text-center bg-slate-950 border border-slate-850 rounded-xl space-y-1.5">
-                  <span className="text-xl">💡</span>
+                  <span className="text-xl"></span>
                   <p className="text-[11px] text-slate-500 font-bold">لم يقم الأعضاء بنشر أي اقتراحات في الروم حتى الآن.</p>
                 </div>
               ) : (
@@ -3325,8 +3333,8 @@ export default function AdvancedModules({
                       <tr className="bg-slate-900 text-slate-400 font-extrabold border-b border-slate-850">
                         <th className="p-3">العضو الراسل</th>
                         <th className="p-3">الاقتراح بالكامل</th>
-                        <th className="p-3 text-center col-span-1">التصويتات المؤيدة (👍)</th>
-                        <th className="p-3 text-center col-span-1">التصويتات المعارضة (👎)</th>
+                        <th className="p-3 text-center col-span-1">التصويتات المؤيدة ()</th>
+                        <th className="p-3 text-center col-span-1">التصويتات المعارضة ()</th>
                         <th className="p-3">ملاحظة المدير ومبررات القرار</th>
                         <th className="p-3 font-sans">الحالة الحالية</th>
                         <th className="p-3 text-center">الإجراء الفوري</th>
@@ -3343,10 +3351,10 @@ export default function AdvancedModules({
                             {sug.content}
                           </td>
                           <td className="p-3 text-center font-mono text-green-500 font-black">
-                            {sug.upvotes} 👍
+                            {sug.upvotes} 
                           </td>
                           <td className="p-3 text-center font-mono text-red-500 font-black">
-                            {sug.downvotes} 👎
+                            {sug.downvotes} 
                           </td>
                           <td className="p-3 min-w-[200px]">
                             {sug.status === 'pending' ? (
@@ -3367,9 +3375,9 @@ export default function AdvancedModules({
                             {sug.status === 'pending' ? (
                               <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-500 border border-amber-950 text-[10px] font-black uppercase">قيد التصويت</span>
                             ) : sug.status === 'approved' ? (
-                              <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-900/30 text-[10px] font-black uppercase">مقبول ومعتمد ✅</span>
+                              <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-900/30 text-[10px] font-black uppercase">مقبول ومعتمد </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-955 text-[10px] font-black uppercase">مرفوض ❌</span>
+                              <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-955 text-[10px] font-black uppercase">مرفوض </span>
                             )}
                           </td>
                           <td className="p-3 text-center">
@@ -3387,12 +3395,12 @@ export default function AdvancedModules({
                                       id: crypto.randomUUID(),
                                       timestamp: new Date().toLocaleTimeString(),
                                       type: "ticket",
-                                      message: `💡 Suggestion #${sug.id} APPROVED by admin: "${notes}"`
+                                      message: `Suggestion #${sug.id} APPROVED by admin: "${notes}"`
                                     });
                                   }}
                                   className="px-2 py-1 bg-emerald-600 rounded text-white font-black hover:bg-emerald-500 transition cursor-pointer active:scale-95"
                                 >
-                                  اعتماد 👍
+                                  اعتماد 
                                 </button>
                                 <button
                                   type="button"
@@ -3406,12 +3414,12 @@ export default function AdvancedModules({
                                       id: crypto.randomUUID(),
                                       timestamp: new Date().toLocaleTimeString(),
                                       type: "ticket",
-                                      message: `💡 Suggestion #${sug.id} REJECTED by admin`
+                                      message: `Suggestion #${sug.id} REJECTED by admin`
                                     });
                                   }}
                                   className="px-2 py-1 bg-rose-600 rounded text-white font-black hover:bg-rose-500 transition cursor-pointer active:scale-95"
                                 >
-                                  رفض ❌
+                                  رفض 
                                 </button>
                               </div>
                             ) : (
@@ -3434,7 +3442,7 @@ export default function AdvancedModules({
             <div className="p-4 bg-amber-955 bg-amber-950/20 border border-amber-950 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-amber-300 font-sans">🚨 نظام البلاغات والشكاوى السرية المباشرة (Reports System)</h4>
+                <h4 className="text-xs font-black text-amber-300 font-sans"> نظام البلاغات والشكاوى السرية المباشرة (Reports System)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
                   يسمح هذا البوت لأعضاء السيرفر برفع شكاوى سرية للغاية مع إرفاق روابط الأدلة وصور المشاكل. تصل الشكاوى فوراً وبشكل مغلق للإداريين لتحقيق الخصوصية، ومزودة بأزرار الحل الفوري أو رفض البلاغ مع تسجيل تفاصيل الشكاوى.
                 </p>
@@ -3450,7 +3458,7 @@ export default function AdvancedModules({
                   value={report.botName}
                   onChange={(e) => setReport({ ...report, botName: e.target.value })}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-amber-500 focus:outline-none text-slate-200"
-                  placeholder="ReportBot 🚨"
+                  placeholder="ReportBot"
                 />
               </div>
 
@@ -3461,7 +3469,7 @@ export default function AdvancedModules({
                   value={report.botAvatar}
                   onChange={(e) => setReport({ ...report, botAvatar: e.target.value })}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-amber-500 focus:outline-none text-slate-200"
-                  placeholder="⚠️"
+                  placeholder=""
                 />
               </div>
 
@@ -3542,6 +3550,8 @@ export default function AdvancedModules({
                       src={report.bannerUrl}
                       alt="Reports Banner"
                       className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </div>
@@ -3549,30 +3559,30 @@ export default function AdvancedModules({
 
                 <div className="p-4 space-y-2.5 text-right">
                   <div className="flex items-center gap-1.5 justify-start flex-row-reverse">
-                    <span className="text-sm">{report.botAvatar || "⚠️"}</span>
-                    <span className="text-xs font-bold text-slate-200">{report.botName || "ReportBot 🚨"}</span>
+                    <span className="text-sm">{report.botAvatar || ""}</span>
+                    <span className="text-xs font-bold text-slate-200">{report.botName || "ReportBot"}</span>
                     <span className="text-[10px] bg-[#5865f2] px-1 rounded text-white text-[9px] scale-90 font-mono font-bold">BOT</span>
                   </div>
                   
                   <div className="border-t border-[#3f4147] pt-2 space-y-1.5 text-xs text-[#dbdee1]">
                     <div className="grid grid-cols-2 gap-2 text-right justify-start flex-row-reverse">
                       <div className="text-right">
-                        <span className="block text-[10px] text-[#949ba4]">👤 المشتكي:</span>
+                        <span className="block text-[10px] text-[#949ba4]"> المشتكي:</span>
                         <span className="font-bold">@ReporterMember</span>
                       </div>
                       <div className="text-right">
-                        <span className="block text-[10px] text-[#da373c] font-bold">🎯 المشتكى عليه:</span>
+                        <span className="block text-[10px] text-[#da373c] font-bold"> المشتكى عليه:</span>
                         <span className="font-bold">@ViolatorUser</span>
                       </div>
                     </div>
                     
                     <div className="text-right">
-                      <span className="block text-[10px] text-[#949ba4]">⚠️ سبب الشكوى والمخالفة:</span>
+                      <span className="block text-[10px] text-[#949ba4]"> سبب الشكوى والمخالفة:</span>
                       <span className="font-semibold text-white">"محاولة تخريب السيرفر وإزعاج الأعضاء في الشات العام ومخالفة قوانين السيرفر المتكررة."</span>
                     </div>
 
                     <div className="text-right">
-                      <span className="block text-[10px] text-[#949ba4]">📎 المرفقات وروابط الإثبات:</span>
+                      <span className="block text-[10px] text-[#949ba4]"> المرفقات وروابط الإثبات:</span>
                       <span className="text-[#3498db] underline font-mono text-[10px] break-all">https://example.com/proof-screenshot-12.png</span>
                     </div>
                   </div>
@@ -3580,10 +3590,10 @@ export default function AdvancedModules({
                   {/* Actions buttons mockup resembling Discord Buttons attached to log */}
                   <div className="flex gap-2 pt-1 font-sans justify-start flex-row-reverse">
                     <button className="flex items-center gap-1 px-2.5 py-1 bg-[#248046] text-white rounded font-bold text-[10px] shadow select-none cursor-pointer">
-                      <span>✅ حل الشكوى (Resolve)</span>
+                      <span> حل الشكوى (Resolve)</span>
                     </button>
                     <button className="flex items-center gap-1 px-2.5 py-1 bg-[#da373c] text-white rounded font-bold text-[10px] shadow select-none cursor-pointer">
-                      <span>❌ رفض البلاغ (Reject)</span>
+                      <span> رفض البلاغ (Reject)</span>
                     </button>
                   </div>
                 </div>
@@ -3604,11 +3614,11 @@ export default function AdvancedModules({
 
             {/* List of active reports */}
             <div className="space-y-3 text-right font-sans" style={{ direction: "rtl" }}>
-              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2">📂 سجلات البلاغات المستلمة في الإدارة العامة</h4>
+              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2"> سجلات البلاغات المستلمة في الإدارة العامة</h4>
 
               {report.reportsList.length === 0 ? (
                 <div className="py-8 text-center bg-slate-950 border border-slate-850 rounded-xl">
-                  <span className="text-xl">🚨</span>
+                  <span className="text-xl"></span>
                   <p className="text-[11px] text-slate-500 font-bold">كل شيء هادئ! لا توجد شكاوى أو بلاغات مسجلة حالياً.</p>
                 </div>
               ) : (
@@ -3634,7 +3644,7 @@ export default function AdvancedModules({
                           <td className="p-3 font-semibold text-slate-200 leading-relaxed font-sans">{rep.reason}</td>
                           <td className="p-3 font-mono text-[11px] text-indigo-450 font-black">
                             {rep.proof ? (
-                              <a href={rep.proof} target="_blank" rel="noopener noreferrer" className="hover:underline">📎 استعراض المرفق (الأدلة)</a>
+                              <a href={rep.proof} target="_blank" rel="noopener noreferrer" className="hover:underline"> استعراض المرفق (الأدلة)</a>
                             ) : (
                               <span className="text-slate-600">بدون دليل مصور</span>
                             )}
@@ -3661,9 +3671,9 @@ export default function AdvancedModules({
                             ) : rep.status === 'under_review' ? (
                               <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-450 border border-sky-900 text-[10px] font-black uppercase-none">تحت التحقيق</span>
                             ) : rep.status === 'resolved' ? (
-                              <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-900/30 text-[10px] font-black uppercase">مقبول / معاقب ✅</span>
+                              <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-900/30 text-[10px] font-black uppercase">مقبول / معاقب </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded bg-rose-955 bg-rose-950 text-rose-400 border border-rose-955 text-[10px] font-black uppercase">حفظ للرفض 🚫</span>
+                              <span className="px-2 py-0.5 rounded bg-rose-955 bg-rose-950 text-rose-400 border border-rose-955 text-[10px] font-black uppercase">حفظ للرفض </span>
                             )}
                           </td>
                           <td className="p-3 text-center">
@@ -3679,7 +3689,7 @@ export default function AdvancedModules({
                                       id: crypto.randomUUID(),
                                       timestamp: new Date().toLocaleTimeString(),
                                       type: "automod",
-                                      message: `🚨 Report #${rep.id} RESOLVED: Penalty applied to @${rep.reportedUser}`
+                                      message: `Report #${rep.id} RESOLVED: Penalty applied to @${rep.reportedUser}`
                                     });
                                   }}
                                   className="px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-500 rounded font-black transition cursor-pointer active:scale-95"
@@ -3696,7 +3706,7 @@ export default function AdvancedModules({
                                       id: crypto.randomUUID(),
                                       timestamp: new Date().toLocaleTimeString(),
                                       type: "system",
-                                      message: `🚨 Report #${rep.id} DISMISSED`
+                                      message: `Report #${rep.id} DISMISSED`
                                     });
                                   }}
                                   className="px-2.5 py-1 bg-rose-600 text-white hover:bg-rose-500 rounded font-black transition cursor-pointer active:scale-95"
@@ -3724,7 +3734,7 @@ export default function AdvancedModules({
             <div className="p-4 bg-rose-950/20 border border-rose-955 border-rose-950 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <AlertCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5 animate-pulse" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-rose-300">🔨 نظام التحذيرات والعقوبات التراكمية (Warnings & Infractions)</h4>
+                <h4 className="text-xs font-black text-rose-300"> نظام التحذيرات والعقوبات التراكمية (Warnings & Infractions)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans font-sans">
                   حافظ على انضباط سيرفرك بدقة فائقة! يمكنك التحكم بأقصى عدد من التحذيرات التي يحصل عليها العضو قبل تطبيق الإجراء التلقائي الصارم (Ban/Kick/Mute). تستطيع الإدارة العامة كذلك كتابة تفاصيل كل تحذير وإصدارها أو سحبها بلحظة واحدة.
                 </p>
@@ -3740,7 +3750,7 @@ export default function AdvancedModules({
                   value={warning.botName}
                   onChange={(e) => setWarning({ ...warning, botName: e.target.value })}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-rose-500 focus:outline-none text-slate-200"
-                  placeholder="PunishBot 🔨"
+                  placeholder="PunishBot"
                 />
               </div>
 
@@ -3805,11 +3815,11 @@ export default function AdvancedModules({
 
             {/* List and warn tools */}
             <div className="space-y-4 text-right font-sans" style={{ direction: "rtl" }}>
-              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2">📋 لائحة العقوبات وسجلات المخالفات الحالية بداخل السيرفر</h4>
+              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2"> لائحة العقوبات وسجلات المخالفات الحالية بداخل السيرفر</h4>
 
               {warning.warningsList.length === 0 ? (
                 <div className="py-8 text-center bg-slate-950 border border-slate-850 rounded-xl font-sans">
-                  <span className="text-xl">🕊️</span>
+                  <span className="text-xl"></span>
                   <p className="text-[11px] text-slate-500 font-bold">السيرفر يسوده السلام والمحبة التامة، خالي من أي مخالفات أو عقوبات مسجلة!</p>
                 </div>
               ) : (
@@ -3841,12 +3851,12 @@ export default function AdvancedModules({
                                   id: crypto.randomUUID(),
                                   timestamp: new Date().toLocaleTimeString(),
                                   type: "automod",
-                                  message: `🔨 Cleared 1 warning from @${warn.username} by setup controller.`
+                                  message: `Cleared 1 warning from @${warn.username} by setup controller.`
                                 });
                               }}
                               className="px-2.5 py-1 bg-rose-950 text-rose-400 hover:bg-rose-905 hover:bg-rose-900 hover:text-white rounded text-[10px] font-black cursor-pointer transition select-none active:scale-95"
                             >
-                              سحب التنبيه 🗑️
+                              سحب التنبيه 
                             </button>
                           </td>
                         </tr>
@@ -3865,7 +3875,7 @@ export default function AdvancedModules({
             <div className="p-4 bg-sky-950/20 border border-sky-950 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <Terminal className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-sky-300 font-sans">💬 محرك البناء والردود التلقائية الذكي (Auto-Responses Builder)</h4>
+                <h4 className="text-xs font-black text-sky-300 font-sans"> محرك البناء والردود التلقائية الذكي (Auto-Responses Builder)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
                   وفر أوقات فريق الدعم والمشرفين! من خلال هذا المحرك، يمكنك إدخل كلمات مفتاحية معينة أو عبارات متكررة شائعة، ليقوم البوت فوراً بالرد على السائل بشكل ذاتي بمجرد تطابق العبارة مع قاعدة البيانات الخاصة بك بسرعة فائقة.
                 </p>
@@ -3888,7 +3898,7 @@ export default function AdvancedModules({
                       id: crypto.randomUUID(),
                       timestamp: new Date().toLocaleTimeString(),
                       type: "system",
-                      message: `💬 Auto-Response parser toggled to: ${e.target.checked ? "ON" : "OFF"}`
+                      message: `Auto-Response parser toggled to: ${e.target.checked ? "ON" : "OFF"}`
                     });
                   }}
                   className="accent-indigo-550 w-4 h-4 cursor-pointer"
@@ -3899,7 +3909,7 @@ export default function AdvancedModules({
 
             {/* Creator form */}
             <div className="p-4 bg-slate-950 rounded-xl border border-slate-850 space-y-4 text-right" style={{ direction: "rtl" }}>
-              <span className="block text-[11px] font-black uppercase text-indigo-400 tracking-wider">➕ إضافة رد تلقائي جديد لقاعدة البيانات (Create Response Rule)</span>
+              <span className="block text-[11px] font-black uppercase text-indigo-400 tracking-wider"> إضافة رد تلقائي جديد لقاعدة البيانات (Create Response Rule)</span>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-sans">
                 <div className="space-y-1">
@@ -3931,7 +3941,7 @@ export default function AdvancedModules({
                     type="button"
                     onClick={() => {
                       if (!newResponseTrigger.trim() || !newResponseReply.trim()) {
-                        alert("⚠️ يرجى تعبئة الكلمة المحفزة وجواب البوت المبرمج أولاً!");
+                        alert("يرجى تعبئة الكلمة المحفزة وجواب البوت المبرمج أولاً!");
                         return;
                       }
                       const newItem = {
@@ -3945,7 +3955,7 @@ export default function AdvancedModules({
                         id: crypto.randomUUID(),
                         timestamp: new Date().toLocaleTimeString(),
                         type: "system",
-                        message: `💬 Added auto-response trigger: "${newResponseTrigger}"`
+                        message: `Added auto-response trigger: "${newResponseTrigger}"`
                       });
                       setNewResponseTrigger("");
                       setNewResponseReply("");
@@ -3953,7 +3963,7 @@ export default function AdvancedModules({
                     className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs py-[7.5px] rounded border border-indigo-500/10 cursor-pointer active:scale-95 transition-all text-center flex items-center justify-center gap-1.5"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>تسجيل بالقاعدة 📝</span>
+                    <span>تسجيل بالقاعدة </span>
                   </button>
                 </div>
 
@@ -3972,7 +3982,7 @@ export default function AdvancedModules({
 
             {/* List responses */}
             <div className="space-y-3 text-right font-sans" style={{ direction: "rtl" }}>
-              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2">📋 القواعد والردود التلقائية النشطة والمسجلة حالياً</h4>
+              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2"> القواعد والردود التلقائية النشطة والمسجلة حالياً</h4>
 
               {autoResponse.responses.length === 0 ? (
                 <div className="py-8 text-center bg-slate-950 border border-slate-850 rounded-xl font-sans">
@@ -3991,7 +4001,7 @@ export default function AdvancedModules({
                             id: crypto.randomUUID(),
                             timestamp: new Date().toLocaleTimeString(),
                             type: "system",
-                            message: `💬 Removed auto-response trigger ID: ${res.id}`
+                            message: `Removed auto-response trigger ID: ${res.id}`
                           });
                         }}
                         className="absolute left-3.5 top-3.5 p-1 bg-red-950/40 border border-red-900/30 text-red-400 hover:bg-rose-905 hover:bg-red-900 hover:text-white rounded cursor-pointer transition select-none active:scale-95"
@@ -4002,7 +4012,7 @@ export default function AdvancedModules({
 
                       <div className="flex gap-2 items-center flex-wrap font-sans">
                         <span className="px-2 py-0.5 rounded bg-indigo-950 border border-indigo-900/30 text-[10px] font-black text-indigo-400">
-                          {res.matchType === 'exact' ? "تطابق كامل 🔒" : "كلمة مفتاحية 🔑"}
+                          {res.matchType === 'exact' ? "تطابق كامل" : "كلمة مفتاحية"}
                         </span>
                         <div className="text-xs font-bold text-slate-100 font-mono text-left" style={{ direction: "ltr" }}>
                           Trigger: <span className="text-emerald-400">"{res.trigger}"</span>
@@ -4026,9 +4036,9 @@ export default function AdvancedModules({
             <div className="p-4 bg-blue-950/20 border border-blue-950 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <Star className="w-5 h-5 text-[#E67E22] shrink-0 mt-0.5 animate-spin-slow" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-blue-300">🎁 بوت قيف_اواي والفعاليات والجوائز (Giveaways Manager)</h4>
+                <h4 className="text-xs font-black text-blue-300"> بوت قيف_اواي والفعاليات والجوائز (Giveaways Manager)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans font-sans">
-                  قم بإنشاء سحوبات أوتوماتيكية وقيف_اواي لمكافأة الأعضاء وزيادة حركة التفاعل بسيرفرك! يمكن للأعضاء المشاركة بضغطة زر (🎉)، وعند انتهاء المؤقت يختار البوت عشوائياً الفائزين، مع إرسال منشن في شات المسابقات للمصداقية.
+                  قم بإنشاء سحوبات أوتوماتيكية وقيف_اواي لمكافأة الأعضاء وزيادة حركة التفاعل بسيرفرك! يمكن للأعضاء المشاركة بضغطة زر ()، وعند انتهاء المؤقت يختار البوت عشوائياً الفائزين، مع إرسال منشن في شات المسابقات للمصداقية.
                 </p>
               </div>
             </div>
@@ -4042,7 +4052,7 @@ export default function AdvancedModules({
                   value={giveaway.botName}
                   onChange={(e) => setGiveaway({ ...giveaway, botName: e.target.value })}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-indigo-500 focus:outline-none text-slate-200"
-                  placeholder="GiveawayBot 🎉"
+                  placeholder="GiveawayBot"
                 />
               </div>
 
@@ -4128,7 +4138,7 @@ export default function AdvancedModules({
 
             {/* Launch giveaway post block */}
             <div className="p-4 bg-slate-950 border border-slate-850 rounded-xl space-y-4 text-right font-sans" style={{ direction: "rtl" }}>
-              <span className="block text-[11px] uppercase text-indigo-400 font-extrabold tracking-wider font-sans">🎉 إطلاق ومبرمجة قيف_اواي تفاعلي جديد فوراً (Create New Giveaway)</span>
+              <span className="block text-[11px] uppercase text-indigo-400 font-extrabold tracking-wider font-sans"> إطلاق ومبرمجة قيف_اواي تفاعلي جديد فوراً (Create New Giveaway)</span>
 
               <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5 font-sans">
                 <div className="md:col-span-2 space-y-1 font-sans">
@@ -4138,7 +4148,7 @@ export default function AdvancedModules({
                     value={newGiveawayPrize}
                     onChange={(e) => setNewGiveawayPrize(e.target.value)}
                     className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-350 font-bold focus:border-indigo-500 focus:outline-none"
-                    placeholder="مثال: رتبة كبار الشخصيات VIP ⚜️ + كاش 🪙"
+                    placeholder="مثال: رتبة كبار الشخصيات VIP + كاش"
                   />
                 </div>
 
@@ -4169,7 +4179,7 @@ export default function AdvancedModules({
                   type="button"
                   onClick={() => {
                     if (!newGiveawayPrize.trim()) {
-                      alert("⚠️ يرجى تحديد الجائزة أولاً قبل محاولة إطلاق القيف اواي السحب!");
+                      alert("يرجى تحديد الجائزة أولاً قبل محاولة إطلاق القيف اواي السحب!");
                       return;
                     }
                     const newItem = {
@@ -4187,20 +4197,20 @@ export default function AdvancedModules({
                       id: crypto.randomUUID(),
                       timestamp: new Date().toLocaleTimeString(),
                       type: "system",
-                      message: `🎁 Giveaway opened for "${newGiveawayPrize}" with ${newGiveawayWinners} winner(s).`
+                      message: `Giveaway opened for "${newGiveawayPrize}" with ${newGiveawayWinners} winner(s).`
                     });
                     setNewGiveawayPrize("");
                   }}
                   className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-[7.5px] rounded border border-emerald-500/10 cursor-pointer active:scale-95 transition-all text-center flex items-center justify-center gap-1.5 md:col-span-4"
                 >
-                  <span>🚀 إطلاق سحب القيف اواي ونشره بالقنوات</span>
+                  <span> إطلاق سحب القيف اواي ونشره بالقنوات</span>
                 </button>
               </div>
             </div>
 
             {/* List active and ended contest */}
             <div className="space-y-3 text-right font-sans" style={{ direction: "rtl" }}>
-              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2 font-sans">📋 لائحة المسابقات النشطة والأرشيف والمشاركات الحالية</h4>
+              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2 font-sans"> لائحة المسابقات النشطة والأرشيف والمشاركات الحالية</h4>
 
               {giveaway.giveawaysList.length === 0 ? (
                 <div className="py-8 text-center bg-slate-950 border border-slate-850 rounded-xl font-sans">
@@ -4212,36 +4222,36 @@ export default function AdvancedModules({
                     <div key={gw.id} className="p-4 bg-slate-950 border border-slate-850 rounded-xl space-y-3 relative group font-sans">
                       <div className="flex items-center justify-between font-sans">
                         {gw.status === 'active' ? (
-                          <span className="px-2 py-0.5 rounded bg-blue-950/60 text-blue-400 border border-blue-900 text-[10px] font-black uppercase animate-pulse">السحب جاري 🎟️</span>
+                          <span className="px-2 py-0.5 rounded bg-blue-950/60 text-blue-400 border border-blue-900 text-[10px] font-black uppercase animate-pulse">السحب جاري </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded bg-slate-850 text-slate-400 border border-slate-800 text-[10px] font-black uppercase">انتهى السحب 🛑</span>
+                          <span className="px-2 py-0.5 rounded bg-slate-850 text-slate-400 border border-slate-800 text-[10px] font-black uppercase">انتهى السحب </span>
                         )}
                         <span className="text-[10px] text-slate-500 font-mono">ID: {gw.id}</span>
                       </div>
 
                       <h4 className="text-sm font-black text-slate-100 flex items-center gap-1.5">
-                        <span>🏆</span>
+                        <span></span>
                         <span className="text-indigo-400 font-sans">{gw.prize}</span>
                       </h4>
 
                       <div className="text-[11px] text-slate-400 space-y-1 font-mono">
                         <div className="flex justify-between font-mono">
-                          <span className="text-slate-350">👥 اجمالي المشاركين:</span>
+                          <span className="text-slate-350"> اجمالي المشاركين:</span>
                           <span className="font-extrabold text-indigo-400 font-mono">{gw.participants.length} عضو</span>
                         </div>
                         <div className="flex justify-between font-mono">
-                          <span className="text-slate-350">🎯 عدد الفائزين المطلوب:</span>
+                          <span className="text-slate-350"> عدد الفائزين المطلوب:</span>
                           <span className="font-bold font-mono">{gw.winnerCount} فائز</span>
                         </div>
                         <div className="flex justify-between font-mono">
-                          <span className="text-slate-350">🕒 تاريخ وتوقيت الانتهاء:</span>
+                          <span className="text-slate-350"> تاريخ وتوقيت الانتهاء:</span>
                           <span className="font-mono text-slate-305">{gw.endsAt}</span>
                         </div>
                       </div>
 
                       {gw.status === 'ended' && gw.winners && (
                         <div className="p-2.5 bg-emerald-950/30 border border-emerald-900/30 text-emerald-400 rounded-lg text-xs font-sans space-y-1">
-                          <span className="block font-black text-[10px] uppercase text-emerald-500">الفائزون المحظوظون 🎉:</span>
+                          <span className="block font-black text-[10px] uppercase text-emerald-500">الفائزون المحظوظون :</span>
                           <div className="font-extrabold font-mono text-[11px] flex gap-2 flex-wrap">
                             {gw.winners.map(w => (
                               <span key={w} className="bg-emerald-950 border border-emerald-900 px-2 py-0.5 rounded">@{w}</span>
@@ -4268,12 +4278,12 @@ export default function AdvancedModules({
                               id: crypto.randomUUID(),
                               timestamp: new Date().toLocaleTimeString(),
                               type: "system",
-                              message: `🎁 Giveaway #${gw.id} ended. Winners rolled: ${picked.join(', ')}`
+                              message: `Giveaway #${gw.id} ended. Winners rolled: ${picked.join(', ')}`
                             });
                           }}
                           className="w-full py-1.5 px-3 bg-[#E67E22] hover:bg-[#D35400] text-slate-950 font-black text-xs rounded transition-all cursor-pointer select-none active:scale-95 text-center font-sans"
                         >
-                          🎉 سحب وإعلان الفائزين الآن | End & Roll Winners
+                           سحب وإعلان الفائزين الآن | End & Roll Winners
                         </button>
                       )}
                     </div>
@@ -4290,7 +4300,7 @@ export default function AdvancedModules({
             <div className="p-4 bg-purple-950/20 border border-purple-900/40 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <BookOpen className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-purple-300">⚖️ نظام القوانين التفاعلية بالخيارات المنسدلة (Rules Selection)</h4>
+                <h4 className="text-xs font-black text-purple-300"> نظام القوانين التفاعلية بالخيارات المنسدلة (Rules Selection)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
                   يسمح هذا البوت التلقائي بنشر لوائح القوانين والأنظمة الرسمية مقسمة بداخل قوائم خيارات منسدلة أنيقة. يختار العضو نوع القانون (مثل قوانين الإدارة، الشؤون العامة، قوانين السرية) ليقوم البوت بعرض اللائحة كاملة في إمبيد منسق فوراً في القناة لتأمين سهولة وسلاسة التصفح لكافة الأعضاء بلا زحمة رسائل.
                 </p>
@@ -4323,6 +4333,8 @@ export default function AdvancedModules({
                       src={rulesBot.bannerUrl}
                       alt="Rules Banner"
                       className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </div>
@@ -4330,7 +4342,7 @@ export default function AdvancedModules({
 
                 <div className="p-4 space-y-2.5">
                   <div className="flex items-center gap-1.5 justify-start flex-row-reverse text-right">
-                    <span className="text-sm">{rulesBot.botAvatar || "⚖️"}</span>
+                    <span className="text-sm">{rulesBot.botAvatar || ""}</span>
                     <span className="text-xs font-bold text-[#f2f3f5]">{rulesBot.botName || "LawyerBot • دستور السيرفر"}</span>
                     <span className="text-[10px] bg-[#5865f2] px-1 rounded text-white text-[9px] scale-90 font-mono font-bold">BOT</span>
                   </div>
@@ -4338,7 +4350,7 @@ export default function AdvancedModules({
                   {previewCatId === null ? (
                     // Main overview card
                     <div className="space-y-1 text-right">
-                      <h4 className="font-extrabold text-[#f2f3f5] text-sm">⚖️ دستور وقوانين السيرفر الرسمية</h4>
+                      <h4 className="font-extrabold text-[#f2f3f5] text-sm"> دستور وقوانين السيرفر الرسمية</h4>
                       <p className="text-xs text-[#dbdee1] leading-relaxed">
                         يرجى اختيار القسم أو لائحة القوانين التي تود مراجعتها من خلال القائمة المنسدلة في الأسفل لقراءة البنود والتعليمات بكل سلاسة.
                       </p>
@@ -4360,7 +4372,7 @@ export default function AdvancedModules({
                             onClick={() => setPreviewCatId(null)}
                             className="bg-[#4e5058] hover:bg-[#6d6f78] text-white text-[9px] font-bold px-2 py-0.5 rounded cursor-pointer leading-none"
                           >
-                            ↩️ البداية
+                             البداية
                           </button>
                         </div>
                         <div className="bg-[#1e1f22]/90 p-3 rounded-lg border border-[#1e1f22] space-y-2 text-[11px] text-[#dbdee1] leading-relaxed">
@@ -4391,7 +4403,7 @@ export default function AdvancedModules({
                         className="w-full bg-[#1e1f22] hover:bg-[#35363c] text-[#dbdee1] rounded border border-[#3f4147] px-3 py-1.5 text-xs font-semibold focus:outline-none cursor-pointer"
                         style={{ direction: "rtl" }}
                       >
-                        <option value="main">⚖️ اختر لـائـحـة القـوانيـن | Select Category...</option>
+                        <option value="main"> اختر لـائـحـة القـوانيـن | Select Category...</option>
                         {rulesBot.categories.map((cat) => (
                           <option key={cat.id} value={cat.id}>
                             {cat.icon} {cat.name}
@@ -4424,7 +4436,7 @@ export default function AdvancedModules({
                   value={rulesBot.botAvatar}
                   onChange={(e) => handleUpdateRulesBot("botAvatar", e.target.value)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-purple-500 focus:outline-none text-slate-200"
-                  placeholder="مثال: ⚖️"
+                  placeholder="مثال:"
                 />
               </div>
             </div>
@@ -4477,7 +4489,7 @@ export default function AdvancedModules({
 
             {/* Categories & Rules Customizer */}
             <div className="space-y-4 text-right" style={{ direction: "rtl" }}>
-              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2">📂 تهيئة وتخصيص تصنيفات القوانين وبنودها</h4>
+              <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2"> تهيئة وتخصيص تصنيفات القوانين وبنودها</h4>
               
               {/* Add New Category form */}
               <div className="p-4 bg-slate-950/60 border border-slate-850 rounded-xl space-y-4">
@@ -4499,13 +4511,13 @@ export default function AdvancedModules({
                       onChange={(e) => setNewCatIcon(e.target.value)}
                       className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-xs font-bold focus:border-purple-500 focus:outline-none text-slate-300"
                     >
-                      <option value="⚖️">⚖️ ميزان</option>
-                      <option value="📜">📜 لفافة ورق</option>
-                      <option value="🛡️">🛡️ درع</option>
-                      <option value="🚨">🚨 تنبيه</option>
-                      <option value="💼">💼 حقيبة</option>
-                      <option value="🚗">🚗 سيارة</option>
-                      <option value="🕶️">🕶️ نظارات</option>
+                      <option value=""> ميزان</option>
+                      <option value=""> لفافة ورق</option>
+                      <option value=""> درع</option>
+                      <option value=""> تنبيه</option>
+                      <option value=""> حقيبة</option>
+                      <option value=""> سيارة</option>
+                      <option value=""> نظارات</option>
                     </select>
                   </div>
                   <button
@@ -4601,9 +4613,9 @@ export default function AdvancedModules({
             <div className="p-4 bg-emerald-950/20 border border-emerald-900/40 rounded-xl flex gap-3.5 items-start text-right" style={{ direction: "rtl" }}>
               <FileText className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-xs font-black text-emerald-300">🌴 نظام إدارة الموارد البشرية والطلبات الصارمة (HR Automation)</h4>
+                <h4 className="text-xs font-black text-emerald-300"> نظام إدارة الموارد البشرية والطلبات الصارمة (HR Automation)</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
-                  يسمح هذا البوت للإداريين والمشرفين بطلب إجازة مؤقتة أو إنهاء تكليف بالاستقالة عبر النقر على أزرار تفاعلية وكتابة السبب. تفوض الإدارات العليا بمراجعتها فورياً وإصدار القرار، حيث يعطى المجاز رتبة **[ في إجازة 🌴 ]** تسكيناً لوضعه، ويجرد المستقيل كلياً من رتبه وصلاحياته ويعاد كلياً لرتبة **[ عضو 👤 ]** بأمان تام.
+                  يسمح هذا البوت للإداريين والمشرفين بطلب إجازة مؤقتة أو إنهاء تكليف بالاستقالة عبر النقر على أزرار تفاعلية وكتابة السبب. تفوض الإدارات العليا بمراجعتها فورياً وإصدار القرار، حيث يعطى المجاز رتبة **[ في إجازة  ]** تسكيناً لوضعه، ويجرد المستقيل كلياً من رتبه وصلاحياته ويعاد كلياً لرتبة **[ عضو  ]** بأمان تام.
                 </p>
               </div>
             </div>
@@ -4628,7 +4640,7 @@ export default function AdvancedModules({
                   value={leaveConfig.botAvatar}
                   onChange={(e) => handleUpdateLeaveConfig("botAvatar", e.target.value)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-emerald-500 focus:outline-none text-slate-200"
-                  placeholder="مثال: 📇"
+                  placeholder="مثال:"
                 />
               </div>
 
@@ -4714,7 +4726,7 @@ export default function AdvancedModules({
                     onChange={(e) => handleUpdateLeaveConfig("reviewChannelId", e.target.value)}
                     className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold focus:border-emerald-500 focus:outline-none text-slate-200 cursor-pointer"
                   >
-                    <option value="">🚫 الأولى (بحث تلقائي بالاسم أو أول روم)</option>
+                    <option value=""> الأولى (بحث تلقائي بالاسم أو أول روم)</option>
                     {channels.filter(c => c.type === 'text').map(ch => (
                       <option key={ch.id} value={ch.id}>#{ch.name}</option>
                     ))}
@@ -4747,6 +4759,8 @@ export default function AdvancedModules({
                       src={leaveConfig.bannerUrl}
                       alt="HR Banner"
                       className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </div>
@@ -4754,12 +4768,12 @@ export default function AdvancedModules({
 
                 <div className="p-4 space-y-2.5">
                   <div className="flex items-center gap-1.5 justify-start flex-row-reverse">
-                    <span className="text-sm">{leaveConfig.botAvatar || "📇"}</span>
+                    <span className="text-sm">{leaveConfig.botAvatar || ""}</span>
                     <span className="text-xs font-bold text-slate-200">{leaveConfig.botName || "OfficeBot • الموارد البشرية"}</span>
                     <span className="text-[10px] bg-[#5865f2] px-1 rounded text-white text-[9px] scale-90 font-mono font-bold">BOT</span>
                   </div>
                   
-                  <h4 className="font-extrabold text-[#f2f3f5] text-sm truncate">🌴 شؤون الموظفين والإجازات والاستقالات</h4>
+                  <h4 className="font-extrabold text-[#f2f3f5] text-sm truncate"> شؤون الموظفين والإجازات والاستقالات</h4>
                   <p className="text-xs text-[#dbdee1] leading-relaxed">
                     خاص بتقديم رغبات الإجازات المؤقتة أو تقديم طلبات الاستقالة الرسمية كعضو في الإدارة. انقر فوق الزر المناسب للبدء بقفل الأوراق ومراجعتها كلياً.
                   </p>
@@ -4767,10 +4781,10 @@ export default function AdvancedModules({
                   {/* Action row buttons replica */}
                   <div className="flex gap-2.5 pt-1.5 justify-start flex-row-reverse">
                     <button className="flex items-center gap-1 px-3 py-1.5 bg-[#5865f2] text-white rounded font-bold text-xs shadow select-none cursor-pointer">
-                      <span>طلب إجازة مؤقتة 🌴</span>
+                      <span>طلب إجازة مؤقتة </span>
                     </button>
                     <button className="flex items-center gap-1 px-3 py-1.5 bg-[#da373c] text-white rounded font-bold text-xs shadow select-none cursor-pointer">
-                      <span>تقديم طلب الاستقالة 🚪</span>
+                      <span>تقديم طلب الاستقالة </span>
                     </button>
                   </div>
                 </div>
@@ -4781,16 +4795,16 @@ export default function AdvancedModules({
             <div className="space-y-4 text-right" style={{ direction: "rtl" }}>
               <h4 className="text-xs font-black text-slate-200 border-b border-slate-850 pb-2 flex items-center gap-1.5 justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span>📁 طلبات الإجازات والاستقالات الإدارية المعلقة</span>
+                  <span> طلبات الإجازات والاستقالات الإدارية المعلقة</span>
                   <span className="px-2 py-0.5 rounded bg-teal-900 border border-teal-850 text-[10px] text-white">إدارات شؤون الوظائف</span>
                 </div>
               </h4>
 
               {leaveConfig.requests.length === 0 ? (
                 <div className="py-8 text-center bg-slate-950 border border-slate-850 rounded-xl space-y-2">
-                  <div className="text-lg">🌴</div>
+                  <div className="text-lg"></div>
                   <p className="text-[11px] text-slate-500 font-bold">لا يوجد أي طلبات إجازة أو استقالة مسجلة باللوائح حالياً.</p>
-                  <p className="text-[10px] text-slate-600 font-sans">لتجربة الفرز، توجه إلى قناة <span className="text-indigo-400">#🌴-اجازات-استقالات</span> بداخل محاكي ديسكورد باليمين واطلب إجازة أو استقالة للعضو papy615!</p>
+                  <p className="text-[10px] text-slate-600 font-sans">لتجربة الفرز، توجه إلى قناة <span className="text-indigo-400">#-اجازات-استقالات</span> بداخل محاكي ديسكورد باليمين واطلب إجازة أو استقالة للعضو papy615!</p>
                 </div>
               ) : (
                 <div className="overflow-x-auto rounded-xl border border-slate-850 bg-slate-950">
@@ -4820,11 +4834,11 @@ export default function AdvancedModules({
                           <td className="p-3">
                             {req.type === 'leave' ? (
                               <span className="px-2 py-1 rounded bg-yellow-950/40 border border-yellow-900/30 text-yellow-500 font-bold">
-                                🌴 طلب إجازة مؤقتة
+                                 طلب إجازة مؤقتة
                               </span>
                             ) : (
                               <span className="px-2 py-1 rounded bg-rose-950/40 border border-rose-900/30 text-rose-500 font-bold">
-                                🚪 طلب استقالة نهائية
+                                 طلب استقالة نهائية
                               </span>
                             )}
                           </td>
@@ -4848,12 +4862,12 @@ export default function AdvancedModules({
                             )}
                             {req.status === 'approved' && (
                               <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-900/30 text-[10px] font-extrabold uppercase">
-                                تم الاعتماد بنجاح ✅
+                                تم الاعتماد بنجاح 
                               </span>
                             )}
                             {req.status === 'rejected' && (
                               <span className="px-2 py-0.5 rounded bg-rose-950/60 text-rose-400 border border-rose-950 text-[10px] font-extrabold uppercase">
-                                تم رفض الطلب ❌
+                                تم رفض الطلب 
                               </span>
                             )}
                           </td>
@@ -4870,7 +4884,7 @@ export default function AdvancedModules({
                                       id: crypto.randomUUID(),
                                       timestamp: new Date().toLocaleTimeString(),
                                       type: "application",
-                                      message: `📋 Approved HR submission for @${req.username} via Config Panel.`
+                                      message: `Approved HR submission for @${req.username} via Config Panel.`
                                     });
 
                                     // Update leaveConfig request directly
@@ -4882,7 +4896,7 @@ export default function AdvancedModules({
                                       if (m.username === req.username) {
                                         return {
                                           ...m,
-                                          role: req.type === 'leave' ? "في إجازة 🌴" : "عضو 👤",
+                                          role: req.type === 'leave' ? "في إجازة" : "عضو",
                                           roleColor: req.type === 'leave' ? "#F1C40F" : "#95A5A6"
                                         };
                                       }
@@ -4924,7 +4938,7 @@ export default function AdvancedModules({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-3">
               <div className="space-y-1 text-right" style={{ direction: "rtl" }}>
                 <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2 justify-end">
-                  <span className="text-lg">🏆</span>
+                  <span className="text-lg"></span>
                   <span>نظام مستويات وتفاعل الأعضاء (Levels & XP System)</span>
                 </h3>
                 <p className="text-xs text-slate-500">نظام خبرة تلقائي يحفز الأعضاء على التفاعل والكتابة المستمرة داخل السيرفر للحصول على رتب تشريفية متقدمة.</p>
@@ -5016,7 +5030,7 @@ export default function AdvancedModules({
 
                 {/* Role rewards workspace */}
                 <div className="p-4 bg-slate-950 rounded-xl border border-slate-850 text-right space-y-4" style={{ direction: "rtl" }}>
-                  <span className="block text-[11px] font-extrabold uppercase text-indigo-400 tracking-wider font-mono">🏆 جوائز الرتب عند الوصول لمستوى معين (Level Rewards Setups)</span>
+                  <span className="block text-[11px] font-extrabold uppercase text-indigo-400 tracking-wider font-mono"> جوائز الرتب عند الوصول لمستوى معين (Level Rewards Setups)</span>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end p-3 bg-slate-900/60 rounded-lg border border-slate-850">
                     <div className="space-y-1 text-right">
@@ -5033,7 +5047,7 @@ export default function AdvancedModules({
                       <span className="block text-[10px] text-slate-400 mb-1">اسم الرتبة الممنوحة بالتوجيه (Reward Role Name):</span>
                       <input
                         type="text"
-                        placeholder="مثال: متفاعل برونزي 🥉"
+                        placeholder="مثال: متفاعل برونزي"
                         value={newRewardRoleName}
                         onChange={(e) => setNewRewardRoleName(e.target.value)}
                         className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200"
@@ -5044,7 +5058,7 @@ export default function AdvancedModules({
                       onClick={handleLevelRewardAdd}
                       className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs py-2 rounded transition cursor-pointer"
                     >
-                      إضافة جائزة رتبة جديدة ➕
+                      إضافة جائزة رتبة جديدة 
                     </button>
                   </div>
 
@@ -5064,7 +5078,7 @@ export default function AdvancedModules({
                           </button>
                           <div className="flex items-center gap-2">
                             <span className="bg-indigo-950/50 text-indigo-400 px-1.5 py-0.5 rounded font-mono text-[10px]">Lvl {reward.level}</span>
-                            <span className="font-bold text-slate-300">← {reward.roleName}</span>
+                            <span className="font-bold text-slate-300"> {reward.roleName}</span>
                           </div>
                         </div>
                       ))}
@@ -5074,7 +5088,7 @@ export default function AdvancedModules({
 
                 {/* Scoreboard / Leaderboard simulation preview */}
                 <div className="p-4 bg-slate-950 rounded-xl border border-slate-850 text-right space-y-4 font-sans" style={{ direction: "rtl" }}>
-                  <span className="block text-[11px] font-extrabold uppercase text-amber-500 tracking-wider font-mono">🏆 لائحة الصدارة الافتراضية للنشاط وفحوصات الـ XP (Leaderboard Preview)</span>
+                  <span className="block text-[11px] font-extrabold uppercase text-amber-500 tracking-wider font-mono"> لائحة الصدارة الافتراضية للنشاط وفحوصات الـ XP (Leaderboard Preview)</span>
                   <div className="divide-y divide-slate-850 bg-slate-900 border border-slate-850 rounded-xl overflow-hidden">
                     {levelConfig.leaderboard.map((xpUser, idx) => (
                       <div key={xpUser.id} className="p-3 flex items-center justify-between hover:bg-slate-900/60">
@@ -5088,7 +5102,7 @@ export default function AdvancedModules({
                             {xpUser.avatar}
                           </span>
                           <span className="font-mono text-slate-500 text-xs w-5 text-center font-black">
-                            {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`}
+                            {idx === 0 ? "" : idx === 1 ? "" : idx === 2 ? "" : `#${idx + 1}`}
                           </span>
                         </div>
                       </div>
@@ -5111,7 +5125,7 @@ export default function AdvancedModules({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-3">
               <div className="space-y-1 text-right" style={{ direction: "rtl" }}>
                 <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2 justify-end">
-                  <span className="text-lg">🎭</span>
+                  <span className="text-lg"></span>
                   <span>رتب التفاعل الذاتي والتحكم بالأزرار (Button Roles)</span>
                 </h3>
                 <p className="text-xs text-slate-500">تسمح للأعضاء بالحصول على رتب اختيار الاهتمام بطريقة مريحة وفورية بمجرد الضغط المباشر على أزرار البوت المنسقة.</p>
@@ -5211,7 +5225,7 @@ export default function AdvancedModules({
 
                 {/* Adding roles list panel */}
                 <div className="p-4 bg-slate-950 rounded-xl border border-slate-850 space-y-4 text-right">
-                  <span className="block text-[11px] font-extrabold uppercase text-pink-400 tracking-wider font-mono">🛠️ تخصيص الأزرار والرتب المتاحة (Active Interactive Buttons Selection)</span>
+                  <span className="block text-[11px] font-extrabold uppercase text-pink-400 tracking-wider font-mono"> تخصيص الأزرار والرتب المتاحة (Active Interactive Buttons Selection)</span>
                   
                   <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-850 space-y-3">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right">
@@ -5219,7 +5233,7 @@ export default function AdvancedModules({
                         <span className="block text-[10px] text-slate-400">اسم الزر (Button Label):</span>
                         <input
                           type="text"
-                          placeholder="🎮 رتبة لول"
+                          placeholder="رتبة لول"
                           value={newRRoleLabel}
                           onChange={(e) => setNewRRoleLabel(e.target.value)}
                           className="w-full bg-slate-950 border border-slate-800 rounded px-2 text-xs py-1.5 text-slate-200"
@@ -5265,7 +5279,7 @@ export default function AdvancedModules({
                       onClick={handleReactionRoleAdd}
                       className="w-full bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs py-2 rounded transition cursor-pointer active:scale-95"
                     >
-                      إضافة رتبة وجدولتها في قائمة أزرار البوت ➕
+                      إضافة رتبة وجدولتها في قائمة أزرار البوت 
                     </button>
                   </div>
 
@@ -5320,7 +5334,7 @@ export default function AdvancedModules({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-3">
               <div className="space-y-1 text-right" style={{ direction: "rtl" }}>
                 <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2 justify-end">
-                  <span className="text-lg">📊</span>
+                  <span className="text-lg"></span>
                   <span>قنوات الإحصائيات التلقائية الفورية (Voice Stats & Live Counters)</span>
                 </h3>
                 <p className="text-xs text-slate-500">يقوم البوت بإنشاء قنوات صوتية مقفلة تلقائياً لتعكس إحصائيات السيرفر (كالأعضاء، المتصلين، ورومات الصوت) دقيقة بدقيقة وبمظهر خلاب.</p>
@@ -5386,10 +5400,10 @@ export default function AdvancedModules({
 
                 {/* Simulated preview display of sidebar stats channels */}
                 <div className="p-4 bg-slate-950 rounded-xl border border-slate-850 space-y-3 font-mono text-left" style={{ direction: "ltr" }}>
-                  <span className="block text-[11px] font-extrabold uppercase text-sky-450 tracking-wider font-sans text-right">⚙️ معاينة ظهور قنوات الاحصائيات في قائمة الرومات (Category Preview)</span>
+                  <span className="block text-[11px] font-extrabold uppercase text-sky-450 tracking-wider font-sans text-right"> معاينة ظهور قنوات الاحصائيات في قائمة الرومات (Category Preview)</span>
                   <div className="p-4 bg-slate-900/60 rounded-xl border border-slate-850 text-xs text-slate-350 space-y-1.5">
                     <div className="text-[10px] font-bold text-slate-500 uppercase select-none tracking-wider flex justify-between">
-                      <span>📊 SERVER LIVE STATS</span>
+                      <span> SERVER LIVE STATS</span>
                       <span className="font-sans text-slate-600">فئة الإحصائيات</span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-200 px-2 py-1 bg-slate-950/40 rounded border border-slate-850/40">

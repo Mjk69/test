@@ -233,7 +233,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             .setDescription(pMsg)
             .setColor(parseColor(welcome.embedColor, 5793266)) // dynamic or blurple
             .setThumbnail(member.user.displayAvatarURL({ forceStatic: true }))
-            .setFooter({ text: `Member #${member.guild.memberCount} • ${welcome.botName || "Welcome System"}` })
+            .setFooter({ text: `Member #${member.guild.memberCount} â€¢ ${welcome.botName || "Welcome System"}` })
             .setTimestamp();
 
           if (welcome.bannerUrl) {
@@ -319,13 +319,13 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             await message.delete().catch(() => {});
             
             const suggestEmbed = new EmbedBuilder()
-              .setTitle("💡 اقتراح جديد | New Suggestion")
+              .setTitle("Ø§Ù‚ØªØ±Ø§Ø­ Ø¬Ø¯ÙŠØ¯ | New Suggestion")
               .setDescription(content)
               .setColor(parseColor(suggestion.embedColor, 15859727))
               .setTimestamp();
 
             if (suggestion.anonymous) {
-              suggestEmbed.setAuthor({ name: "عضو مساهم | Anonymous Member" });
+              suggestEmbed.setAuthor({ name: "Ø¹Ø¶Ùˆ Ù…Ø³Ø§Ù‡Ù… | Anonymous Member" });
             } else {
               suggestEmbed.setAuthor({ 
                 name: message.author.tag, 
@@ -346,8 +346,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             addLiveBotLog(`Generated fresh suggestion embed from ${suggestion.anonymous ? 'Anonymous' : message.author.tag} in target channel.`, 'EVENT');
             
             if (suggestion.autoReact) {
-              await sentMsg.react('👍').catch(() => {});
-              await sentMsg.react('👎').catch(() => {});
+              await sentMsg.react('').catch(() => {});
+              await sentMsg.react('').catch(() => {});
             }
             return;
           } catch (err: any) {
@@ -371,7 +371,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           const maxLimit = security.maxMessagesPerMinute || 6;
           if (recentLogs.length > maxLimit) {
             await message.delete().catch(() => {});
-            message.channel.send(`⚠️ ${message.author} يرجى التوقف عن السبام وتكرار الرسائل! (Anti-Spam active)`).then((m: any) => setTimeout(() => m.delete().catch(() => {}), 5000));
+            message.channel.send(`${message.author} ÙŠØ±Ø¬Ù‰ Ø§Ù„ØªÙˆÙ‚Ù Ø¹Ù† Ø§Ù„Ø³Ø¨Ø§Ù… ÙˆØªÙƒØ±Ø§Ø± Ø§Ù„Ø±Ø³Ø§Ø¦Ù„! (Anti-Spam active)`).then((m: any) => setTimeout(() => m.delete().catch(() => {}), 5000));
             addLiveBotLog(`Deleted spam message and protected channels from user: ${message.author.tag}`, 'AUTOMOD');
             
             if (security.logsChannelId) {
@@ -379,8 +379,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               if (logChan) {
                 logChan.send({
                   embeds: [new EmbedBuilder()
-                    .setTitle("🚨 تحذير نظام السيكيورتي: سبام مفرط")
-                    .setDescription(`العضو ${message.author} (${message.author.tag}) تجاوز حد الإرسال مع تصفية رسالته المزعجة.`)
+                    .setTitle("ØªØ­Ø°ÙŠØ± Ù†Ø¸Ø§Ù… Ø§Ù„Ø³ÙŠÙƒÙŠÙˆØ±ØªÙŠ: Ø³Ø¨Ø§Ù… Ù…ÙØ±Ø·")
+                    .setDescription(`Ø§Ù„Ø¹Ø¶Ùˆ ${message.author} (${message.author.tag}) ØªØ¬Ø§ÙˆØ² Ø­Ø¯ Ø§Ù„Ø¥Ø±Ø³Ø§Ù„ Ù…Ø¹ ØªØµÙÙŠØ© Ø±Ø³Ø§Ù„ØªÙ‡ Ø§Ù„Ù…Ø²Ø¹Ø¬Ø©.`)
                     .setColor(15158332)
                     .setTimestamp()
                   ]
@@ -400,7 +400,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
           if (containsBadWord) {
             await message.delete().catch(() => {});
-            message.channel.send(`⚠️ ${message.author} يُمنع استخدام الكلمات النابية والشتائم داخل هذا السيرفر!`).then((m: any) => setTimeout(() => m.delete().catch(() => {}), 5000));
+            message.channel.send(`${message.author} ÙŠÙÙ…Ù†Ø¹ Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„ÙƒÙ„Ù…Ø§Øª Ø§Ù„Ù†Ø§Ø¨ÙŠØ© ÙˆØ§Ù„Ø´ØªØ§Ø¦Ù… Ø¯Ø§Ø®Ù„ Ù‡Ø°Ø§ Ø§Ù„Ø³ÙŠØ±ÙØ±!`).then((m: any) => setTimeout(() => m.delete().catch(() => {}), 5000));
             addLiveBotLog(`Filtered forbidden swear words from chatter: ${message.author.tag}`, 'AUTOMOD');
 
             if (security.logsChannelId) {
@@ -408,9 +408,9 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               if (logChan) {
                 logChan.send({
                   embeds: [new EmbedBuilder()
-                    .setTitle("🚨 تصفية جمل بذيئة")
-                    .setDescription(`حذف رسالة تحتوي على عبارات ممنوعة من العضو ${message.author} (${message.author.tag})`)
-                    .addFields({ name: "محتوى الرسالة الأصلي", value: content })
+                    .setTitle("ØªØµÙÙŠØ© Ø¬Ù…Ù„ Ø¨Ø°ÙŠØ¦Ø©")
+                    .setDescription(`Ø­Ø°Ù Ø±Ø³Ø§Ù„Ø© ØªØ­ØªÙˆÙŠ Ø¹Ù„Ù‰ Ø¹Ø¨Ø§Ø±Ø§Øª Ù…Ù…Ù†ÙˆØ¹Ø© Ù…Ù† Ø§Ù„Ø¹Ø¶Ùˆ ${message.author} (${message.author.tag})`)
+                    .addFields({ name: "Ù…Ø­ØªÙˆÙ‰ Ø§Ù„Ø±Ø³Ø§Ù„Ø© Ø§Ù„Ø£ØµÙ„ÙŠ", value: content })
                     .setColor(15158332)
                     .setTimestamp()
                   ]
@@ -427,7 +427,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           const isAdmin = message.member?.permissions.has(PermissionFlagsBits.Administrator);
           if (linkRegex.test(content) && !isAdmin) {
             await message.delete().catch(() => {});
-            message.channel.send(`⚠️ ${message.author} يُمنع نشر الروابط الخارجية أو الدعوات الإعلانية هنا!`).then((m: any) => setTimeout(() => m.delete().catch(() => {}), 5000));
+            message.channel.send(`${message.author} ÙŠÙÙ…Ù†Ø¹ Ù†Ø´Ø± Ø§Ù„Ø±ÙˆØ§Ø¨Ø· Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠØ© Ø£Ùˆ Ø§Ù„Ø¯Ø¹ÙˆØ§Øª Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†ÙŠØ© Ù‡Ù†Ø§!`).then((m: any) => setTimeout(() => m.delete().catch(() => {}), 5000));
             addLiveBotLog(`Deleted external link advertising invite from: ${message.author.tag}`, 'AUTOMOD');
 
             if (security.logsChannelId) {
@@ -435,9 +435,9 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               if (logChan) {
                 logChan.send({
                   embeds: [new EmbedBuilder()
-                    .setTitle("🚨 حماية الروابط والدعايات")
-                    .setDescription(`تم حذف رابط غير مصرح به من العضو ${message.author} (${message.author.tag}).`)
-                    .addFields({ name: "رابط المخالفة المكتوب", value: content })
+                    .setTitle("Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ø±ÙˆØ§Ø¨Ø· ÙˆØ§Ù„Ø¯Ø¹Ø§ÙŠØ§Øª")
+                    .setDescription(`ØªÙ… Ø­Ø°Ù Ø±Ø§Ø¨Ø· ØºÙŠØ± Ù…ØµØ±Ø­ Ø¨Ù‡ Ù…Ù† Ø§Ù„Ø¹Ø¶Ùˆ ${message.author} (${message.author.tag}).`)
+                    .addFields({ name: "Ø±Ø§Ø¨Ø· Ø§Ù„Ù…Ø®Ø§Ù„ÙØ© Ø§Ù„Ù…ÙƒØªÙˆØ¨", value: content })
                     .setColor(15158332)
                     .setTimestamp()
                   ]
@@ -466,14 +466,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         if (hasTypes) {
           const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('open_ticket_select')
-            .setPlaceholder('📥 · اختر نوع التذكرة | Select Support Category...')
+            .setPlaceholder('Â· Ø§Ø®ØªØ± Ù†ÙˆØ¹ Ø§Ù„ØªØ°ÙƒØ±Ø© | Select Support Category...')
             .addOptions(
               ticket.ticketTypes.map((typ: any) => 
                 new StringSelectMenuOptionBuilder()
                   .setLabel(typ.name)
                   .setValue(typ.id)
                   .setDescription(typ.description || `${typ.name} Support`)
-                  .setEmoji(typ.emoji || '🎫')
+                  .setEmoji(typ.emoji || '')
               )
             );
           row = new ActionRowBuilder<any>().addComponents(selectMenu);
@@ -481,14 +481,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           row = new ActionRowBuilder<any>().addComponents(
             new ButtonBuilder()
               .setCustomId('open_ticket')
-              .setLabel(ticket.buttonLabel || 'فتح تذكرة | Open Ticket 📩')
+              .setLabel(ticket.buttonLabel || 'ÙØªØ­ ØªØ°ÙƒØ±Ø© | Open Ticket')
               .setStyle(ButtonStyle.Primary)
           );
         }
 
         const chanEmbed = new EmbedBuilder()
-          .setTitle(ticket.panelTitle || "🎫 نظام فتح التذاكر")
-          .setDescription(ticket.panelDescription || "اضغط على الزر أدناه بالتواصل أو القائمة المخصصة للتوجيه المريح وتفادي التعطيل.")
+          .setTitle(ticket.panelTitle || "Ù†Ø¸Ø§Ù… ÙØªØ­ Ø§Ù„ØªØ°Ø§ÙƒØ±")
+          .setDescription(ticket.panelDescription || "Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø§Ù„Ø²Ø± Ø£Ø¯Ù†Ø§Ù‡ Ø¨Ø§Ù„ØªÙˆØ§ØµÙ„ Ø£Ùˆ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ø®ØµØµØ© Ù„Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ù…Ø±ÙŠØ­ ÙˆØªÙØ§Ø¯ÙŠ Ø§Ù„ØªØ¹Ø·ÙŠÙ„.")
           .setColor(parseColor(ticket.embedColor, 3447003));
           
         if (ticket.bannerUrl) {
@@ -507,12 +507,12 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         const row = new ActionRowBuilder<any>().addComponents(
           new ButtonBuilder()
             .setCustomId('verify_user')
-            .setLabel(security.verificationButtonLabel || 'تفعيل الحساب (Verify Profile) ✅')
+            .setLabel(security.verificationButtonLabel || 'ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨ (Verify Profile)')
             .setStyle(ButtonStyle.Success)
         );
         const secEmbed = new EmbedBuilder()
-          .setTitle("🔐 بوابة التحقق البشري الآمن (Server Verification Gate)")
-          .setDescription("أهلاً بك في حماية السيرفر! لمنع دخول الحسابات الوهمية والسبام بوتس، من فضلك اضغط على زر تفعيل وتأكيد الحماية لتتمكن من الوصول لباقي القنوات والمحادثة أونلاين.")
+          .setTitle("Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„ØªØ­Ù‚Ù‚ Ø§Ù„Ø¨Ø´Ø±ÙŠ Ø§Ù„Ø¢Ù…Ù† (Server Verification Gate)")
+          .setDescription("Ø£Ù‡Ù„Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ø³ÙŠØ±ÙØ±! Ù„Ù…Ù†Ø¹ Ø¯Ø®ÙˆÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª Ø§Ù„ÙˆÙ‡Ù…ÙŠØ© ÙˆØ§Ù„Ø³Ø¨Ø§Ù… Ø¨ÙˆØªØ³ØŒ Ù…Ù† ÙØ¶Ù„Ùƒ Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø²Ø± ØªÙØ¹ÙŠÙ„ ÙˆØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø­Ù…Ø§ÙŠØ© Ù„ØªØªÙ…ÙƒÙ† Ù…Ù† Ø§Ù„ÙˆØµÙˆÙ„ Ù„Ø¨Ø§Ù‚ÙŠ Ø§Ù„Ù‚Ù†ÙˆØ§Øª ÙˆØ§Ù„Ù…Ø­Ø§Ø¯Ø«Ø© Ø£ÙˆÙ†Ù„Ø§ÙŠÙ†.")
           .setColor(parseColor(security.embedColor, 3447003));
         
         if (security.bannerUrl) {
@@ -529,12 +529,12 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         const row = new ActionRowBuilder<any>().addComponents(
           new ButtonBuilder()
             .setCustomId('apply_staff')
-            .setLabel('تقديم على الإدارة 🛡️ Apply for Staff')
+            .setLabel('ØªÙ‚Ø¯ÙŠÙ… Ø¹Ù„Ù‰ Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© Apply for Staff')
             .setStyle(ButtonStyle.Success)
         );
         const recruitmentEmbed = new EmbedBuilder()
-          .setTitle("🛡️ تقديم طلبات الانضمام لطاقم الإدارة")
-          .setDescription("إذا كنت تجد في نفسك الكفاءة، الخبرة والالتزام لمساعدتنا في تنظيم شؤون السيرفر، يرجى الضغط على زر التقديم والإجابة على الاستبيان.")
+          .setTitle("ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø§Ù†Ø¶Ù…Ø§Ù… Ù„Ø·Ø§Ù‚Ù… Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©")
+          .setDescription("Ø¥Ø°Ø§ ÙƒÙ†Øª ØªØ¬Ø¯ ÙÙŠ Ù†ÙØ³Ùƒ Ø§Ù„ÙƒÙØ§Ø¡Ø©ØŒ Ø§Ù„Ø®Ø¨Ø±Ø© ÙˆØ§Ù„Ø§Ù„ØªØ²Ø§Ù… Ù„Ù…Ø³Ø§Ø¹Ø¯ØªÙ†Ø§ ÙÙŠ ØªÙ†Ø¸ÙŠÙ… Ø´Ø¤ÙˆÙ† Ø§Ù„Ø³ÙŠØ±ÙØ±ØŒ ÙŠØ±Ø¬Ù‰ Ø§Ù„Ø¶ØºØ· Ø¹Ù„Ù‰ Ø²Ø± Ø§Ù„ØªÙ‚Ø¯ÙŠÙ… ÙˆØ§Ù„Ø¥Ø¬Ø§Ø¨Ø© Ø¹Ù„Ù‰ Ø§Ù„Ø§Ø³ØªØ¨ÙŠØ§Ù†.")
           .setColor(parseColor(staffApp.embedColor, 3066993));
         if (staffApp.botName) recruitmentEmbed.setFooter({ text: staffApp.botName });
         
@@ -553,13 +553,13 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         const row = new ActionRowBuilder<any>().addComponents(
           new ButtonBuilder()
             .setCustomId('submit_suggestion_btn')
-            .setLabel('تقديم اقتراح جديد 💡 Submit Suggestion')
+            .setLabel('ØªÙ‚Ø¯ÙŠÙ… Ø§Ù‚ØªØ±Ø§Ø­ Ø¬Ø¯ÙŠØ¯ Submit Suggestion')
             .setStyle(ButtonStyle.Primary)
         );
         
         const sugEmbed = new EmbedBuilder()
-          .setTitle("💡 لوحة المقترحات والترقيات التفاعلية")
-          .setDescription("أهلاً بك! يمكنك المساهمة في تطوير وتحسين السيرفر عبر تقديم اقتراحاتك وآرائك مباشرة. اضغط على الزر أدناه لكتابة اقتراحك.")
+          .setTitle("Ù„ÙˆØ­Ø© Ø§Ù„Ù…Ù‚ØªØ±Ø­Ø§Øª ÙˆØ§Ù„ØªØ±Ù‚ÙŠØ§Øª Ø§Ù„ØªÙØ§Ø¹Ù„ÙŠØ©")
+          .setDescription("Ø£Ù‡Ù„Ø§Ù‹ Ø¨Ùƒ! ÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ù…Ø³Ø§Ù‡Ù…Ø© ÙÙŠ ØªØ·ÙˆÙŠØ± ÙˆØªØ­Ø³ÙŠÙ† Ø§Ù„Ø³ÙŠØ±ÙØ± Ø¹Ø¨Ø± ØªÙ‚Ø¯ÙŠÙ… Ø§Ù‚ØªØ±Ø§Ø­Ø§ØªÙƒ ÙˆØ¢Ø±Ø§Ø¦Ùƒ Ù…Ø¨Ø§Ø´Ø±Ø©. Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø§Ù„Ø²Ø± Ø£Ø¯Ù†Ø§Ù‡ Ù„ÙƒØªØ§Ø¨Ø© Ø§Ù‚ØªØ±Ø§Ø­Ùƒ.")
           .setColor(parseColor(suggestion.embedColor, 15859727));
           
         if (suggestion.botName) sugEmbed.setFooter({ text: suggestion.botName });
@@ -574,8 +574,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         if (!message.member?.permissions.has(PermissionFlagsBits.Administrator)) return;
         
         const mainEmbed = new EmbedBuilder()
-          .setTitle("⚖️ دستور وقوانين السيرفر الرسمية")
-          .setDescription("يرجى اختيار القسم أو لائحة القوانين التي تود مراجعتها من خلال القائمة المنسدلة في الأسفل لقراءة البنود والتعليمات بكل سلاسة.")
+          .setTitle("Ø¯Ø³ØªÙˆØ± ÙˆÙ‚ÙˆØ§Ù†ÙŠÙ† Ø§Ù„Ø³ÙŠØ±ÙØ± Ø§Ù„Ø±Ø³Ù…ÙŠØ©")
+          .setDescription("ÙŠØ±Ø¬Ù‰ Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù‚Ø³Ù… Ø£Ùˆ Ù„Ø§Ø¦Ø­Ø© Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ† Ø§Ù„ØªÙŠ ØªÙˆØ¯ Ù…Ø±Ø§Ø¬Ø¹ØªÙ‡Ø§ Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ù†Ø³Ø¯Ù„Ø© ÙÙŠ Ø§Ù„Ø£Ø³ÙÙ„ Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø¨Ù†ÙˆØ¯ ÙˆØ§Ù„ØªØ¹Ù„ÙŠÙ…Ø§Øª Ø¨ÙƒÙ„ Ø³Ù„Ø§Ø³Ø©.")
           .setColor(parseColor(rulesBot.embedColor, 10181046));
           
         if (rulesBot.botName) {
@@ -587,23 +587,23 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
         const options = (rulesBot.categories || []).map((cat: any) => 
           new StringSelectMenuOptionBuilder()
-            .setLabel(cat.name || 'قسم القوانين')
+            .setLabel(cat.name || 'Ù‚Ø³Ù… Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ†')
             .setValue(cat.id)
-            .setEmoji(cat.icon || '📜')
+            .setEmoji(cat.icon || '')
         );
 
         if (options.length === 0) {
           options.push(
             new StringSelectMenuOptionBuilder()
-              .setLabel('لا توجد أقسام حالياً')
+              .setLabel('Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£Ù‚Ø³Ø§Ù… Ø­Ø§Ù„ÙŠØ§Ù‹')
               .setValue('none')
-              .setEmoji('⚠️')
+              .setEmoji('')
           );
         }
 
         const selectMenu = new StringSelectMenuBuilder()
           .setCustomId('select_rules_category')
-          .setPlaceholder('اختر القسم المطلوب قراءته | Select Category 📜')
+          .setPlaceholder('Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ù…Ø·Ù„ÙˆØ¨ Ù‚Ø±Ø§Ø¡ØªÙ‡ | Select Category')
           .addOptions(options);
 
         const row = new ActionRowBuilder<any>().addComponents(selectMenu);
@@ -618,16 +618,16 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         const row = new ActionRowBuilder<any>().addComponents(
           new ButtonBuilder()
             .setCustomId('hr_apply_leave')
-            .setLabel('طلب إجازة مؤقتة 🌴')
+            .setLabel('Ø·Ù„Ø¨ Ø¥Ø¬Ø§Ø²Ø© Ù…Ø¤Ù‚ØªØ©')
             .setStyle(ButtonStyle.Primary),
           new ButtonBuilder()
             .setCustomId('hr_apply_resignation')
-            .setLabel('تقديم طلب الاستقالة 🚪')
+            .setLabel('ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨ Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø©')
             .setStyle(ButtonStyle.Danger)
         );
         const hrEmbed = new EmbedBuilder()
-          .setTitle("🌴 شؤون الموظفين والإجازات والاستقالات")
-          .setDescription("خاص بتقديم رغبات الإجازات المؤقتة أو تقديم طلبات الاستقالة الرسمية كعضو في الإدارة. انقر فوق الزر المناسب للبدء.")
+          .setTitle("Ø´Ø¤ÙˆÙ† Ø§Ù„Ù…ÙˆØ¸ÙÙŠÙ† ÙˆØ§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª ÙˆØ§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø§Øª")
+          .setDescription("Ø®Ø§Øµ Ø¨ØªÙ‚Ø¯ÙŠÙ… Ø±ØºØ¨Ø§Øª Ø§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª Ø§Ù„Ù…Ø¤Ù‚ØªØ© Ø£Ùˆ ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ© ÙƒØ¹Ø¶Ùˆ ÙÙŠ Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©. Ø§Ù†Ù‚Ø± ÙÙˆÙ‚ Ø§Ù„Ø²Ø± Ø§Ù„Ù…Ù†Ø§Ø³Ø¨ Ù„Ù„Ø¨Ø¯Ø¡.")
           .setColor(parseColor(leaveConfig.embedColor, 1752220));
         
         if (leaveConfig.bannerUrl) {
@@ -655,7 +655,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           try {
             const aiClient = getGeminiClient();
             if (!aiClient) {
-              await message.channel.send("🤖 AI cognitive system is currently offline. Provide GEMINI_API_KEY in the Settings.");
+              await message.channel.send("AI cognitive system is currently offline. Provide GEMINI_API_KEY in the Settings.");
               return;
             }
             const prompt = `Act as simulated Discord Bot named "${config?.name}". Custom instruction constraints: "${userCmd.responseText}". Response to this chatting text in a witty, immersive Discord style: "${content}"`;
@@ -665,7 +665,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             });
             await message.channel.send(output.text || "I was unable to structure thoughts.");
           } catch (err: any) {
-            await message.channel.send("❌ Error indexing Gemini matrix core.");
+            await message.channel.send("Error indexing Gemini matrix core.");
           }
         }
       }
@@ -682,7 +682,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // Setup commands
         if (commandName === 'setup-tickets' && ticket?.enabled) {
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-            return interaction.reply({ content: "❌ لا تمتلك صلاحيات كافية لتهيئة وإعداد هذا النظام.", ephemeral: true });
+            return interaction.reply({ content: "Ù„Ø§ ØªÙ…ØªÙ„Ùƒ ØµÙ„Ø§Ø­ÙŠØ§Øª ÙƒØ§ÙÙŠØ© Ù„ØªÙ‡ÙŠØ¦Ø© ÙˆØ¥Ø¹Ø¯Ø§Ø¯ Ù‡Ø°Ø§ Ø§Ù„Ù†Ø¸Ø§Ù….", ephemeral: true });
           }
           
           const hasTypes = ticket.ticketTypes && ticket.ticketTypes.length > 0;
@@ -691,14 +691,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           if (hasTypes) {
             const selectMenu = new StringSelectMenuBuilder()
               .setCustomId('open_ticket_select')
-              .setPlaceholder('📥 · اختر نوع التذكرة | Select Support Category...')
+              .setPlaceholder('Â· Ø§Ø®ØªØ± Ù†ÙˆØ¹ Ø§Ù„ØªØ°ÙƒØ±Ø© | Select Support Category...')
               .addOptions(
                 ticket.ticketTypes.map((typ: any) => 
                   new StringSelectMenuOptionBuilder()
                     .setLabel(typ.name)
                     .setValue(typ.id)
                     .setDescription(typ.description || `${typ.name} Support`)
-                    .setEmoji(typ.emoji || '🎫')
+                    .setEmoji(typ.emoji || '')
                 )
               );
             row = new ActionRowBuilder<any>().addComponents(selectMenu);
@@ -706,14 +706,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             row = new ActionRowBuilder<any>().addComponents(
               new ButtonBuilder()
                 .setCustomId('open_ticket')
-                .setLabel(ticket.buttonLabel || 'فتح تذكرة | Open Ticket 📩')
+                .setLabel(ticket.buttonLabel || 'ÙØªØ­ ØªØ°ÙƒØ±Ø© | Open Ticket')
                 .setStyle(ButtonStyle.Primary)
             );
           }
 
           const chanEmbed = new EmbedBuilder()
-            .setTitle(ticket.panelTitle || "🎫 نظام فتح التذاكر")
-            .setDescription(ticket.panelDescription || "اضغط على الزر أدناه بالتواصل أو القائمة المخصصة للتوجيه المريح وتفادي التعطيل.")
+            .setTitle(ticket.panelTitle || "Ù†Ø¸Ø§Ù… ÙØªØ­ Ø§Ù„ØªØ°Ø§ÙƒØ±")
+            .setDescription(ticket.panelDescription || "Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø§Ù„Ø²Ø± Ø£Ø¯Ù†Ø§Ù‡ Ø¨Ø§Ù„ØªÙˆØ§ØµÙ„ Ø£Ùˆ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ø®ØµØµØ© Ù„Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ù…Ø±ÙŠØ­ ÙˆØªÙØ§Ø¯ÙŠ Ø§Ù„ØªØ¹Ø·ÙŠÙ„.")
             .setColor(parseColor(ticket.embedColor, 3447003));
             
           if (ticket.bannerUrl) {
@@ -728,17 +728,17 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
         if (commandName === 'setup-staff' && staffApp?.enabled) {
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-            return interaction.reply({ content: "❌ لا تمتلك الرتبة العسكرية الكافية لتعيين البورد.", ephemeral: true });
+            return interaction.reply({ content: "Ù„Ø§ ØªÙ…ØªÙ„Ùƒ Ø§Ù„Ø±ØªØ¨Ø© Ø§Ù„Ø¹Ø³ÙƒØ±ÙŠØ© Ø§Ù„ÙƒØ§ÙÙŠØ© Ù„ØªØ¹ÙŠÙŠÙ† Ø§Ù„Ø¨ÙˆØ±Ø¯.", ephemeral: true });
           }
           const row = new ActionRowBuilder<any>().addComponents(
             new ButtonBuilder()
               .setCustomId('apply_staff')
-              .setLabel('تقديم على الإدارة 🛡️ Apply for Staff')
+              .setLabel('ØªÙ‚Ø¯ÙŠÙ… Ø¹Ù„Ù‰ Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© Apply for Staff')
               .setStyle(ButtonStyle.Success)
           );
           const embed = new EmbedBuilder()
-            .setTitle("🛡️ تقديم طلبات الانضمام لطاقم الإدارة")
-            .setDescription("إذا كنت تجد في نفسك الكفاءة والالتزام لمساعدتنا، اضغط على زر التقديم أدناه.")
+            .setTitle("ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø§Ù†Ø¶Ù…Ø§Ù… Ù„Ø·Ø§Ù‚Ù… Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©")
+            .setDescription("Ø¥Ø°Ø§ ÙƒÙ†Øª ØªØ¬Ø¯ ÙÙŠ Ù†ÙØ³Ùƒ Ø§Ù„ÙƒÙØ§Ø¡Ø© ÙˆØ§Ù„Ø§Ù„ØªØ²Ø§Ù… Ù„Ù…Ø³Ø§Ø¹Ø¯ØªÙ†Ø§ØŒ Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø²Ø± Ø§Ù„ØªÙ‚Ø¯ÙŠÙ… Ø£Ø¯Ù†Ø§Ù‡.")
             .setColor(parseColor(staffApp.embedColor, 3066993));
           if (staffApp.botName) embed.setFooter({ text: staffApp.botName });
           if (staffApp.bannerUrl) {
@@ -751,17 +751,17 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
         if (commandName === 'setup-verify' && security?.enabled && security.verificationEnabled) {
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-            return interaction.reply({ content: "❌ حماية الكابتشا محصورة للإمبراطور والمشرف العام فقط.", ephemeral: true });
+            return interaction.reply({ content: "Ø­Ù…Ø§ÙŠØ© Ø§Ù„ÙƒØ§Ø¨ØªØ´Ø§ Ù…Ø­ØµÙˆØ±Ø© Ù„Ù„Ø¥Ù…Ø¨Ø±Ø§Ø·ÙˆØ± ÙˆØ§Ù„Ù…Ø´Ø±Ù Ø§Ù„Ø¹Ø§Ù… ÙÙ‚Ø·.", ephemeral: true });
           }
           const row = new ActionRowBuilder<any>().addComponents(
             new ButtonBuilder()
               .setCustomId('verify_user')
-              .setLabel(security.verificationButtonLabel || 'تفعيل الحساب (Verify Profile) ✅')
+              .setLabel(security.verificationButtonLabel || 'ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨ (Verify Profile)')
               .setStyle(ButtonStyle.Success)
           );
           const embed = new EmbedBuilder()
-            .setTitle("🔐 بوابة التحقق البشري الآمن (Server Verification Gate)")
-            .setDescription("اضغط على زر التفعيل لتأكيد حمايتك ومنحك الرتبة تلقائياً.")
+            .setTitle("Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„ØªØ­Ù‚Ù‚ Ø§Ù„Ø¨Ø´Ø±ÙŠ Ø§Ù„Ø¢Ù…Ù† (Server Verification Gate)")
+            .setDescription("Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø²Ø± Ø§Ù„ØªÙØ¹ÙŠÙ„ Ù„ØªØ£ÙƒÙŠØ¯ Ø­Ù…Ø§ÙŠØªÙƒ ÙˆÙ…Ù†Ø­Ùƒ Ø§Ù„Ø±ØªØ¨Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹.")
             .setColor(parseColor(security.embedColor, 3447003));
 
           if (security.bannerUrl) {
@@ -776,8 +776,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) return;
           
           const mainEmbed = new EmbedBuilder()
-            .setTitle("⚖️ دستور وقوانين السيرفر الرسمية")
-            .setDescription("يرجى اختيار القسم أو لائحة القوانين التي تود مراجعتها من خلال القائمة المنسدلة في الأسفل لقراءة البنود والتعليمات بكل سلاسة.")
+            .setTitle("Ø¯Ø³ØªÙˆØ± ÙˆÙ‚ÙˆØ§Ù†ÙŠÙ† Ø§Ù„Ø³ÙŠØ±ÙØ± Ø§Ù„Ø±Ø³Ù…ÙŠØ©")
+            .setDescription("ÙŠØ±Ø¬Ù‰ Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù‚Ø³Ù… Ø£Ùˆ Ù„Ø§Ø¦Ø­Ø© Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ† Ø§Ù„ØªÙŠ ØªÙˆØ¯ Ù…Ø±Ø§Ø¬Ø¹ØªÙ‡Ø§ Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ù†Ø³Ø¯Ù„Ø© ÙÙŠ Ø§Ù„Ø£Ø³ÙÙ„ Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø¨Ù†ÙˆØ¯ ÙˆØ§Ù„ØªØ¹Ù„ÙŠÙ…Ø§Øª Ø¨ÙƒÙ„ Ø³Ù„Ø§Ø³Ø©.")
             .setColor(parseColor(rulesBot.embedColor, 10181046));
             
           if (rulesBot.botName) {
@@ -789,23 +789,23 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
           const options = (rulesBot.categories || []).map((cat: any) => 
             new StringSelectMenuOptionBuilder()
-              .setLabel(cat.name || 'قسم القوانين')
+              .setLabel(cat.name || 'Ù‚Ø³Ù… Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ†')
               .setValue(cat.id)
-              .setEmoji(cat.icon || '📜')
+              .setEmoji(cat.icon || '')
           );
 
           if (options.length === 0) {
             options.push(
               new StringSelectMenuOptionBuilder()
-                .setLabel('لا توجد أقسام حالياً')
+                .setLabel('Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£Ù‚Ø³Ø§Ù… Ø­Ø§Ù„ÙŠØ§Ù‹')
                 .setValue('none')
-                .setEmoji('⚠️')
+                .setEmoji('')
             );
           }
 
           const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('select_rules_category')
-            .setPlaceholder('اختر القسم المطلوب قراءته | Select Category 📜')
+            .setPlaceholder('Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ù…Ø·Ù„ÙˆØ¨ Ù‚Ø±Ø§Ø¡ØªÙ‡ | Select Category')
             .addOptions(options);
 
           const row = new ActionRowBuilder<any>().addComponents(selectMenu);
@@ -817,19 +817,19 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
         if (commandName === 'setup-suggestions' && suggestion?.enabled) {
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-            return interaction.reply({ content: "❌ لا تمتلك صلاحيات كافية لتهيئة وإعداد هذا النظام.", ephemeral: true });
+            return interaction.reply({ content: "Ù„Ø§ ØªÙ…ØªÙ„Ùƒ ØµÙ„Ø§Ø­ÙŠØ§Øª ÙƒØ§ÙÙŠØ© Ù„ØªÙ‡ÙŠØ¦Ø© ÙˆØ¥Ø¹Ø¯Ø§Ø¯ Ù‡Ø°Ø§ Ø§Ù„Ù†Ø¸Ø§Ù….", ephemeral: true });
           }
           
           const row = new ActionRowBuilder<any>().addComponents(
             new ButtonBuilder()
               .setCustomId('submit_suggestion_btn')
-              .setLabel('تقديم اقتراح جديد 💡 Submit Suggestion')
+              .setLabel('ØªÙ‚Ø¯ÙŠÙ… Ø§Ù‚ØªØ±Ø§Ø­ Ø¬Ø¯ÙŠØ¯ Submit Suggestion')
               .setStyle(ButtonStyle.Primary)
           );
           
           const sugEmbed = new EmbedBuilder()
-            .setTitle("💡 لوحة المقترحات والترقيات التفاعلية")
-            .setDescription("أهلاً بك! يمكنك المساهمة في تطوير وتحسين السيرفر عبر تقديم اقتراحاتك وآرائك مباشرة. اضغط على الزر أدناه لكتابة اقتراحك.")
+            .setTitle("Ù„ÙˆØ­Ø© Ø§Ù„Ù…Ù‚ØªØ±Ø­Ø§Øª ÙˆØ§Ù„ØªØ±Ù‚ÙŠØ§Øª Ø§Ù„ØªÙØ§Ø¹Ù„ÙŠØ©")
+            .setDescription("Ø£Ù‡Ù„Ø§Ù‹ Ø¨Ùƒ! ÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ù…Ø³Ø§Ù‡Ù…Ø© ÙÙŠ ØªØ·ÙˆÙŠØ± ÙˆØªØ­Ø³ÙŠÙ† Ø§Ù„Ø³ÙŠØ±ÙØ± Ø¹Ø¨Ø± ØªÙ‚Ø¯ÙŠÙ… Ø§Ù‚ØªØ±Ø§Ø­Ø§ØªÙƒ ÙˆØ¢Ø±Ø§Ø¦Ùƒ Ù…Ø¨Ø§Ø´Ø±Ø©. Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø§Ù„Ø²Ø± Ø£Ø¯Ù†Ø§Ù‡ Ù„ÙƒØªØ§Ø¨Ø© Ø§Ù‚ØªØ±Ø§Ø­Ùƒ.")
             .setColor(parseColor(suggestion.embedColor, 15859727));
             
           if (suggestion.botName) sugEmbed.setFooter({ text: suggestion.botName });
@@ -845,16 +845,16 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           const row = new ActionRowBuilder<any>().addComponents(
             new ButtonBuilder()
               .setCustomId('hr_apply_leave')
-              .setLabel('طلب إجازة مؤقتة 🌴')
+              .setLabel('Ø·Ù„Ø¨ Ø¥Ø¬Ø§Ø²Ø© Ù…Ø¤Ù‚ØªØ©')
               .setStyle(ButtonStyle.Primary),
             new ButtonBuilder()
               .setCustomId('hr_apply_resignation')
-              .setLabel('تقديم طلب الاستقالة 🚪')
+              .setLabel('ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨ Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø©')
               .setStyle(ButtonStyle.Danger)
           );
           const embed = new EmbedBuilder()
-            .setTitle("🌴 شؤون الموظفين والإجازات والاستقالات")
-            .setDescription("خاص بتقديم رغبات الإجازات المؤقتة أو تقديم طلبات الاستقالة الرسمية كعضو في الإدارة. انقر فوق الزر المناسب للبدء.")
+            .setTitle("Ø´Ø¤ÙˆÙ† Ø§Ù„Ù…ÙˆØ¸ÙÙŠÙ† ÙˆØ§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª ÙˆØ§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø§Øª")
+            .setDescription("Ø®Ø§Øµ Ø¨ØªÙ‚Ø¯ÙŠÙ… Ø±ØºØ¨Ø§Øª Ø§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª Ø§Ù„Ù…Ø¤Ù‚ØªØ© Ø£Ùˆ ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ© ÙƒØ¹Ø¶Ùˆ ÙÙŠ Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©. Ø§Ù†Ù‚Ø± ÙÙˆÙ‚ Ø§Ù„Ø²Ø± Ø§Ù„Ù…Ù†Ø§Ø³Ø¨ Ù„Ù„Ø¨Ø¯Ø¡.")
             .setColor(parseColor(leaveConfig.embedColor, 1752220));
 
           if (leaveConfig.bannerUrl) {
@@ -880,7 +880,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             try {
               const aiClient = getGeminiClient();
               if (!aiClient) {
-                await interaction.editReply({ content: "🤖 Gemini core is offline! Hook up Process.env.GEMINI_API_KEY inside Settings." });
+                await interaction.editReply({ content: "Gemini core is offline! Hook up Process.env.GEMINI_API_KEY inside Settings." });
                 return;
               }
               const prompt = `Act as simulated Discord Bot named "${config?.name}". Custom instruction constraints: "${userCmd.responseText}". Respond to this user query: "/${commandName}" in an engaging Discord style.`;
@@ -890,7 +890,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               });
               await interaction.editReply({ content: output.text || "Cannot query thoughts." });
             } catch (err: any) {
-              await interaction.editReply({ content: "❌ Mindcore connection fault error." });
+              await interaction.editReply({ content: "Mindcore connection fault error." });
             }
           }
         }
@@ -904,7 +904,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         if (customId === 'verify_user') {
           await interaction.deferReply({ ephemeral: true });
           try {
-            let role = interaction.guild?.roles.cache.find((r: any) => r.name.toLowerCase() === 'member' || r.name === 'الأعضاء' || r.name === 'عضو');
+            let role = interaction.guild?.roles.cache.find((r: any) => r.name.toLowerCase() === 'member' || r.name === 'Ø§Ù„Ø£Ø¹Ø¶Ø§Ø¡' || r.name === 'Ø¹Ø¶Ùˆ');
             if (!role) {
               // Create role
               role = await interaction.guild?.roles.create({
@@ -916,13 +916,13 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
             if (role) {
               await interaction.member.roles.add(role);
-              await interaction.editReply({ content: security?.verificationSuccessMessage || "تهانينا! تم تفعيل حسابك ومنحك رتبة الأعضاء وزوال الحظر أوتوماتيكيًا. ✅" });
+              await interaction.editReply({ content: security?.verificationSuccessMessage || "ØªÙ‡Ø§Ù†ÙŠÙ†Ø§! ØªÙ… ØªÙØ¹ÙŠÙ„ Ø­Ø³Ø§Ø¨Ùƒ ÙˆÙ…Ù†Ø­Ùƒ Ø±ØªØ¨Ø© Ø§Ù„Ø£Ø¹Ø¶Ø§Ø¡ ÙˆØ²ÙˆØ§Ù„ Ø§Ù„Ø­Ø¸Ø± Ø£ÙˆØªÙˆÙ…Ø§ØªÙŠÙƒÙŠÙ‹Ø§." });
               addLiveBotLog(`Security verification successful, member role granted: ${interaction.user.tag}`, 'EVENT');
             } else {
-              await interaction.editReply({ content: "⚠️ لم أستطع العثور على رتبة العضو (Member) لتعيينها لك حاليًا." });
+              await interaction.editReply({ content: "Ù„Ù… Ø£Ø³ØªØ·Ø¹ Ø§Ù„Ø¹Ø«ÙˆØ± Ø¹Ù„Ù‰ Ø±ØªØ¨Ø© Ø§Ù„Ø¹Ø¶Ùˆ (Member) Ù„ØªØ¹ÙŠÙŠÙ†Ù‡Ø§ Ù„Ùƒ Ø­Ø§Ù„ÙŠÙ‹Ø§." });
             }
           } catch (err: any) {
-            await interaction.editReply({ content: "❌ لم تمتلك صلاحية كافية لتسيير الرتبة! تأكد من سحب رتبة البوت للأعلى فوق رتبة الأعضاء في إعدادات رتب السيرفر!" });
+            await interaction.editReply({ content: "Ù„Ù… ØªÙ…ØªÙ„Ùƒ ØµÙ„Ø§Ø­ÙŠØ© ÙƒØ§ÙÙŠØ© Ù„ØªØ³ÙŠÙŠØ± Ø§Ù„Ø±ØªØ¨Ø©! ØªØ£ÙƒØ¯ Ù…Ù† Ø³Ø­Ø¨ Ø±ØªØ¨Ø© Ø§Ù„Ø¨ÙˆØª Ù„Ù„Ø£Ø¹Ù„Ù‰ ÙÙˆÙ‚ Ø±ØªØ¨Ø© Ø§Ù„Ø£Ø¹Ø¶Ø§Ø¡ ÙÙŠ Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø±ØªØ¨ Ø§Ù„Ø³ÙŠØ±ÙØ±!" });
           }
           return;
         }
@@ -931,10 +931,10 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         if (customId === 'open_ticket') {
           await interaction.deferReply({ ephemeral: true });
           try {
-            const roomName = `🎫-تذكرة-${interaction.user.username.toLowerCase()}`;
+            const roomName = `-ØªØ°ÙƒØ±Ø©-${interaction.user.username.toLowerCase()}`;
             const exists = interaction.guild?.channels.cache.find((c: any) => c.name === roomName);
             if (exists) {
-              return interaction.editReply({ content: `⚠️ لديك تذكرة دعم فني مفتوحة حالياً للحديث: ${exists}` });
+              return interaction.editReply({ content: `Ù„Ø¯ÙŠÙƒ ØªØ°ÙƒØ±Ø© Ø¯Ø¹Ù… ÙÙ†ÙŠ Ù…ÙØªÙˆØ­Ø© Ø­Ø§Ù„ÙŠØ§Ù‹ Ù„Ù„Ø­Ø¯ÙŠØ«: ${exists}` });
             }
 
             // Create private text room channel in server
@@ -958,7 +958,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               ]
             } as any);
 
-            const categoryPrefix = ticket?.ticketCategoryName || "تذاكر الدعم Open Tickets";
+            const categoryPrefix = ticket?.ticketCategoryName || "ØªØ°Ø§ÙƒØ± Ø§Ù„Ø¯Ø¹Ù… Open Tickets";
             let cat = interaction.guild?.channels.cache.get(categoryPrefix) as any;
             if (!cat) {
               cat = interaction.guild?.channels.cache.find((c: any) => c.name.toLowerCase().includes(categoryPrefix.toLowerCase()) && c.type === 4);
@@ -970,13 +970,13 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             const closeRow = new ActionRowBuilder<any>().addComponents(
               new ButtonBuilder()
                 .setCustomId('close_ticket')
-                .setLabel('إغلاق التذكرة 🔒 Close Ticket')
+                .setLabel('Ø¥ØºÙ„Ø§Ù‚ Ø§Ù„ØªØ°ÙƒØ±Ø© Close Ticket')
                 .setStyle(ButtonStyle.Danger)
             );
 
             const ticketEmbed = new EmbedBuilder()
-              .setTitle(ticket?.panelTitle || "تذكرة الدعم المفتوحة")
-              .setDescription(`مرحباً بك يا ${interaction.user}!\n\n${ticket?.welcomeMessage || "سيتواصل معك كابتن الإدارة قريباً بمجرد توفره. يرجى توضيح استفسارك."}`)
+              .setTitle(ticket?.panelTitle || "ØªØ°ÙƒØ±Ø© Ø§Ù„Ø¯Ø¹Ù… Ø§Ù„Ù…ÙØªÙˆØ­Ø©")
+              .setDescription(`Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙŠØ§ ${interaction.user}!\n\n${ticket?.welcomeMessage || "Ø³ÙŠØªÙˆØ§ØµÙ„ Ù…Ø¹Ùƒ ÙƒØ§Ø¨ØªÙ† Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© Ù‚Ø±ÙŠØ¨Ø§Ù‹ Ø¨Ù…Ø¬Ø±Ø¯ ØªÙˆÙØ±Ù‡. ÙŠØ±Ø¬Ù‰ ØªÙˆØ¶ÙŠØ­ Ø§Ø³ØªÙØ³Ø§Ø±Ùƒ."}`)
               .setColor(3447003)
               .setTimestamp();
             if (ticket?.botName) ticketEmbed.setFooter({ text: ticket.botName });
@@ -989,24 +989,24 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               });
             }
 
-            await interaction.editReply({ content: `✅ تم إنشاء تذكرة الدعم الفني الخاصة بك بنجاح! توجه إليها هنا: ${room}` });
+            await interaction.editReply({ content: `ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ ØªØ°ÙƒØ±Ø© Ø§Ù„Ø¯Ø¹Ù… Ø§Ù„ÙÙ†ÙŠ Ø§Ù„Ø®Ø§ØµØ© Ø¨Ùƒ Ø¨Ù†Ø¬Ø§Ø­! ØªÙˆØ¬Ù‡ Ø¥Ù„ÙŠÙ‡Ø§ Ù‡Ù†Ø§: ${room}` });
             addLiveBotLog(`New privatized Support Channel ticket room opened for: ${interaction.user.tag}`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: "❌ لم يملك البوت صلاحيات كافية لإنشاء وإعداد غرف التذاكر!" });
+            await interaction.editReply({ content: "Ù„Ù… ÙŠÙ…Ù„Ùƒ Ø§Ù„Ø¨ÙˆØª ØµÙ„Ø§Ø­ÙŠØ§Øª ÙƒØ§ÙÙŠØ© Ù„Ø¥Ù†Ø´Ø§Ø¡ ÙˆØ¥Ø¹Ø¯Ø§Ø¯ ØºØ±Ù Ø§Ù„ØªØ°Ø§ÙƒØ±!" });
           }
           return;
         }
 
         // C. Welcome Ticket Close Execution
         if (customId === 'close_ticket') {
-          await interaction.reply({ content: "🔒 جاري قراءة الرسائل، توليد ملف الأرشيف وإغلاق الغرفة نهائيًا بعد 5 ثوانٍ..." });
+          await interaction.reply({ content: "Ø¬Ø§Ø±ÙŠ Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø±Ø³Ø§Ø¦Ù„ØŒ ØªÙˆÙ„ÙŠØ¯ Ù…Ù„Ù Ø§Ù„Ø£Ø±Ø´ÙŠÙ ÙˆØ¥ØºÙ„Ø§Ù‚ Ø§Ù„ØºØ±ÙØ© Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§ Ø¨Ø¹Ø¯ 5 Ø«ÙˆØ§Ù†Ù..." });
           try {
             let transcriptText = `==================================================\n`;
-            transcriptText += `📜 TICKET TRANSCRIPT (أرِشيف المحادثة لغرفة التذكرة)\n`;
+            transcriptText += `TICKET TRANSCRIPT (Ø£Ø±ÙØ´ÙŠÙ Ø§Ù„Ù…Ø­Ø§Ø¯Ø«Ø© Ù„ØºØ±ÙØ© Ø§Ù„ØªØ°ÙƒØ±Ø©)\n`;
             transcriptText += `==================================================\n`;
-            transcriptText += `اسم الغرفة (Channel Name): ${(interaction.channel as any).name}\n`;
-            transcriptText += `أغلقت بواسطة (Closed By): ${interaction.user.tag} (${interaction.user.id})\n`;
-            transcriptText += `تاريخ الإغلاق (Closed At): ${new Date().toLocaleString('ar-EG')}\n`;
+            transcriptText += `Ø§Ø³Ù… Ø§Ù„ØºØ±ÙØ© (Channel Name): ${(interaction.channel as any).name}\n`;
+            transcriptText += `Ø£ØºÙ„Ù‚Øª Ø¨ÙˆØ§Ø³Ø·Ø© (Closed By): ${interaction.user.tag} (${interaction.user.id})\n`;
+            transcriptText += `ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¥ØºÙ„Ø§Ù‚ (Closed At): ${new Date().toLocaleString('ar-EG')}\n`;
             transcriptText += `==================================================\n\n`;
 
             try {
@@ -1019,7 +1019,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
                 
                 if (msg.attachments && msg.attachments.size > 0) {
                   const attachmentsUrls = Array.from(msg.attachments.values()).map((a: any) => a.url).join(", ");
-                  msgContent += ` [المرفقات: ${attachmentsUrls}]`;
+                  msgContent += ` [Ø§Ù„Ù…Ø±ÙÙ‚Ø§Øª: ${attachmentsUrls}]`;
                 }
 
                 if (msg.embeds && msg.embeds.length > 0) {
@@ -1036,11 +1036,11 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
                 transcriptText += `[${timestamp}] ${author}:\n  ${msgContent}\n\n`;
               }
             } catch (fetchErr: any) {
-              transcriptText += `⚠️ فشل جلب رسائل المحادثة الكاملة: ${fetchErr.message || fetchErr}\n`;
+              transcriptText += `ÙØ´Ù„ Ø¬Ù„Ø¨ Ø±Ø³Ø§Ø¦Ù„ Ø§Ù„Ù…Ø­Ø§Ø¯Ø«Ø© Ø§Ù„ÙƒØ§Ù…Ù„Ø©: ${fetchErr.message || fetchErr}\n`;
             }
 
             transcriptText += `\n==================================================\n`;
-            transcriptText += `نهاية ملف الأرشيف (End of Ticket Transcript)\n`;
+            transcriptText += `Ù†Ù‡Ø§ÙŠØ© Ù…Ù„Ù Ø§Ù„Ø£Ø±Ø´ÙŠÙ (End of Ticket Transcript)\n`;
             transcriptText += `==================================================\n`;
 
             const buffer = Buffer.from(transcriptText, 'utf-8');
@@ -1051,8 +1051,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               if (logChan) {
                 await logChan.send({
                   embeds: [new EmbedBuilder()
-                    .setTitle("📋 أرشيف وإغلاق تذكرة")
-                    .setDescription(`تم إغلاق الغرفة **${(interaction.channel as any).name}** بواسطة **${interaction.user.tag}**.\n\n📂 تم إرفاق سجل الأرشيف الكامل (Transcript.txt) أدناه للمراجعة الإدارية وسجلات الأرشفة.`)
+                    .setTitle("Ø£Ø±Ø´ÙŠÙ ÙˆØ¥ØºÙ„Ø§Ù‚ ØªØ°ÙƒØ±Ø©")
+                    .setDescription(`ØªÙ… Ø¥ØºÙ„Ø§Ù‚ Ø§Ù„ØºØ±ÙØ© **${(interaction.channel as any).name}** Ø¨ÙˆØ§Ø³Ø·Ø© **${interaction.user.tag}**.\n\n ØªÙ… Ø¥Ø±ÙØ§Ù‚ Ø³Ø¬Ù„ Ø§Ù„Ø£Ø±Ø´ÙŠÙ Ø§Ù„ÙƒØ§Ù…Ù„ (Transcript.txt) Ø£Ø¯Ù†Ø§Ù‡ Ù„Ù„Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ© ÙˆØ³Ø¬Ù„Ø§Øª Ø§Ù„Ø£Ø±Ø´ÙØ©.`)
                     .setColor(15158332)
                     .setTimestamp()
                   ],
@@ -1072,17 +1072,17 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // Suggestions Board Apply Form Launcher
         if (customId === 'submit_suggestion_btn') {
           if (!suggestion || !suggestion.enabled) {
-            return interaction.reply({ content: "⚠️ نظام المقترحات معطل ومغلق حالياً.", ephemeral: true });
+            return interaction.reply({ content: "Ù†Ø¸Ø§Ù… Ø§Ù„Ù…Ù‚ØªØ±Ø­Ø§Øª Ù…Ø¹Ø·Ù„ ÙˆÙ…ØºÙ„Ù‚ Ø­Ø§Ù„ÙŠØ§Ù‹.", ephemeral: true });
           }
 
           const modal = new ModalBuilder()
             .setCustomId('submit_suggestion_modal')
-            .setTitle('تقديم اقتراح جديد 💡');
+            .setTitle('ØªÙ‚Ø¯ÙŠÙ… Ø§Ù‚ØªØ±Ø§Ø­ Ø¬Ø¯ÙŠØ¯');
 
           const input = new TextInputBuilder()
             .setCustomId('suggestion_text_input')
-            .setLabel('اكتب اقتراحك بالتفصيل | Type your suggestion:')
-            .setPlaceholder('يرجى كتابة مقترحك الفعال هنا لمساعدتنا في تطوير السيرفر...')
+            .setLabel('Ø§ÙƒØªØ¨ Ø§Ù‚ØªØ±Ø§Ø­Ùƒ Ø¨Ø§Ù„ØªÙØµÙŠÙ„ | Type your suggestion:')
+            .setPlaceholder('ÙŠØ±Ø¬Ù‰ ÙƒØªØ§Ø¨Ø© Ù…Ù‚ØªØ±Ø­Ùƒ Ø§Ù„ÙØ¹Ø§Ù„ Ù‡Ù†Ø§ Ù„Ù…Ø³Ø§Ø¹Ø¯ØªÙ†Ø§ ÙÙŠ ØªØ·ÙˆÙŠØ± Ø§Ù„Ø³ÙŠØ±ÙØ±...')
             .setStyle(TextInputStyle.Paragraph)
             .setRequired(true);
 
@@ -1096,24 +1096,24 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // D. Recruiting Board Apply Form Launcher
         if (customId === 'apply_staff') {
           if (!staffApp || !staffApp.enabled) {
-            return interaction.reply({ content: "⚠️ التقديم مغلق ومحجوب حالياً.", ephemeral: true });
+            return interaction.reply({ content: "Ø§Ù„ØªÙ‚Ø¯ÙŠÙ… Ù…ØºÙ„Ù‚ ÙˆÙ…Ø­Ø¬ÙˆØ¨ Ø­Ø§Ù„ÙŠØ§Ù‹.", ephemeral: true });
           }
 
           const rQ = staffApp.questions || [];
           if (rQ.length === 0) {
-            return interaction.reply({ content: "⚠️ لم يتم إعداد استبيان أسئلة للبوت.", ephemeral: true });
+            return interaction.reply({ content: "Ù„Ù… ÙŠØªÙ… Ø¥Ø¹Ø¯Ø§Ø¯ Ø§Ø³ØªØ¨ÙŠØ§Ù† Ø£Ø³Ø¦Ù„Ø© Ù„Ù„Ø¨ÙˆØª.", ephemeral: true });
           }
 
           const modal = new ModalBuilder()
             .setCustomId('staff_app_modal')
-            .setTitle('طلب الانضمام لطاقم الإدارة 🛡️');
+            .setTitle('Ø·Ù„Ø¨ Ø§Ù„Ø§Ù†Ø¶Ù…Ø§Ù… Ù„Ø·Ø§Ù‚Ù… Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©');
 
           const rows: any[] = [];
           rQ.slice(0, 5).forEach((q: string, idx: number) => {
             const input = new TextInputBuilder()
               .setCustomId(`q_${idx}`)
               .setLabel(q.length > 45 ? q.slice(0, 42) + '...' : q)
-              .setPlaceholder('اكتب إجابتك الواضحة هنا...')
+              .setPlaceholder('Ø§ÙƒØªØ¨ Ø¥Ø¬Ø§Ø¨ØªÙƒ Ø§Ù„ÙˆØ§Ø¶Ø­Ø© Ù‡Ù†Ø§...')
               .setStyle(TextInputStyle.Paragraph)
               .setRequired(true);
             rows.push(new ActionRowBuilder<any>().addComponents(input));
@@ -1127,17 +1127,17 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // E. Employee Leaves Apply Form Launcher (Leave)
         if (customId === 'hr_apply_leave') {
           if (!leaveConfig || !leaveConfig.enabled) {
-            return interaction.reply({ content: "⚠️ تقديم الاستقالات والإجازات معطل حالياً.", ephemeral: true });
+            return interaction.reply({ content: "ØªÙ‚Ø¯ÙŠÙ… Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø§Øª ÙˆØ§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª Ù…Ø¹Ø·Ù„ Ø­Ø§Ù„ÙŠØ§Ù‹.", ephemeral: true });
           }
 
           const modal = new ModalBuilder()
             .setCustomId('hr_leave_modal')
-            .setTitle('تقديم طلب إجازة مؤقتة 🌴');
+            .setTitle('ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨ Ø¥Ø¬Ø§Ø²Ø© Ù…Ø¤Ù‚ØªØ©');
 
           const rInput = new TextInputBuilder()
             .setCustomId('leave_reason')
-            .setLabel('السبب الفعلي والمدة المقترحة للإجازة')
-            .setPlaceholder('حدد مدة غيابك وظروف الإجازة بالتفصيل...')
+            .setLabel('Ø§Ù„Ø³Ø¨Ø¨ Ø§Ù„ÙØ¹Ù„ÙŠ ÙˆØ§Ù„Ù…Ø¯Ø© Ø§Ù„Ù…Ù‚ØªØ±Ø­Ø© Ù„Ù„Ø¥Ø¬Ø§Ø²Ø©')
+            .setPlaceholder('Ø­Ø¯Ø¯ Ù…Ø¯Ø© ØºÙŠØ§Ø¨Ùƒ ÙˆØ¸Ø±ÙˆÙ Ø§Ù„Ø¥Ø¬Ø§Ø²Ø© Ø¨Ø§Ù„ØªÙØµÙŠÙ„...')
             .setRequired(true)
             .setStyle(TextInputStyle.Paragraph);
 
@@ -1152,17 +1152,17 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // Employee Resignation Apply Form Launcher (Resignation)
         if (customId === 'hr_apply_resignation') {
           if (!leaveConfig || !leaveConfig.enabled) {
-            return interaction.reply({ content: "⚠️ تقديم الاستقالات والإجازات معطل حالياً.", ephemeral: true });
+            return interaction.reply({ content: "ØªÙ‚Ø¯ÙŠÙ… Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø§Øª ÙˆØ§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª Ù…Ø¹Ø·Ù„ Ø­Ø§Ù„ÙŠØ§Ù‹.", ephemeral: true });
           }
 
           const modal = new ModalBuilder()
             .setCustomId('hr_resignation_modal')
-            .setTitle('تقديم طلب الاستقالة الرسمية 🚪');
+            .setTitle('ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨ Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ©');
 
           const rInput = new TextInputBuilder()
             .setCustomId('resignation_reason')
-            .setLabel('الأسباب الفعالة لتقديم طلب الاستقالة')
-            .setPlaceholder('يرجى كتابة أسباب الاستقالة وتوضيح رغبتك بالتفصيل...')
+            .setLabel('Ø§Ù„Ø£Ø³Ø¨Ø§Ø¨ Ø§Ù„ÙØ¹Ø§Ù„Ø© Ù„ØªÙ‚Ø¯ÙŠÙ… Ø·Ù„Ø¨ Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø©')
+            .setPlaceholder('ÙŠØ±Ø¬Ù‰ ÙƒØªØ§Ø¨Ø© Ø£Ø³Ø¨Ø§Ø¨ Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø© ÙˆØªÙˆØ¶ÙŠØ­ Ø±ØºØ¨ØªÙƒ Ø¨Ø§Ù„ØªÙØµÙŠÙ„...')
             .setRequired(true)
             .setStyle(TextInputStyle.Paragraph);
 
@@ -1177,7 +1177,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // F. Leave requests Approve/Reject Admin handles
         if (customId.startsWith('hr_approve_') || customId.startsWith('hr_reject_')) {
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-            return interaction.reply({ content: "❌ صلاحياتك ضعيفة لتنفيذ المعاهدة.", ephemeral: true });
+            return interaction.reply({ content: "ØµÙ„Ø§Ø­ÙŠØ§ØªÙƒ Ø¶Ø¹ÙŠÙØ© Ù„ØªÙ†ÙÙŠØ° Ø§Ù„Ù…Ø¹Ø§Ù‡Ø¯Ø©.", ephemeral: true });
           }
           await interaction.deferReply({ ephemeral: true });
           const isApprove = customId.startsWith('hr_approve_');
@@ -1200,8 +1200,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               let text = '';
               if (requestType === 'leave') {
                 text = isApprove
-                  ? "🎉 نود إعلامك بأنه تم **الموافقة على طلب إجازتك** الإدارية في السيرفر بنجاح والاعتماد."
-                  : "⚠️ نود إعلامك بأنه تم **الاعتراض ورفض طلب إجازتك** الإدارية السابقة نظراً للحاجة الهامة للعمل.";
+                  ? "Ù†ÙˆØ¯ Ø¥Ø¹Ù„Ø§Ù…Ùƒ Ø¨Ø£Ù†Ù‡ ØªÙ… **Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© Ø¹Ù„Ù‰ Ø·Ù„Ø¨ Ø¥Ø¬Ø§Ø²ØªÙƒ** Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ© ÙÙŠ Ø§Ù„Ø³ÙŠØ±ÙØ± Ø¨Ù†Ø¬Ø§Ø­ ÙˆØ§Ù„Ø§Ø¹ØªÙ…Ø§Ø¯."
+                  : "Ù†ÙˆØ¯ Ø¥Ø¹Ù„Ø§Ù…Ùƒ Ø¨Ø£Ù†Ù‡ ØªÙ… **Ø§Ù„Ø§Ø¹ØªØ±Ø§Ø¶ ÙˆØ±ÙØ¶ Ø·Ù„Ø¨ Ø¥Ø¬Ø§Ø²ØªÙƒ** Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ© Ø§Ù„Ø³Ø§Ø¨Ù‚Ø© Ù†Ø¸Ø±Ø§Ù‹ Ù„Ù„Ø­Ø§Ø¬Ø© Ø§Ù„Ù‡Ø§Ù…Ø© Ù„Ù„Ø¹Ù…Ù„.";
                 
                 // Add leave role if configured
                 if (isApprove && leaveConfig?.leaveRoleId) {
@@ -1213,8 +1213,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
                 }
               } else {
                 text = isApprove
-                  ? "🚪 تم **الموافقة على طلب استقالتك رسميًا** وسحب كافة رتبك وصلاحياتك وتسويه مستحقاتك الإدارية. نشكرك على فترتك وخدمتك."
-                  : "❌ تم **رفض طلب استقالتك الإدارية**. يرجى مراجعة الإدارة العليا للتفاهم وتسوية الأوضاع بشكل داخلي.";
+                  ? "ØªÙ… **Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© Ø¹Ù„Ù‰ Ø·Ù„Ø¨ Ø§Ø³ØªÙ‚Ø§Ù„ØªÙƒ Ø±Ø³Ù…ÙŠÙ‹Ø§** ÙˆØ³Ø­Ø¨ ÙƒØ§ÙØ© Ø±ØªØ¨Ùƒ ÙˆØµÙ„Ø§Ø­ÙŠØ§ØªÙƒ ÙˆØªØ³ÙˆÙŠÙ‡ Ù…Ø³ØªØ­Ù‚Ø§ØªÙƒ Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ©. Ù†Ø´ÙƒØ±Ùƒ Ø¹Ù„Ù‰ ÙØªØ±ØªÙƒ ÙˆØ®Ø¯Ù…ØªÙƒ."
+                  : "ØªÙ… **Ø±ÙØ¶ Ø·Ù„Ø¨ Ø§Ø³ØªÙ‚Ø§Ù„ØªÙƒ Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ©**. ÙŠØ±Ø¬Ù‰ Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¹Ù„ÙŠØ§ Ù„Ù„ØªÙØ§Ù‡Ù… ÙˆØªØ³ÙˆÙŠØ© Ø§Ù„Ø£ÙˆØ¶Ø§Ø¹ Ø¨Ø´ÙƒÙ„ Ø¯Ø§Ø®Ù„ÙŠ.";
                 
                 // Remove resignation roles if configured
                 if (isApprove && leaveConfig?.resignationRemoveRoleIds) {
@@ -1233,15 +1233,15 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
             const orig = interaction.message.embeds[0];
             const updated = EmbedBuilder.from(orig)
-              .setTitle(orig.title + (isApprove ? " [مقبولة إدارياً ✅]" : " [مرفوضة إدارياً ❌]"))
+              .setTitle(orig.title + (isApprove ? "[Ù…Ù‚Ø¨ÙˆÙ„Ø© Ø¥Ø¯Ø§Ø±ÙŠØ§Ù‹ ]" : "[Ù…Ø±ÙÙˆØ¶Ø© Ø¥Ø¯Ø§Ø±ÙŠØ§Ù‹ ]"))
               .setColor(isApprove ? 3066993 : 15158332)
-              .setFooter({ text: `الموقّع: ${interaction.user.tag}` });
+              .setFooter({ text: `Ø§Ù„Ù…ÙˆÙ‚Ù‘Ø¹: ${interaction.user.tag}` });
 
             await interaction.message.edit({ embeds: [updated], components: [] }).catch(() => {});
-            await interaction.editReply({ content: "✅ تم توقيع المعاملة بالخاص واعتمادها بنجاح!" });
+            await interaction.editReply({ content: "ØªÙ… ØªÙˆÙ‚ÙŠØ¹ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø© Ø¨Ø§Ù„Ø®Ø§Øµ ÙˆØ§Ø¹ØªÙ…Ø§Ø¯Ù‡Ø§ Ø¨Ù†Ø¬Ø§Ø­!" });
             addLiveBotLog(`HR petition (${requestType}) processed successfully [${isApprove ? "Approved" : "Rejected"}] for User UID: ${userId}`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ فشل التسيير: ${err.message}` });
+            await interaction.editReply({ content: `ÙØ´Ù„ Ø§Ù„ØªØ³ÙŠÙŠØ±: ${err.message}` });
           }
           return;
         }
@@ -1249,7 +1249,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
         // G. Staff recruiting candidates Approve/Reject Admin handles
         if (customId.startsWith('staff_approve_') || customId.startsWith('staff_reject_')) {
           if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-            return interaction.reply({ content: "❌ ليس لديك الأقدمية الكافية لتقرير شؤون التعيينات.", ephemeral: true });
+            return interaction.reply({ content: "Ù„ÙŠØ³ Ù„Ø¯ÙŠÙƒ Ø§Ù„Ø£Ù‚Ø¯Ù…ÙŠØ© Ø§Ù„ÙƒØ§ÙÙŠØ© Ù„ØªÙ‚Ø±ÙŠØ± Ø´Ø¤ÙˆÙ† Ø§Ù„ØªØ¹ÙŠÙŠÙ†Ø§Øª.", ephemeral: true });
           }
           await interaction.deferReply({ ephemeral: true });
           const isApprove = customId.startsWith('staff_approve_');
@@ -1259,7 +1259,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             const target = await interaction.guild?.members.fetch(userId).catch(() => null);
             if (target) {
               const rule = isApprove
-                ? (staffApp.autoMessageOnApprove || "🎉 Application Accepted!")
+                ? (staffApp.autoMessageOnApprove || "Application Accepted!")
                 : (staffApp.autoMessageOnReject || "Thank you. App Rejected.");
               
               const text = rule
@@ -1280,15 +1280,15 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
 
             const orig = interaction.message.embeds[0];
             const updated = EmbedBuilder.from(orig)
-              .setTitle(orig.title + (isApprove ? " [تم قبول التوظيف ✅]" : " [تم رفض الطلب ❌]"))
+              .setTitle(orig.title + (isApprove ? "[ØªÙ… Ù‚Ø¨ÙˆÙ„ Ø§Ù„ØªÙˆØ¸ÙŠÙ ]" : "[ØªÙ… Ø±ÙØ¶ Ø§Ù„Ø·Ù„Ø¨ ]"))
               .setColor(isApprove ? 3066993 : 15158332)
-              .setFooter({ text: `العميد المسؤول: ${interaction.user.tag}` });
+              .setFooter({ text: `Ø§Ù„Ø¹Ù…ÙŠØ¯ Ø§Ù„Ù…Ø³Ø¤ÙˆÙ„: ${interaction.user.tag}` });
 
             await interaction.message.edit({ embeds: [updated], components: [] }).catch(() => {});
-            await interaction.editReply({ content: "✅ تم توقيع واستدعاء العقد وإبلاغ المتطوع بالخاص." });
+            await interaction.editReply({ content: "ØªÙ… ØªÙˆÙ‚ÙŠØ¹ ÙˆØ§Ø³ØªØ¯Ø¹Ø§Ø¡ Ø§Ù„Ø¹Ù‚Ø¯ ÙˆØ¥Ø¨Ù„Ø§Øº Ø§Ù„Ù…ØªØ·ÙˆØ¹ Ø¨Ø§Ù„Ø®Ø§Øµ." });
             addLiveBotLog(`Staff Recruiting decision closed [${isApprove ? 'Admitted' : 'Dismissed'}] for user candidate UID: ${userId}`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ فشل التوظيف: ${err.message}` });
+            await interaction.editReply({ content: `ÙØ´Ù„ Ø§Ù„ØªÙˆØ¸ÙŠÙ: ${err.message}` });
           }
           return;
         }
@@ -1303,14 +1303,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           const selectedType = ticket.ticketTypes?.find((t: any) => t.id === chosenTypeId);
           
           if (!selectedType) {
-            return interaction.editReply({ content: "❌ عذراً، لم نتمكن من تحديد الفئة أو القسم المختار للتذكرة." });
+            return interaction.editReply({ content: "Ø¹Ø°Ø±Ø§Ù‹ØŒ Ù„Ù… Ù†ØªÙ…ÙƒÙ† Ù…Ù† ØªØ­Ø¯ÙŠØ¯ Ø§Ù„ÙØ¦Ø© Ø£Ùˆ Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ù…Ø®ØªØ§Ø± Ù„Ù„ØªØ°ÙƒØ±Ø©." });
           }
 
           try {
-            const roomName = `🎫-${selectedType.emoji || 'تكت'}-${selectedType.name.toLowerCase().replace(/\s+/g, '-')}-${interaction.user.username.toLowerCase()}`;
+            const roomName = `-${selectedType.emoji || 'ØªÙƒØª'}-${selectedType.name.toLowerCase().replace(/\s+/g, '-')}-${interaction.user.username.toLowerCase()}`;
             const exists = interaction.guild?.channels.cache.find((c: any) => c.name === roomName);
             if (exists) {
-              return interaction.editReply({ content: `⚠️ لديك تذكرة دعم فني مفتوحة بالفعل في هذا القسم: ${exists}` });
+              return interaction.editReply({ content: `Ù„Ø¯ÙŠÙƒ ØªØ°ÙƒØ±Ø© Ø¯Ø¹Ù… ÙÙ†ÙŠ Ù…ÙØªÙˆØ­Ø© Ø¨Ø§Ù„ÙØ¹Ù„ ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù‚Ø³Ù…: ${exists}` });
             }
 
             // Create private text room channel in server
@@ -1334,7 +1334,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               ]
             } as any);
 
-            const categoryPrefix = selectedType.ticketCategoryName || ticket?.ticketCategoryName || "تذاكر الدعم Open Tickets";
+            const categoryPrefix = selectedType.ticketCategoryName || ticket?.ticketCategoryName || "ØªØ°Ø§ÙƒØ± Ø§Ù„Ø¯Ø¹Ù… Open Tickets";
             let cat = interaction.guild?.channels.cache.get(categoryPrefix) as any;
             if (!cat) {
               cat = interaction.guild?.channels.cache.find((c: any) => c.name.toLowerCase().includes(categoryPrefix.toLowerCase()) && c.type === 4);
@@ -1346,14 +1346,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             const closeRow = new ActionRowBuilder<any>().addComponents(
               new ButtonBuilder()
                 .setCustomId('close_ticket')
-                .setLabel('إغلاق التذكرة 🔒 Close Ticket')
+                .setLabel('Ø¥ØºÙ„Ø§Ù‚ Ø§Ù„ØªØ°ÙƒØ±Ø© Close Ticket')
                 .setStyle(ButtonStyle.Danger)
             );
 
-            const welcomeText = selectedType.welcomeMessage || ticket?.welcomeMessage || "سيتواصل معك كابتن الإدارة قريباً بمجرد توفره. يرجى توضيح استفسارك.";
+            const welcomeText = selectedType.welcomeMessage || ticket?.welcomeMessage || "Ø³ÙŠØªÙˆØ§ØµÙ„ Ù…Ø¹Ùƒ ÙƒØ§Ø¨ØªÙ† Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© Ù‚Ø±ÙŠØ¨Ø§Ù‹ Ø¨Ù…Ø¬Ø±Ø¯ ØªÙˆÙØ±Ù‡. ÙŠØ±Ø¬Ù‰ ØªÙˆØ¶ÙŠØ­ Ø§Ø³ØªÙØ³Ø§Ø±Ùƒ.";
             const ticketEmbed = new EmbedBuilder()
-              .setTitle(`🎫 تذكرة جديدة: ${selectedType.emoji || ''} ${selectedType.name}`)
-              .setDescription(`مرحباً بك يا ${interaction.user}!\n\n${welcomeText}`)
+              .setTitle(`ØªØ°ÙƒØ±Ø© Ø¬Ø¯ÙŠØ¯Ø©: ${selectedType.emoji || ''} ${selectedType.name}`)
+              .setDescription(`Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙŠØ§ ${interaction.user}!\n\n${welcomeText}`)
               .setColor(3447003)
               .setTimestamp();
             if (ticket?.botName) ticketEmbed.setFooter({ text: ticket.botName });
@@ -1366,10 +1366,10 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               });
             }
 
-            await interaction.editReply({ content: `✅ تم إنشاء تذكرة الدعم الفني الخاصة بك بنجاح! توجه إليها هنا: ${room}` });
+            await interaction.editReply({ content: `ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ ØªØ°ÙƒØ±Ø© Ø§Ù„Ø¯Ø¹Ù… Ø§Ù„ÙÙ†ÙŠ Ø§Ù„Ø®Ø§ØµØ© Ø¨Ùƒ Ø¨Ù†Ø¬Ø§Ø­! ØªÙˆØ¬Ù‡ Ø¥Ù„ÙŠÙ‡Ø§ Ù‡Ù†Ø§: ${room}` });
             addLiveBotLog(`New privatized Support Channel ticket room opened for: ${interaction.user.tag} in section [${selectedType.name}]`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ لم يملك البوت صلاحيات كافية لإنشاء وإعداد غرف التذاكر! الخطأ: ${err.message}` });
+            await interaction.editReply({ content: `Ù„Ù… ÙŠÙ…Ù„Ùƒ Ø§Ù„Ø¨ÙˆØª ØµÙ„Ø§Ø­ÙŠØ§Øª ÙƒØ§ÙÙŠØ© Ù„Ø¥Ù†Ø´Ø§Ø¡ ÙˆØ¥Ø¹Ø¯Ø§Ø¯ ØºØ±Ù Ø§Ù„ØªØ°Ø§ÙƒØ±! Ø§Ù„Ø®Ø·Ø£: ${err.message}` });
           }
           return;
         }
@@ -1380,14 +1380,14 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           const catId = values[0];
           const cat = rulesBot.categories?.find((c: any) => c.id === catId);
           if (!cat) {
-            return interaction.editReply({ content: "❌ القسم غير موجود." });
+            return interaction.editReply({ content: "Ø§Ù„Ù‚Ø³Ù… ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯." });
           }
-          const lawsIntro = `📜 **قائمة القوانين والأنظمة الرسمية تحت مسمى [ ${cat.name} ]:**\n\n` + 
-            cat.rules.map((rule: string, index: number) => `**البند (${index+1}):** ${rule}`).join("\n\n");
+          const lawsIntro = `**Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ† ÙˆØ§Ù„Ø£Ù†Ø¸Ù…Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ© ØªØ­Øª Ù…Ø³Ù…Ù‰ [ ${cat.name} ]:**\n\n` + 
+            cat.rules.map((rule: string, index: number) => `**Ø§Ù„Ø¨Ù†Ø¯ (${index+1}):** ${rule}`).join("\n\n");
           
           const embed = new EmbedBuilder()
-            .setTitle(`${cat.icon || '📜'} لائحة: ${cat.name}`)
-            .setDescription(lawsIntro || "لا توجد بنود مضافة بداخل هذه المجموعة حالياً.")
+            .setTitle(`${cat.icon || ''} Ù„Ø§Ø¦Ø­Ø©: ${cat.name}`)
+            .setDescription(lawsIntro || "Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨Ù†ÙˆØ¯ Ù…Ø¶Ø§ÙØ© Ø¨Ø¯Ø§Ø®Ù„ Ù‡Ø°Ù‡ Ø§Ù„Ù…Ø¬Ù…ÙˆØ¹Ø© Ø­Ø§Ù„ÙŠØ§Ù‹.")
             .setColor(parseColor(rulesBot.embedColor, 10181046))
             .setTimestamp();
             
@@ -1413,28 +1413,28 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             rQ.slice(0, 5).forEach((item: string, idx: number) => {
               answers.push({
                 q: item,
-                a: interaction.fields.getTextInputValue(`q_${idx}`) || "بلا إجابة"
+                a: interaction.fields.getTextInputValue(`q_${idx}`) || "Ø¨Ù„Ø§ Ø¥Ø¬Ø§Ø¨Ø©"
               });
             });
 
             const embed = new EmbedBuilder()
-              .setTitle("⚡ طلب عضوية جديد طاقم الإدارة")
-              .setDescription(`تقدّم السيرة الذاتية بواسطة العضو: ${interaction.user} (${interaction.user.tag})\nID: \`${interaction.user.id}\``)
+              .setTitle("Ø·Ù„Ø¨ Ø¹Ø¶ÙˆÙŠØ© Ø¬Ø¯ÙŠØ¯ Ø·Ø§Ù‚Ù… Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©")
+              .setDescription(`ØªÙ‚Ø¯Ù‘Ù… Ø§Ù„Ø³ÙŠØ±Ø© Ø§Ù„Ø°Ø§ØªÙŠØ© Ø¨ÙˆØ§Ø³Ø·Ø© Ø§Ù„Ø¹Ø¶Ùˆ: ${interaction.user} (${interaction.user.tag})\nID: \`${interaction.user.id}\``)
               .setColor(3447003)
               .setTimestamp();
 
             answers.forEach((ans, idx) => {
-              embed.addFields({ name: `📌 ${idx + 1}. ${ans.q}`, value: ans.a });
+              embed.addFields({ name: `${idx + 1}. ${ans.q}`, value: ans.a });
             });
 
             const row = new ActionRowBuilder<any>().addComponents(
               new ButtonBuilder()
                 .setCustomId(`staff_approve_${interaction.user.id}`)
-                .setLabel("قبول التعيين ✅ Approve")
+                .setLabel("Ù‚Ø¨ÙˆÙ„ Ø§Ù„ØªØ¹ÙŠÙŠÙ† Approve")
                 .setStyle(ButtonStyle.Success),
               new ButtonBuilder()
                 .setCustomId(`staff_reject_${interaction.user.id}`)
-                .setLabel("رفض التعيين ❌ Reject")
+                .setLabel("Ø±ÙØ¶ Ø§Ù„ØªØ¹ÙŠÙŠÙ† Reject")
                 .setStyle(ButtonStyle.Danger)
             );
 
@@ -1443,7 +1443,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               audit = interaction.guild?.channels.cache.get(staffApp.reviewChannelId) as any;
             }
             if (!audit) {
-              audit = interaction.guild?.channels.cache.find((c: any) => c.name.toLowerCase().includes("تقديمات") || c.name.toLowerCase().includes("staff")) as any;
+              audit = interaction.guild?.channels.cache.find((c: any) => c.name.toLowerCase().includes("ØªÙ‚Ø¯ÙŠÙ…Ø§Øª") || c.name.toLowerCase().includes("staff")) as any;
             }
             if (!audit) {
               audit = interaction.guild?.channels.cache.find((c: any) => c.type === 0) as any; // general text room
@@ -1453,10 +1453,10 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               await audit.send({ embeds: [embed], components: [row] });
             }
 
-            await interaction.editReply({ content: "✅ تم تسيير طلب تقديمك بنجاح! سيتم مراجعته من قبل الاستخبارات وعمداء السيرفر وإبلاغك بالنيابة في أقرب وقت." });
+            await interaction.editReply({ content: "ØªÙ… ØªØ³ÙŠÙŠØ± Ø·Ù„Ø¨ ØªÙ‚Ø¯ÙŠÙ…Ùƒ Ø¨Ù†Ø¬Ø§Ø­! Ø³ÙŠØªÙ… Ù…Ø±Ø§Ø¬Ø¹ØªÙ‡ Ù…Ù† Ù‚Ø¨Ù„ Ø§Ù„Ø§Ø³ØªØ®Ø¨Ø§Ø±Ø§Øª ÙˆØ¹Ù…Ø¯Ø§Ø¡ Ø§Ù„Ø³ÙŠØ±ÙØ± ÙˆØ¥Ø¨Ù„Ø§ØºÙƒ Ø¨Ø§Ù„Ù†ÙŠØ§Ø¨Ø© ÙÙŠ Ø£Ù‚Ø±Ø¨ ÙˆÙ‚Øª." });
             addLiveBotLog(`Staff Recruiting questionnaire answers captured for applicant: ${interaction.user.tag}`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ عذراً لم تكتمل عملية التسليم: ${err.message}` });
+            await interaction.editReply({ content: `Ø¹Ø°Ø±Ø§Ù‹ Ù„Ù… ØªÙƒØªÙ…Ù„ Ø¹Ù…Ù„ÙŠØ© Ø§Ù„ØªØ³Ù„ÙŠÙ…: ${err.message}` });
           }
           return;
         }
@@ -1467,17 +1467,17 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
           try {
             const text = interaction.fields.getTextInputValue('suggestion_text_input');
             if (!text || text.trim().length === 0) {
-              return interaction.editReply({ content: "❌ لا يمكن إرسال اقتراح فارغ." });
+              return interaction.editReply({ content: "Ù„Ø§ ÙŠÙ…ÙƒÙ† Ø¥Ø±Ø³Ø§Ù„ Ø§Ù‚ØªØ±Ø§Ø­ ÙØ§Ø±Øº." });
             }
 
             const suggestEmbed = new EmbedBuilder()
-              .setTitle("💡 اقتراح جديد | New Suggestion")
+              .setTitle("Ø§Ù‚ØªØ±Ø§Ø­ Ø¬Ø¯ÙŠØ¯ | New Suggestion")
               .setDescription(text)
               .setColor(parseColor(suggestion.embedColor, 15859727))
               .setTimestamp();
 
             if (suggestion.anonymous) {
-              suggestEmbed.setAuthor({ name: "عضو مساهم | Anonymous Member" });
+              suggestEmbed.setAuthor({ name: "Ø¹Ø¶Ùˆ Ù…Ø³Ø§Ù‡Ù… | Anonymous Member" });
             } else {
               suggestEmbed.setAuthor({ 
                 name: interaction.user.tag, 
@@ -1519,8 +1519,8 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             addLiveBotLog(`Generated fresh suggestion embed from ${suggestion.anonymous ? 'Anonymous' : interaction.user.tag} in channel ${targetChannel.name || 'Current Channel'}.`, 'EVENT');
             
             if (suggestion.autoReact) {
-              await sentMsg.react('👍').catch(() => {});
-              await sentMsg.react('👎').catch(() => {});
+              await sentMsg.react('').catch(() => {});
+              await sentMsg.react('').catch(() => {});
             }
 
             // Also keep track of the suggestion locally on-dashboard if we want!
@@ -1536,9 +1536,9 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               timestamp: new Date().toLocaleTimeString()
             });
 
-            await interaction.editReply({ content: `✅ تم تقديم اقتراحك بنجاح في قناة ${targetChannel}!` });
+            await interaction.editReply({ content: `ØªÙ… ØªÙ‚Ø¯ÙŠÙ… Ø§Ù‚ØªØ±Ø§Ø­Ùƒ Ø¨Ù†Ø¬Ø§Ø­ ÙÙŠ Ù‚Ù†Ø§Ø© ${targetChannel}!` });
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ عذراً لم تكتمل عملية تقديم الاقتراح: ${err.message}` });
+            await interaction.editReply({ content: `Ø¹Ø°Ø±Ø§Ù‹ Ù„Ù… ØªÙƒØªÙ…Ù„ Ø¹Ù…Ù„ÙŠØ© ØªÙ‚Ø¯ÙŠÙ… Ø§Ù„Ø§Ù‚ØªØ±Ø§Ø­: ${err.message}` });
           }
           return;
         }
@@ -1550,23 +1550,23 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             const leaveReason = interaction.fields.getTextInputValue('leave_reason');
 
             const embed = new EmbedBuilder()
-              .setTitle("🌴 طلب إجازة إدارية مؤقتة جديد")
-              .setDescription(`قدّم بواسطة الموظف الإداري: ${interaction.user} (${interaction.user.tag})`)
+              .setTitle("Ø·Ù„Ø¨ Ø¥Ø¬Ø§Ø²Ø© Ø¥Ø¯Ø§Ø±ÙŠØ© Ù…Ø¤Ù‚ØªØ© Ø¬Ø¯ÙŠØ¯")
+              .setDescription(`Ù‚Ø¯Ù‘Ù… Ø¨ÙˆØ§Ø³Ø·Ø© Ø§Ù„Ù…ÙˆØ¸Ù Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠ: ${interaction.user} (${interaction.user.tag})`)
               .setColor(3447003)
               .addFields(
-                { name: "🏷️ نوع التماس", value: "إجازة مؤقتة 🌴", inline: true },
-                { name: "📝 شرح الأسباب والمدة", value: leaveReason || "غير محدد", inline: false }
+                { name: "Ù†ÙˆØ¹ Ø§Ù„ØªÙ…Ø§Ø³", value: "Ø¥Ø¬Ø§Ø²Ø© Ù…Ø¤Ù‚ØªØ©", inline: true },
+                { name: "Ø´Ø±Ø­ Ø§Ù„Ø£Ø³Ø¨Ø§Ø¨ ÙˆØ§Ù„Ù…Ø¯Ø©", value: leaveReason || "ØºÙŠØ± Ù…Ø­Ø¯Ø¯", inline: false }
               )
               .setTimestamp();
 
             const row = new ActionRowBuilder<any>().addComponents(
               new ButtonBuilder()
                 .setCustomId(`hr_approve_leave_${interaction.user.id}`)
-                .setLabel("موافق عليها ✅ Accept")
+                .setLabel("Ù…ÙˆØ§ÙÙ‚ Ø¹Ù„ÙŠÙ‡Ø§ Accept")
                 .setStyle(ButtonStyle.Success),
               new ButtonBuilder()
                 .setCustomId(`hr_reject_leave_${interaction.user.id}`)
-                .setLabel("مرفوضة ❌ Dismiss")
+                .setLabel("Ù…Ø±ÙÙˆØ¶Ø© Dismiss")
                 .setStyle(ButtonStyle.Danger)
             );
 
@@ -1575,7 +1575,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               hrLogs = interaction.guild?.channels.cache.get(leaveConfig.reviewChannelId) as any;
             }
             if (!hrLogs) {
-              hrLogs = interaction.guild?.channels.cache.find((c: any) => c.name.includes("إجازة") || c.name.includes("hr")) as any;
+              hrLogs = interaction.guild?.channels.cache.find((c: any) => c.name.includes("Ø¥Ø¬Ø§Ø²Ø©") || c.name.includes("hr")) as any;
             }
             if (!hrLogs) {
               hrLogs = interaction.guild?.channels.cache.find((c: any) => c.type === 0) as any;
@@ -1585,10 +1585,10 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               await hrLogs.send({ embeds: [embed], components: [row] });
             }
 
-            await interaction.editReply({ content: "✅ تم إحالة طلب الإجازة الخاص بك لجهاز الموارد البشرية بنجاح ومراجعته جارية!" });
+            await interaction.editReply({ content: "ØªÙ… Ø¥Ø­Ø§Ù„Ø© Ø·Ù„Ø¨ Ø§Ù„Ø¥Ø¬Ø§Ø²Ø© Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ Ù„Ø¬Ù‡Ø§Ø² Ø§Ù„Ù…ÙˆØ§Ø±Ø¯ Ø§Ù„Ø¨Ø´Ø±ÙŠØ© Ø¨Ù†Ø¬Ø§Ø­ ÙˆÙ…Ø±Ø§Ø¬Ø¹ØªÙ‡ Ø¬Ø§Ø±ÙŠØ©!" });
             addLiveBotLog(`Employee HR Leave request submission dispatched: ${interaction.user.tag}`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ عطل في البث: ${err.message}` });
+            await interaction.editReply({ content: `Ø¹Ø·Ù„ ÙÙŠ Ø§Ù„Ø¨Ø«: ${err.message}` });
           }
           return;
         }
@@ -1600,23 +1600,23 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
             const resignReason = interaction.fields.getTextInputValue('resignation_reason');
 
             const embed = new EmbedBuilder()
-              .setTitle("🚪 طلب استقالة إدارية رسمية جديد")
-              .setDescription(`قدّم بواسطة الموظف الإداري: ${interaction.user} (${interaction.user.tag})`)
+              .setTitle("Ø·Ù„Ø¨ Ø§Ø³ØªÙ‚Ø§Ù„Ø© Ø¥Ø¯Ø§Ø±ÙŠØ© Ø±Ø³Ù…ÙŠØ© Ø¬Ø¯ÙŠØ¯")
+              .setDescription(`Ù‚Ø¯Ù‘Ù… Ø¨ÙˆØ§Ø³Ø·Ø© Ø§Ù„Ù…ÙˆØ¸Ù Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠ: ${interaction.user} (${interaction.user.tag})`)
               .setColor(15158332)
               .addFields(
-                { name: "🏷️ نوع التماس", value: "استقالة رسمية 🚪", inline: true },
-                { name: "📝 شرح الأسباب والالتزام بالتسليم", value: resignReason || "غير محدد", inline: false }
+                { name: "Ù†ÙˆØ¹ Ø§Ù„ØªÙ…Ø§Ø³", value: "Ø§Ø³ØªÙ‚Ø§Ù„Ø© Ø±Ø³Ù…ÙŠØ©", inline: true },
+                { name: "Ø´Ø±Ø­ Ø§Ù„Ø£Ø³Ø¨Ø§Ø¨ ÙˆØ§Ù„Ø§Ù„ØªØ²Ø§Ù… Ø¨Ø§Ù„ØªØ³Ù„ÙŠÙ…", value: resignReason || "ØºÙŠØ± Ù…Ø­Ø¯Ø¯", inline: false }
               )
               .setTimestamp();
 
             const row = new ActionRowBuilder<any>().addComponents(
               new ButtonBuilder()
                 .setCustomId(`hr_approve_resignation_${interaction.user.id}`)
-                .setLabel("موافقة واعتماد وبدء سحب الرتب 🚪 Approve & Demote")
+                .setLabel("Ù…ÙˆØ§ÙÙ‚Ø© ÙˆØ§Ø¹ØªÙ…Ø§Ø¯ ÙˆØ¨Ø¯Ø¡ Ø³Ø­Ø¨ Ø§Ù„Ø±ØªØ¨ Approve & Demote")
                 .setStyle(ButtonStyle.Success),
               new ButtonBuilder()
                 .setCustomId(`hr_reject_resignation_${interaction.user.id}`)
-                .setLabel("مرفوضة ❌ Dismiss")
+                .setLabel("Ù…Ø±ÙÙˆØ¶Ø© Dismiss")
                 .setStyle(ButtonStyle.Danger)
             );
 
@@ -1625,7 +1625,7 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               hrLogs = interaction.guild?.channels.cache.get(leaveConfig.reviewChannelId) as any;
             }
             if (!hrLogs) {
-              hrLogs = interaction.guild?.channels.cache.find((c: any) => c.name.includes("إجازة") || c.name.includes("hr")) as any;
+              hrLogs = interaction.guild?.channels.cache.find((c: any) => c.name.includes("Ø¥Ø¬Ø§Ø²Ø©") || c.name.includes("hr")) as any;
             }
             if (!hrLogs) {
               hrLogs = interaction.guild?.channels.cache.find((c: any) => c.type === 0) as any;
@@ -1635,10 +1635,10 @@ async function startDiscordBot(token: string, clientId: string, botPayload: any)
               await hrLogs.send({ embeds: [embed], components: [row] });
             }
 
-            await interaction.editReply({ content: "✅ تم إحالة طلب الاستقالة الخاص بك للإدارة العليا للمراجعة وسحب التكاليف." });
+            await interaction.editReply({ content: "ØªÙ… Ø¥Ø­Ø§Ù„Ø© Ø·Ù„Ø¨ Ø§Ù„Ø§Ø³ØªÙ‚Ø§Ù„Ø© Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ Ù„Ù„Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¹Ù„ÙŠØ§ Ù„Ù„Ù…Ø±Ø§Ø¬Ø¹Ø© ÙˆØ³Ø­Ø¨ Ø§Ù„ØªÙƒØ§Ù„ÙŠÙ." });
             addLiveBotLog(`Employee HR Resignation request submission dispatched: ${interaction.user.tag}`, 'EVENT');
           } catch (err: any) {
-            await interaction.editReply({ content: `❌ عطل في البث: ${err.message}` });
+            await interaction.editReply({ content: `Ø¹Ø·Ù„ ÙÙŠ Ø§Ù„Ø¨Ø«: ${err.message}` });
           }
           return;
         }
@@ -1730,7 +1730,7 @@ async function startServer() {
         const fallbackReplies = [
           `beep boop! I am ${botName || "Discord Bot"}. I heard you say: "${message}". Please configure your GEMINI_API_KEY in the Settings panel to enable real-time artificial intelligence dialogues!`,
           `Hello! I'm acting under my "${personality || "Default"}" programming. To ignite my fully independent AI synapses, link your Gemini API key in AI Studio.`,
-          `Processing command... 🤖 System intact! Direct integrations can be enabled securely through your workspace's Settings menu.`
+          `Processing command... System intact! Direct integrations can be enabled securely through your workspace's Settings menu.`
         ];
         const randomReply = fallbackReplies[Math.floor(Math.random() * fallbackReplies.length)];
         return res.json({ reply: randomReply, isSimulated: true });
@@ -1826,19 +1826,19 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     // Subscription & License Check
     const cleanKey = (subscriptionKey || "").toString().trim().toUpperCase();
     if (!cleanKey) {
-      return res.status(403).json({ status: "error", message: "يجب إدخال كود اشتراك نشط لتفعيله واستضافته أونلاين!" });
+      return res.status(403).json({ status: "error", message: "ÙŠØ¬Ø¨ Ø¥Ø¯Ø®Ø§Ù„ ÙƒÙˆØ¯ Ø§Ø´ØªØ±Ø§Ùƒ Ù†Ø´Ø· Ù„ØªÙØ¹ÙŠÙ„Ù‡ ÙˆØ§Ø³ØªØ¶Ø§ÙØªÙ‡ Ø£ÙˆÙ†Ù„Ø§ÙŠÙ†!" });
     }
 
     const subData = loadSubscriptions();
     const foundKey = subData.keys.find((k: any) => k.key.toUpperCase() === cleanKey);
 
     if (!foundKey) {
-      return res.status(403).json({ status: "error", message: "كود الاشتراك المُدخل غير صحيح أو غير متواجد بسجلات الاستضافة!" });
+      return res.status(403).json({ status: "error", message: "ÙƒÙˆØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ù…ÙØ¯Ø®Ù„ ØºÙŠØ± ØµØ­ÙŠØ­ Ø£Ùˆ ØºÙŠØ± Ù…ØªÙˆØ§Ø¬Ø¯ Ø¨Ø³Ø¬Ù„Ø§Øª Ø§Ù„Ø§Ø³ØªØ¶Ø§ÙØ©!" });
     }
 
     // Expired check
     if (foundKey.status === "expired") {
-      return res.status(403).json({ status: "error", message: "كود الاشتراك هذا انتهت صلاحية إيجاره بالفعل!" });
+      return res.status(403).json({ status: "error", message: "ÙƒÙˆØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ù‡Ø°Ø§ Ø§Ù†ØªÙ‡Øª ØµÙ„Ø§Ø­ÙŠØ© Ø¥ÙŠØ¬Ø§Ø±Ù‡ Ø¨Ø§Ù„ÙØ¹Ù„!" });
     }
 
     if (foundKey.status === "active" && foundKey.expiresAt && foundKey.expiresAt !== "lifetime") {
@@ -1846,7 +1846,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
       if (expDate.getTime() < Date.now()) {
         foundKey.status = "expired";
         saveSubscriptions(subData);
-        return res.status(403).json({ status: "error", message: "كود الاشتراك منتهي الصلاحية!" });
+        return res.status(403).json({ status: "error", message: "ÙƒÙˆØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ù…Ù†ØªÙ‡ÙŠ Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ©!" });
       }
     }
 
@@ -1896,7 +1896,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
   app.get("/api/subscription/validate", (req, res) => {
     const { key } = req.query;
     if (!key) {
-      return res.status(400).json({ valid: false, message: "الكود مطلوب" });
+      return res.status(400).json({ valid: false, message: "Ø§Ù„ÙƒÙˆØ¯ Ù…Ø·Ù„ÙˆØ¨" });
     }
 
     const subData = loadSubscriptions();
@@ -1904,7 +1904,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const found = subData.keys.find((k: any) => k.key.toUpperCase() === cleanKey);
 
     if (!found) {
-      return res.json({ valid: false, message: "كود التفعيل غير صالح أو غير موجود!" });
+      return res.json({ valid: false, message: "ÙƒÙˆØ¯ Ø§Ù„ØªÙØ¹ÙŠÙ„ ØºÙŠØ± ØµØ§Ù„Ø­ Ø£Ùˆ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯!" });
     }
 
     // Check expiration dynamically if active
@@ -1917,7 +1917,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     }
 
     if (found.status === "expired") {
-      return res.json({ valid: false, status: "expired", message: "كود التفعيل هذا انتهى اشتراكه!" });
+      return res.json({ valid: false, status: "expired", message: "ÙƒÙˆØ¯ Ø§Ù„ØªÙØ¹ÙŠÙ„ Ù‡Ø°Ø§ Ø§Ù†ØªÙ‡Ù‰ Ø§Ø´ØªØ±Ø§ÙƒÙ‡!" });
     }
 
     return res.json({
@@ -1937,7 +1937,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
   app.post("/api/subscription/activate", (req, res) => {
     const { key, clientId } = req.body;
     if (!key) {
-      return res.status(400).json({ status: "error", message: "الرجاء إدخال كود التفعيل" });
+      return res.status(400).json({ status: "error", message: "Ø§Ù„Ø±Ø¬Ø§Ø¡ Ø¥Ø¯Ø®Ø§Ù„ ÙƒÙˆØ¯ Ø§Ù„ØªÙØ¹ÙŠÙ„" });
     }
 
     const subData = loadSubscriptions();
@@ -1945,20 +1945,20 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const index = subData.keys.findIndex((k: any) => k.key.toUpperCase() === cleanKey);
 
     if (index === -1) {
-      return res.status(404).json({ status: "error", message: "كود التفعيل غير صحيح!" });
+      return res.status(404).json({ status: "error", message: "ÙƒÙˆØ¯ Ø§Ù„ØªÙØ¹ÙŠÙ„ ØºÙŠØ± ØµØ­ÙŠØ­!" });
     }
 
     const found = subData.keys[index];
 
     if (found.status === "expired") {
-      return res.status(400).json({ status: "error", message: "كود التفعيل هذا منتهي الصلاحية بالفعل!" });
+      return res.status(400).json({ status: "error", message: "ÙƒÙˆØ¯ Ø§Ù„ØªÙØ¹ÙŠÙ„ Ù‡Ø°Ø§ Ù…Ù†ØªÙ‡ÙŠ Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ© Ø¨Ø§Ù„ÙØ¹Ù„!" });
     }
 
     if (found.status === "active") {
       // If active, allow verification pass
       return res.json({ 
         status: "success", 
-        message: "هذا الكود مفعل ونشط بالفعل!", 
+        message: "Ù‡Ø°Ø§ Ø§Ù„ÙƒÙˆØ¯ Ù…ÙØ¹Ù„ ÙˆÙ†Ø´Ø· Ø¨Ø§Ù„ÙØ¹Ù„!", 
         data: {
           ...found,
           allowedModules: found.allowedModules || ALL_SYSTEM_MODULES
@@ -1986,7 +1986,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
 
     return res.json({
       status: "success",
-      message: `تم تفعيل الاشتراك بنجاح لمدة (${found.duration})!`,
+      message: `ØªÙ… ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø¨Ù†Ø¬Ø§Ø­ Ù„Ù…Ø¯Ø© (${found.duration})!`,
       data: {
         ...found,
         allowedModules: found.allowedModules || ALL_SYSTEM_MODULES
@@ -1998,15 +1998,15 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
   app.post("/api/subscription/admin/login", (req, res) => {
     const { code } = req.body;
     if (!code) {
-      return res.status(400).json({ success: false, message: "رمز الإدارة مطلوب" });
+      return res.status(400).json({ success: false, message: "Ø±Ù…Ø² Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© Ù…Ø·Ù„ÙˆØ¨" });
     }
 
     const subData = loadSubscriptions();
     if (code.toString().trim() === subData.masterCode) {
-      return res.json({ success: true, message: "تم تسجيل الدخول كمسؤول بنجاح" });
+      return res.json({ success: true, message: "ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ ÙƒÙ…Ø³Ø¤ÙˆÙ„ Ø¨Ù†Ø¬Ø§Ø­" });
     }
 
-    return res.status(401).json({ success: false, message: "رمز الإدارة غير صحيح!" });
+    return res.status(401).json({ success: false, message: "Ø±Ù…Ø² Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© ØºÙŠØ± ØµØ­ÙŠØ­!" });
   });
 
   // 4. Admin fetch all keys
@@ -2015,7 +2015,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const subData = loadSubscriptions();
 
     if (!adminCode || adminCode.toString().trim() !== subData.masterCode) {
-      return res.status(403).json({ status: "error", message: "غير مصرح لك باستعراض المفاتيح!" });
+      return res.status(403).json({ status: "error", message: "ØºÙŠØ± Ù…ØµØ±Ø­ Ù„Ùƒ Ø¨Ø§Ø³ØªØ¹Ø±Ø§Ø¶ Ø§Ù„Ù…ÙØ§ØªÙŠØ­!" });
     }
 
     // Before returning, sweep and update expired status on any old keys
@@ -2052,7 +2052,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const subData = loadSubscriptions();
 
     if (!adminCode || adminCode.toString().trim() !== subData.masterCode) {
-      return res.status(403).json({ status: "error", message: "غير مصرح لك بتوليد مفاتيح!" });
+      return res.status(403).json({ status: "error", message: "ØºÙŠØ± Ù…ØµØ±Ø­ Ù„Ùƒ Ø¨ØªÙˆÙ„ÙŠØ¯ Ù…ÙØ§ØªÙŠØ­!" });
     }
 
     const numCount = parseInt(count) || 1;
@@ -2083,7 +2083,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
 
     return res.json({
       status: "success",
-      message: `تم توليد عدد ${numCount} من الأكواد بنجاح.`,
+      message: `ØªÙ… ØªÙˆÙ„ÙŠØ¯ Ø¹Ø¯Ø¯ ${numCount} Ù…Ù† Ø§Ù„Ø£ÙƒÙˆØ§Ø¯ Ø¨Ù†Ø¬Ø§Ø­.`,
       keys: generated
     });
   });
@@ -2094,13 +2094,13 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const subData = loadSubscriptions();
 
     if (!adminCode || adminCode.toString().trim() !== subData.masterCode) {
-      return res.status(403).json({ status: "error", message: "غير مصرح لك بحذف المفاتيح!" });
+      return res.status(403).json({ status: "error", message: "ØºÙŠØ± Ù…ØµØ±Ø­ Ù„Ùƒ Ø¨Ø­Ø°Ù Ø§Ù„Ù…ÙØ§ØªÙŠØ­!" });
     }
 
     const filtered = subData.keys.filter((k: any) => k.key.toUpperCase() !== keyToDelete.toString().trim().toUpperCase());
     
     if (filtered.length === subData.keys.length) {
-      return res.status(404).json({ status: "error", message: "لم يتم العثور على المفتاح المطلوب تدميره" });
+      return res.status(404).json({ status: "error", message: "Ù„Ù… ÙŠØªÙ… Ø§Ù„Ø¹Ø«ÙˆØ± Ø¹Ù„Ù‰ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨ ØªØ¯Ù…ÙŠØ±Ù‡" });
     }
 
     subData.keys = filtered;
@@ -2108,7 +2108,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
 
     return res.json({
       status: "success",
-      message: "تم تدمير وحذف كود الاشتراك هذا بنجاح من قاعدة البيانات!"
+      message: "ØªÙ… ØªØ¯Ù…ÙŠØ± ÙˆØ­Ø°Ù ÙƒÙˆØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ù‡Ø°Ø§ Ø¨Ù†Ø¬Ø§Ø­ Ù…Ù† Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª!"
     });
   });
 
@@ -2121,7 +2121,17 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, {
+      maxAge: '1y',
+      immutable: true,
+      etag: true,
+      setHeaders: (res, filePath) => {
+        // HTML files must always be revalidated so new builds are picked up
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      },
+    }));
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });

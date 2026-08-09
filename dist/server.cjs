@@ -207,7 +207,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           };
           const pTitle = uP(welcome.welcomeTitle || "Welcome {username}");
           const pMsg = uP(welcome.welcomeMessage || "Welcome {user} to our community!");
-          const welcomeEmbed = new EmbedBuilder().setTitle(pTitle).setDescription(pMsg).setColor(parseColor(welcome.embedColor, 5793266)).setThumbnail(member.user.displayAvatarURL({ forceStatic: true })).setFooter({ text: `Member #${member.guild.memberCount} \u2022 ${welcome.botName || "Welcome System"}` }).setTimestamp();
+          const welcomeEmbed = new EmbedBuilder().setTitle(pTitle).setDescription(pMsg).setColor(parseColor(welcome.embedColor, 5793266)).setThumbnail(member.user.displayAvatarURL({ forceStatic: true })).setFooter({ text: `Member #${member.guild.memberCount} \xE2\u20AC\xA2 ${welcome.botName || "Welcome System"}` }).setTimestamp();
           if (welcome.bannerUrl) {
             welcomeEmbed.setImage(welcome.bannerUrl);
           }
@@ -258,9 +258,9 @@ async function startDiscordBot(token, clientId, botPayload) {
           try {
             await message.delete().catch(() => {
             });
-            const suggestEmbed = new EmbedBuilder().setTitle("\u{1F4A1} \u0627\u0642\u062A\u0631\u0627\u062D \u062C\u062F\u064A\u062F | New Suggestion").setDescription(content).setColor(parseColor(suggestion.embedColor, 15859727)).setTimestamp();
+            const suggestEmbed = new EmbedBuilder().setTitle("\xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF | New Suggestion").setDescription(content).setColor(parseColor(suggestion.embedColor, 15859727)).setTimestamp();
             if (suggestion.anonymous) {
-              suggestEmbed.setAuthor({ name: "\u0639\u0636\u0648 \u0645\u0633\u0627\u0647\u0645 | Anonymous Member" });
+              suggestEmbed.setAuthor({ name: "\xD8\xB9\xD8\xB6\xD9\u02C6 \xD9\u2026\xD8\xB3\xD8\xA7\xD9\u2021\xD9\u2026 | Anonymous Member" });
             } else {
               suggestEmbed.setAuthor({
                 name: message.author.tag,
@@ -277,9 +277,9 @@ async function startDiscordBot(token, clientId, botPayload) {
             const sentMsg = await message.channel.send({ embeds: [suggestEmbed] });
             addLiveBotLog(`Generated fresh suggestion embed from ${suggestion.anonymous ? "Anonymous" : message.author.tag} in target channel.`, "EVENT");
             if (suggestion.autoReact) {
-              await sentMsg.react("\u{1F44D}").catch(() => {
+              await sentMsg.react("").catch(() => {
               });
-              await sentMsg.react("\u{1F44E}").catch(() => {
+              await sentMsg.react("").catch(() => {
               });
             }
             return;
@@ -300,7 +300,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           if (recentLogs.length > maxLimit) {
             await message.delete().catch(() => {
             });
-            message.channel.send(`\u26A0\uFE0F ${message.author} \u064A\u0631\u062C\u0649 \u0627\u0644\u062A\u0648\u0642\u0641 \u0639\u0646 \u0627\u0644\u0633\u0628\u0627\u0645 \u0648\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0631\u0633\u0627\u0626\u0644! (Anti-Spam active)`).then((m) => setTimeout(() => m.delete().catch(() => {
+            message.channel.send(`${message.author} \xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u02C6\xD9\u201A\xD9\x81 \xD8\xB9\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB3\xD8\xA8\xD8\xA7\xD9\u2026 \xD9\u02C6\xD8\xAA\xD9\u0192\xD8\xB1\xD8\xA7\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD8\xA7\xD8\xA6\xD9\u201E! (Anti-Spam active)`).then((m) => setTimeout(() => m.delete().catch(() => {
             }), 5e3));
             addLiveBotLog(`Deleted spam message and protected channels from user: ${message.author.tag}`, "AUTOMOD");
             if (security.logsChannelId) {
@@ -308,7 +308,7 @@ async function startDiscordBot(token, clientId, botPayload) {
               if (logChan) {
                 logChan.send({
                   embeds: [
-                    new EmbedBuilder().setTitle("\u{1F6A8} \u062A\u062D\u0630\u064A\u0631 \u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u064A\u0643\u064A\u0648\u0631\u062A\u064A: \u0633\u0628\u0627\u0645 \u0645\u0641\u0631\u0637").setDescription(`\u0627\u0644\u0639\u0636\u0648 ${message.author} (${message.author.tag}) \u062A\u062C\u0627\u0648\u0632 \u062D\u062F \u0627\u0644\u0625\u0631\u0633\u0627\u0644 \u0645\u0639 \u062A\u0635\u0641\u064A\u0629 \u0631\u0633\u0627\u0644\u062A\u0647 \u0627\u0644\u0645\u0632\u0639\u062C\u0629.`).setColor(15158332).setTimestamp()
+                    new EmbedBuilder().setTitle("\xD8\xAA\xD8\xAD\xD8\xB0\xD9\u0160\xD8\xB1 \xD9\u2020\xD8\xB8\xD8\xA7\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD9\u0192\xD9\u0160\xD9\u02C6\xD8\xB1\xD8\xAA\xD9\u0160: \xD8\xB3\xD8\xA8\xD8\xA7\xD9\u2026 \xD9\u2026\xD9\x81\xD8\xB1\xD8\xB7").setDescription(`\xD8\xA7\xD9\u201E\xD8\xB9\xD8\xB6\xD9\u02C6 ${message.author} (${message.author.tag}) \xD8\xAA\xD8\xAC\xD8\xA7\xD9\u02C6\xD8\xB2 \xD8\xAD\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xB1\xD8\xB3\xD8\xA7\xD9\u201E \xD9\u2026\xD8\xB9 \xD8\xAA\xD8\xB5\xD9\x81\xD9\u0160\xD8\xA9 \xD8\xB1\xD8\xB3\xD8\xA7\xD9\u201E\xD8\xAA\xD9\u2021 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB2\xD8\xB9\xD8\xAC\xD8\xA9.`).setColor(15158332).setTimestamp()
                   ]
                 }).catch(() => {
                 });
@@ -325,7 +325,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           if (containsBadWord) {
             await message.delete().catch(() => {
             });
-            message.channel.send(`\u26A0\uFE0F ${message.author} \u064A\u064F\u0645\u0646\u0639 \u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0646\u0627\u0628\u064A\u0629 \u0648\u0627\u0644\u0634\u062A\u0627\u0626\u0645 \u062F\u0627\u062E\u0644 \u0647\u0630\u0627 \u0627\u0644\u0633\u064A\u0631\u0641\u0631!`).then((m) => setTimeout(() => m.delete().catch(() => {
+            message.channel.send(`${message.author} \xD9\u0160\xD9\x8F\xD9\u2026\xD9\u2020\xD8\xB9 \xD8\xA7\xD8\xB3\xD8\xAA\xD8\xAE\xD8\xAF\xD8\xA7\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u0192\xD9\u201E\xD9\u2026\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD9\u2020\xD8\xA7\xD8\xA8\xD9\u0160\xD8\xA9 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xB4\xD8\xAA\xD8\xA7\xD8\xA6\xD9\u2026 \xD8\xAF\xD8\xA7\xD8\xAE\xD9\u201E \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1!`).then((m) => setTimeout(() => m.delete().catch(() => {
             }), 5e3));
             addLiveBotLog(`Filtered forbidden swear words from chatter: ${message.author.tag}`, "AUTOMOD");
             if (security.logsChannelId) {
@@ -333,7 +333,7 @@ async function startDiscordBot(token, clientId, botPayload) {
               if (logChan) {
                 logChan.send({
                   embeds: [
-                    new EmbedBuilder().setTitle("\u{1F6A8} \u062A\u0635\u0641\u064A\u0629 \u062C\u0645\u0644 \u0628\u0630\u064A\u0626\u0629").setDescription(`\u062D\u0630\u0641 \u0631\u0633\u0627\u0644\u0629 \u062A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u0639\u0628\u0627\u0631\u0627\u062A \u0645\u0645\u0646\u0648\u0639\u0629 \u0645\u0646 \u0627\u0644\u0639\u0636\u0648 ${message.author} (${message.author.tag})`).addFields({ name: "\u0645\u062D\u062A\u0648\u0649 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0623\u0635\u0644\u064A", value: content }).setColor(15158332).setTimestamp()
+                    new EmbedBuilder().setTitle("\xD8\xAA\xD8\xB5\xD9\x81\xD9\u0160\xD8\xA9 \xD8\xAC\xD9\u2026\xD9\u201E \xD8\xA8\xD8\xB0\xD9\u0160\xD8\xA6\xD8\xA9").setDescription(`\xD8\xAD\xD8\xB0\xD9\x81 \xD8\xB1\xD8\xB3\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xAA\xD8\xAD\xD8\xAA\xD9\u02C6\xD9\u0160 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB9\xD8\xA8\xD8\xA7\xD8\xB1\xD8\xA7\xD8\xAA \xD9\u2026\xD9\u2026\xD9\u2020\xD9\u02C6\xD8\xB9\xD8\xA9 \xD9\u2026\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xB6\xD9\u02C6 ${message.author} (${message.author.tag})`).addFields({ name: "\xD9\u2026\xD8\xAD\xD8\xAA\xD9\u02C6\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB5\xD9\u201E\xD9\u0160", value: content }).setColor(15158332).setTimestamp()
                   ]
                 }).catch(() => {
                 });
@@ -348,7 +348,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           if (linkRegex.test(content) && !isAdmin) {
             await message.delete().catch(() => {
             });
-            message.channel.send(`\u26A0\uFE0F ${message.author} \u064A\u064F\u0645\u0646\u0639 \u0646\u0634\u0631 \u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0623\u0648 \u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0625\u0639\u0644\u0627\u0646\u064A\u0629 \u0647\u0646\u0627!`).then((m) => setTimeout(() => m.delete().catch(() => {
+            message.channel.send(`${message.author} \xD9\u0160\xD9\x8F\xD9\u2026\xD9\u2020\xD8\xB9 \xD9\u2020\xD8\xB4\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xB1\xD9\u02C6\xD8\xA7\xD8\xA8\xD8\xB7 \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB1\xD8\xAC\xD9\u0160\xD8\xA9 \xD8\xA3\xD9\u02C6 \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD9\u02C6\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xB9\xD9\u201E\xD8\xA7\xD9\u2020\xD9\u0160\xD8\xA9 \xD9\u2021\xD9\u2020\xD8\xA7!`).then((m) => setTimeout(() => m.delete().catch(() => {
             }), 5e3));
             addLiveBotLog(`Deleted external link advertising invite from: ${message.author.tag}`, "AUTOMOD");
             if (security.logsChannelId) {
@@ -356,7 +356,7 @@ async function startDiscordBot(token, clientId, botPayload) {
               if (logChan) {
                 logChan.send({
                   embeds: [
-                    new EmbedBuilder().setTitle("\u{1F6A8} \u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0648\u0627\u0644\u062F\u0639\u0627\u064A\u0627\u062A").setDescription(`\u062A\u0645 \u062D\u0630\u0641 \u0631\u0627\u0628\u0637 \u063A\u064A\u0631 \u0645\u0635\u0631\u062D \u0628\u0647 \u0645\u0646 \u0627\u0644\u0639\u0636\u0648 ${message.author} (${message.author.tag}).`).addFields({ name: "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u062E\u0627\u0644\u0641\u0629 \u0627\u0644\u0645\u0643\u062A\u0648\u0628", value: content }).setColor(15158332).setTimestamp()
+                    new EmbedBuilder().setTitle("\xD8\xAD\xD9\u2026\xD8\xA7\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB1\xD9\u02C6\xD8\xA7\xD8\xA8\xD8\xB7 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD8\xA7\xD9\u0160\xD8\xA7\xD8\xAA").setDescription(`\xD8\xAA\xD9\u2026 \xD8\xAD\xD8\xB0\xD9\x81 \xD8\xB1\xD8\xA7\xD8\xA8\xD8\xB7 \xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xB5\xD8\xB1\xD8\xAD \xD8\xA8\xD9\u2021 \xD9\u2026\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xB6\xD9\u02C6 ${message.author} (${message.author.tag}).`).addFields({ name: "\xD8\xB1\xD8\xA7\xD8\xA8\xD8\xB7 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAE\xD8\xA7\xD9\u201E\xD9\x81\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u0192\xD8\xAA\xD9\u02C6\xD8\xA8", value: content }).setColor(15158332).setTimestamp()
                   ]
                 }).catch(() => {
                 });
@@ -375,18 +375,18 @@ async function startDiscordBot(token, clientId, botPayload) {
         const hasTypes = ticket.ticketTypes && ticket.ticketTypes.length > 0;
         let row;
         if (hasTypes) {
-          const selectMenu = new StringSelectMenuBuilder().setCustomId("open_ticket_select").setPlaceholder("\u{1F4E5} \xB7 \u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 | Select Support Category...").addOptions(
+          const selectMenu = new StringSelectMenuBuilder().setCustomId("open_ticket_select").setPlaceholder("\xC2\xB7 \xD8\xA7\xD8\xAE\xD8\xAA\xD8\xB1 \xD9\u2020\xD9\u02C6\xD8\xB9 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 | Select Support Category...").addOptions(
             ticket.ticketTypes.map(
-              (typ) => new StringSelectMenuOptionBuilder().setLabel(typ.name).setValue(typ.id).setDescription(typ.description || `${typ.name} Support`).setEmoji(typ.emoji || "\u{1F3AB}")
+              (typ) => new StringSelectMenuOptionBuilder().setLabel(typ.name).setValue(typ.id).setDescription(typ.description || `${typ.name} Support`).setEmoji(typ.emoji || "")
             )
           );
           row = new ActionRowBuilder().addComponents(selectMenu);
         } else {
           row = new ActionRowBuilder().addComponents(
-            new ButtonBuilder().setCustomId("open_ticket").setLabel(ticket.buttonLabel || "\u0641\u062A\u062D \u062A\u0630\u0643\u0631\u0629 | Open Ticket \u{1F4E9}").setStyle(ButtonStyle.Primary)
+            new ButtonBuilder().setCustomId("open_ticket").setLabel(ticket.buttonLabel || "\xD9\x81\xD8\xAA\xD8\xAD \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 | Open Ticket").setStyle(ButtonStyle.Primary)
           );
         }
-        const chanEmbed = new EmbedBuilder().setTitle(ticket.panelTitle || "\u{1F3AB} \u0646\u0638\u0627\u0645 \u0641\u062A\u062D \u0627\u0644\u062A\u0630\u0627\u0643\u0631").setDescription(ticket.panelDescription || "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0632\u0631 \u0623\u062F\u0646\u0627\u0647 \u0628\u0627\u0644\u062A\u0648\u0627\u0635\u0644 \u0623\u0648 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062E\u0635\u0635\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0627\u0644\u0645\u0631\u064A\u062D \u0648\u062A\u0641\u0627\u062F\u064A \u0627\u0644\u062A\u0639\u0637\u064A\u0644.").setColor(parseColor(ticket.embedColor, 3447003));
+        const chanEmbed = new EmbedBuilder().setTitle(ticket.panelTitle || "\xD9\u2020\xD8\xB8\xD8\xA7\xD9\u2026 \xD9\x81\xD8\xAA\xD8\xAD \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD8\xA7\xD9\u0192\xD8\xB1").setDescription(ticket.panelDescription || "\xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xB2\xD8\xB1 \xD8\xA3\xD8\xAF\xD9\u2020\xD8\xA7\xD9\u2021 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAA\xD9\u02C6\xD8\xA7\xD8\xB5\xD9\u201E \xD8\xA3\xD9\u02C6 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xA7\xD8\xA6\xD9\u2026\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAE\xD8\xB5\xD8\xB5\xD8\xA9 \xD9\u201E\xD9\u201E\xD8\xAA\xD9\u02C6\xD8\xAC\xD9\u0160\xD9\u2021 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB1\xD9\u0160\xD8\xAD \xD9\u02C6\xD8\xAA\xD9\x81\xD8\xA7\xD8\xAF\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD8\xB7\xD9\u0160\xD9\u201E.").setColor(parseColor(ticket.embedColor, 3447003));
         if (ticket.bannerUrl) {
           chanEmbed.setImage(ticket.bannerUrl);
         }
@@ -398,9 +398,9 @@ async function startDiscordBot(token, clientId, botPayload) {
       if (commandName === "setup-verify" && security?.enabled && security.verificationEnabled) {
         if (!message.member?.permissions.has(PermissionFlagsBits.Administrator)) return;
         const row = new ActionRowBuilder().addComponents(
-          new ButtonBuilder().setCustomId("verify_user").setLabel(security.verificationButtonLabel || "\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062D\u0633\u0627\u0628 (Verify Profile) \u2705").setStyle(ButtonStyle.Success)
+          new ButtonBuilder().setCustomId("verify_user").setLabel(security.verificationButtonLabel || "\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAD\xD8\xB3\xD8\xA7\xD8\xA8 (Verify Profile)").setStyle(ButtonStyle.Success)
         );
-        const secEmbed = new EmbedBuilder().setTitle("\u{1F510} \u0628\u0648\u0627\u0628\u0629 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u0628\u0634\u0631\u064A \u0627\u0644\u0622\u0645\u0646 (Server Verification Gate)").setDescription("\u0623\u0647\u0644\u0627\u064B \u0628\u0643 \u0641\u064A \u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0633\u064A\u0631\u0641\u0631! \u0644\u0645\u0646\u0639 \u062F\u062E\u0648\u0644 \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A \u0627\u0644\u0648\u0647\u0645\u064A\u0629 \u0648\u0627\u0644\u0633\u0628\u0627\u0645 \u0628\u0648\u062A\u0633\u060C \u0645\u0646 \u0641\u0636\u0644\u0643 \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0632\u0631 \u062A\u0641\u0639\u064A\u0644 \u0648\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0645\u0627\u064A\u0629 \u0644\u062A\u062A\u0645\u0643\u0646 \u0645\u0646 \u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u0628\u0627\u0642\u064A \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0648\u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0623\u0648\u0646\u0644\u0627\u064A\u0646.").setColor(parseColor(security.embedColor, 3447003));
+        const secEmbed = new EmbedBuilder().setTitle("\xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xAD\xD9\u201A\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xA8\xD8\xB4\xD8\xB1\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA2\xD9\u2026\xD9\u2020 (Server Verification Gate)").setDescription("\xD8\xA3\xD9\u2021\xD9\u201E\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u0192 \xD9\x81\xD9\u0160 \xD8\xAD\xD9\u2026\xD8\xA7\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1! \xD9\u201E\xD9\u2026\xD9\u2020\xD8\xB9 \xD8\xAF\xD8\xAE\xD9\u02C6\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAD\xD8\xB3\xD8\xA7\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD9\u02C6\xD9\u2021\xD9\u2026\xD9\u0160\xD8\xA9 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xB3\xD8\xA8\xD8\xA7\xD9\u2026 \xD8\xA8\xD9\u02C6\xD8\xAA\xD8\xB3\xD8\u0152 \xD9\u2026\xD9\u2020 \xD9\x81\xD8\xB6\xD9\u201E\xD9\u0192 \xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB2\xD8\xB1 \xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD9\u02C6\xD8\xAA\xD8\xA3\xD9\u0192\xD9\u0160\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xAD\xD9\u2026\xD8\xA7\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xAA\xD8\xAA\xD9\u2026\xD9\u0192\xD9\u2020 \xD9\u2026\xD9\u2020 \xD8\xA7\xD9\u201E\xD9\u02C6\xD8\xB5\xD9\u02C6\xD9\u201E \xD9\u201E\xD8\xA8\xD8\xA7\xD9\u201A\xD9\u0160 \xD8\xA7\xD9\u201E\xD9\u201A\xD9\u2020\xD9\u02C6\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAD\xD8\xA7\xD8\xAF\xD8\xAB\xD8\xA9 \xD8\xA3\xD9\u02C6\xD9\u2020\xD9\u201E\xD8\xA7\xD9\u0160\xD9\u2020.").setColor(parseColor(security.embedColor, 3447003));
         if (security.bannerUrl) {
           secEmbed.setImage(security.bannerUrl);
         }
@@ -411,9 +411,9 @@ async function startDiscordBot(token, clientId, botPayload) {
       if (commandName === "setup-staff" && staffApp?.enabled) {
         if (!message.member?.permissions.has(PermissionFlagsBits.Administrator)) return;
         const row = new ActionRowBuilder().addComponents(
-          new ButtonBuilder().setCustomId("apply_staff").setLabel("\u062A\u0642\u062F\u064A\u0645 \u0639\u0644\u0649 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u{1F6E1}\uFE0F Apply for Staff").setStyle(ButtonStyle.Success)
+          new ButtonBuilder().setCustomId("apply_staff").setLabel("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 Apply for Staff").setStyle(ButtonStyle.Success)
         );
-        const recruitmentEmbed = new EmbedBuilder().setTitle("\u{1F6E1}\uFE0F \u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0644\u0637\u0627\u0642\u0645 \u0627\u0644\u0625\u062F\u0627\u0631\u0629").setDescription("\u0625\u0630\u0627 \u0643\u0646\u062A \u062A\u062C\u062F \u0641\u064A \u0646\u0641\u0633\u0643 \u0627\u0644\u0643\u0641\u0627\u0621\u0629\u060C \u0627\u0644\u062E\u0628\u0631\u0629 \u0648\u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0644\u0645\u0633\u0627\u0639\u062F\u062A\u0646\u0627 \u0641\u064A \u062A\u0646\u0638\u064A\u0645 \u0634\u0624\u0648\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631\u060C \u064A\u0631\u062C\u0649 \u0627\u0644\u0636\u063A\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u062A\u0642\u062F\u064A\u0645 \u0648\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0627\u0644\u0627\u0633\u062A\u0628\u064A\u0627\u0646.").setColor(parseColor(staffApp.embedColor, 3066993));
+        const recruitmentEmbed = new EmbedBuilder().setTitle("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA7\xD9\u2020\xD8\xB6\xD9\u2026\xD8\xA7\xD9\u2026 \xD9\u201E\xD8\xB7\xD8\xA7\xD9\u201A\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9").setDescription("\xD8\xA5\xD8\xB0\xD8\xA7 \xD9\u0192\xD9\u2020\xD8\xAA \xD8\xAA\xD8\xAC\xD8\xAF \xD9\x81\xD9\u0160 \xD9\u2020\xD9\x81\xD8\xB3\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\u0192\xD9\x81\xD8\xA7\xD8\xA1\xD8\xA9\xD8\u0152 \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA8\xD8\xB1\xD8\xA9 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB2\xD8\xA7\xD9\u2026 \xD9\u201E\xD9\u2026\xD8\xB3\xD8\xA7\xD8\xB9\xD8\xAF\xD8\xAA\xD9\u2020\xD8\xA7 \xD9\x81\xD9\u0160 \xD8\xAA\xD9\u2020\xD8\xB8\xD9\u0160\xD9\u2026 \xD8\xB4\xD8\xA4\xD9\u02C6\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1\xD8\u0152 \xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB2\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xA8\xD8\xA9 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD8\xA8\xD9\u0160\xD8\xA7\xD9\u2020.").setColor(parseColor(staffApp.embedColor, 3066993));
         if (staffApp.botName) recruitmentEmbed.setFooter({ text: staffApp.botName });
         if (staffApp.bannerUrl) {
           recruitmentEmbed.setImage(staffApp.bannerUrl);
@@ -425,9 +425,9 @@ async function startDiscordBot(token, clientId, botPayload) {
       if (commandName === "setup-suggestions" && suggestion?.enabled) {
         if (!message.member?.permissions.has(PermissionFlagsBits.Administrator)) return;
         const row = new ActionRowBuilder().addComponents(
-          new ButtonBuilder().setCustomId("submit_suggestion_btn").setLabel("\u062A\u0642\u062F\u064A\u0645 \u0627\u0642\u062A\u0631\u0627\u062D \u062C\u062F\u064A\u062F \u{1F4A1} Submit Suggestion").setStyle(ButtonStyle.Primary)
+          new ButtonBuilder().setCustomId("submit_suggestion_btn").setLabel("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF Submit Suggestion").setStyle(ButtonStyle.Primary)
         );
-        const sugEmbed = new EmbedBuilder().setTitle("\u{1F4A1} \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0642\u062A\u0631\u062D\u0627\u062A \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0627\u062A \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629").setDescription("\u0623\u0647\u0644\u0627\u064B \u0628\u0643! \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0645\u0633\u0627\u0647\u0645\u0629 \u0641\u064A \u062A\u0637\u0648\u064A\u0631 \u0648\u062A\u062D\u0633\u064A\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0639\u0628\u0631 \u062A\u0642\u062F\u064A\u0645 \u0627\u0642\u062A\u0631\u0627\u062D\u0627\u062A\u0643 \u0648\u0622\u0631\u0627\u0626\u0643 \u0645\u0628\u0627\u0634\u0631\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0632\u0631 \u0623\u062F\u0646\u0627\u0647 \u0644\u0643\u062A\u0627\u0628\u0629 \u0627\u0642\u062A\u0631\u0627\u062D\u0643.").setColor(parseColor(suggestion.embedColor, 15859727));
+        const sugEmbed = new EmbedBuilder().setTitle("\xD9\u201E\xD9\u02C6\xD8\xAD\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xAD\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB1\xD9\u201A\xD9\u0160\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xA7\xD8\xB9\xD9\u201E\xD9\u0160\xD8\xA9").setDescription("\xD8\xA3\xD9\u2021\xD9\u201E\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u0192! \xD9\u0160\xD9\u2026\xD9\u0192\xD9\u2020\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB3\xD8\xA7\xD9\u2021\xD9\u2026\xD8\xA9 \xD9\x81\xD9\u0160 \xD8\xAA\xD8\xB7\xD9\u02C6\xD9\u0160\xD8\xB1 \xD9\u02C6\xD8\xAA\xD8\xAD\xD8\xB3\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1 \xD8\xB9\xD8\xA8\xD8\xB1 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD\xD8\xA7\xD8\xAA\xD9\u0192 \xD9\u02C6\xD8\xA2\xD8\xB1\xD8\xA7\xD8\xA6\xD9\u0192 \xD9\u2026\xD8\xA8\xD8\xA7\xD8\xB4\xD8\xB1\xD8\xA9. \xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xB2\xD8\xB1 \xD8\xA3\xD8\xAF\xD9\u2020\xD8\xA7\xD9\u2021 \xD9\u201E\xD9\u0192\xD8\xAA\xD8\xA7\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD\xD9\u0192.").setColor(parseColor(suggestion.embedColor, 15859727));
         if (suggestion.botName) sugEmbed.setFooter({ text: suggestion.botName });
         if (suggestion.bannerUrl) sugEmbed.setImage(suggestion.bannerUrl);
         await message.channel.send({ embeds: [sugEmbed], components: [row] });
@@ -436,7 +436,7 @@ async function startDiscordBot(token, clientId, botPayload) {
       }
       if (commandName === "setup-rules" && rulesBot?.enabled) {
         if (!message.member?.permissions.has(PermissionFlagsBits.Administrator)) return;
-        const mainEmbed = new EmbedBuilder().setTitle("\u2696\uFE0F \u062F\u0633\u062A\u0648\u0631 \u0648\u0642\u0648\u0627\u0646\u064A\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0627\u0644\u0631\u0633\u0645\u064A\u0629").setDescription("\u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0642\u0633\u0645 \u0623\u0648 \u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646 \u0627\u0644\u062A\u064A \u062A\u0648\u062F \u0645\u0631\u0627\u062C\u0639\u062A\u0647\u0627 \u0645\u0646 \u062E\u0644\u0627\u0644 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0646\u0633\u062F\u0644\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0641\u0644 \u0644\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0628\u0646\u0648\u062F \u0648\u0627\u0644\u062A\u0639\u0644\u064A\u0645\u0627\u062A \u0628\u0643\u0644 \u0633\u0644\u0627\u0633\u0629.").setColor(parseColor(rulesBot.embedColor, 10181046));
+        const mainEmbed = new EmbedBuilder().setTitle("\xD8\xAF\xD8\xB3\xD8\xAA\xD9\u02C6\xD8\xB1 \xD9\u02C6\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9").setDescription("\xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD8\xA7\xD8\xAE\xD8\xAA\xD9\u0160\xD8\xA7\xD8\xB1 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA3\xD9\u02C6 \xD9\u201E\xD8\xA7\xD8\xA6\xD8\xAD\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u0160 \xD8\xAA\xD9\u02C6\xD8\xAF \xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xAA\xD9\u2021\xD8\xA7 \xD9\u2026\xD9\u2020 \xD8\xAE\xD9\u201E\xD8\xA7\xD9\u201E \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xA7\xD8\xA6\xD9\u2026\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u2020\xD8\xB3\xD8\xAF\xD9\u201E\xD8\xA9 \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB3\xD9\x81\xD9\u201E \xD9\u201E\xD9\u201A\xD8\xB1\xD8\xA7\xD8\xA1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u2020\xD9\u02C6\xD8\xAF \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD9\u201E\xD9\u0160\xD9\u2026\xD8\xA7\xD8\xAA \xD8\xA8\xD9\u0192\xD9\u201E \xD8\xB3\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xA9.").setColor(parseColor(rulesBot.embedColor, 10181046));
         if (rulesBot.botName) {
           mainEmbed.setFooter({ text: rulesBot.botName });
         }
@@ -444,14 +444,14 @@ async function startDiscordBot(token, clientId, botPayload) {
           mainEmbed.setImage(rulesBot.bannerUrl);
         }
         const options = (rulesBot.categories || []).map(
-          (cat) => new StringSelectMenuOptionBuilder().setLabel(cat.name || "\u0642\u0633\u0645 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646").setValue(cat.id).setEmoji(cat.icon || "\u{1F4DC}")
+          (cat) => new StringSelectMenuOptionBuilder().setLabel(cat.name || "\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020").setValue(cat.id).setEmoji(cat.icon || "")
         );
         if (options.length === 0) {
           options.push(
-            new StringSelectMenuOptionBuilder().setLabel("\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0642\u0633\u0627\u0645 \u062D\u0627\u0644\u064A\u0627\u064B").setValue("none").setEmoji("\u26A0\uFE0F")
+            new StringSelectMenuOptionBuilder().setLabel("\xD9\u201E\xD8\xA7 \xD8\xAA\xD9\u02C6\xD8\xAC\xD8\xAF \xD8\xA3\xD9\u201A\xD8\xB3\xD8\xA7\xD9\u2026 \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039").setValue("none").setEmoji("")
           );
         }
-        const selectMenu = new StringSelectMenuBuilder().setCustomId("select_rules_category").setPlaceholder("\u0627\u062E\u062A\u0631 \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0642\u0631\u0627\u0621\u062A\u0647 | Select Category \u{1F4DC}").addOptions(options);
+        const selectMenu = new StringSelectMenuBuilder().setCustomId("select_rules_category").setPlaceholder("\xD8\xA7\xD8\xAE\xD8\xAA\xD8\xB1 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB7\xD9\u201E\xD9\u02C6\xD8\xA8 \xD9\u201A\xD8\xB1\xD8\xA7\xD8\xA1\xD8\xAA\xD9\u2021 | Select Category").addOptions(options);
         const row = new ActionRowBuilder().addComponents(selectMenu);
         await message.channel.send({ embeds: [mainEmbed], components: [row] });
         addLiveBotLog("Generated rules panel with select category dropdown menu successfully in Discord.", "COMMAND");
@@ -460,10 +460,10 @@ async function startDiscordBot(token, clientId, botPayload) {
       if (commandName === "setup-hr" && leaveConfig?.enabled) {
         if (!message.member?.permissions.has(PermissionFlagsBits.Administrator)) return;
         const row = new ActionRowBuilder().addComponents(
-          new ButtonBuilder().setCustomId("hr_apply_leave").setLabel("\u0637\u0644\u0628 \u0625\u062C\u0627\u0632\u0629 \u0645\u0624\u0642\u062A\u0629 \u{1F334}").setStyle(ButtonStyle.Primary),
-          new ButtonBuilder().setCustomId("hr_apply_resignation").setLabel("\u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u{1F6AA}").setStyle(ButtonStyle.Danger)
+          new ButtonBuilder().setCustomId("hr_apply_leave").setLabel("\xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9").setStyle(ButtonStyle.Primary),
+          new ButtonBuilder().setCustomId("hr_apply_resignation").setLabel("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9").setStyle(ButtonStyle.Danger)
         );
-        const hrEmbed = new EmbedBuilder().setTitle("\u{1F334} \u0634\u0624\u0648\u0646 \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646 \u0648\u0627\u0644\u0625\u062C\u0627\u0632\u0627\u062A \u0648\u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0627\u062A").setDescription("\u062E\u0627\u0635 \u0628\u062A\u0642\u062F\u064A\u0645 \u0631\u063A\u0628\u0627\u062A \u0627\u0644\u0625\u062C\u0627\u0632\u0627\u062A \u0627\u0644\u0645\u0624\u0642\u062A\u0629 \u0623\u0648 \u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0643\u0639\u0636\u0648 \u0641\u064A \u0627\u0644\u0625\u062F\u0627\u0631\u0629. \u0627\u0646\u0642\u0631 \u0641\u0648\u0642 \u0627\u0644\u0632\u0631 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0644\u0644\u0628\u062F\u0621.").setColor(parseColor(leaveConfig.embedColor, 1752220));
+        const hrEmbed = new EmbedBuilder().setTitle("\xD8\xB4\xD8\xA4\xD9\u02C6\xD9\u2020 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xB8\xD9\x81\xD9\u0160\xD9\u2020 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xAA").setDescription("\xD8\xAE\xD8\xA7\xD8\xB5 \xD8\xA8\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB1\xD8\xBA\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9 \xD8\xA3\xD9\u02C6 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9 \xD9\u0192\xD8\xB9\xD8\xB6\xD9\u02C6 \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9. \xD8\xA7\xD9\u2020\xD9\u201A\xD8\xB1 \xD9\x81\xD9\u02C6\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xB2\xD8\xB1 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u2020\xD8\xA7\xD8\xB3\xD8\xA8 \xD9\u201E\xD9\u201E\xD8\xA8\xD8\xAF\xD8\xA1.").setColor(parseColor(leaveConfig.embedColor, 1752220));
         if (leaveConfig.bannerUrl) {
           hrEmbed.setImage(leaveConfig.bannerUrl);
         }
@@ -485,7 +485,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           try {
             const aiClient = getGeminiClient();
             if (!aiClient) {
-              await message.channel.send("\u{1F916} AI cognitive system is currently offline. Provide GEMINI_API_KEY in the Settings.");
+              await message.channel.send("AI cognitive system is currently offline. Provide GEMINI_API_KEY in the Settings.");
               return;
             }
             const prompt = `Act as simulated Discord Bot named "${config?.name}". Custom instruction constraints: "${userCmd.responseText}". Response to this chatting text in a witty, immersive Discord style: "${content}"`;
@@ -495,7 +495,7 @@ async function startDiscordBot(token, clientId, botPayload) {
             });
             await message.channel.send(output.text || "I was unable to structure thoughts.");
           } catch (err) {
-            await message.channel.send("\u274C Error indexing Gemini matrix core.");
+            await message.channel.send("Error indexing Gemini matrix core.");
           }
         }
       }
@@ -507,23 +507,23 @@ async function startDiscordBot(token, clientId, botPayload) {
           addLiveBotLog(`Executed Slash command: /${commandName} [User: ${interaction.user.tag}]`, "COMMAND");
           if (commandName === "setup-tickets" && ticket?.enabled) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-              return interaction.reply({ content: "\u274C \u0644\u0627 \u062A\u0645\u062A\u0644\u0643 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0643\u0627\u0641\u064A\u0629 \u0644\u062A\u0647\u064A\u0626\u0629 \u0648\u0625\u0639\u062F\u0627\u062F \u0647\u0630\u0627 \u0627\u0644\u0646\u0638\u0627\u0645.", ephemeral: true });
+              return interaction.reply({ content: "\xD9\u201E\xD8\xA7 \xD8\xAA\xD9\u2026\xD8\xAA\xD9\u201E\xD9\u0192 \xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA7\xD8\xAA \xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xAA\xD9\u2021\xD9\u0160\xD8\xA6\xD8\xA9 \xD9\u02C6\xD8\xA5\xD8\xB9\xD8\xAF\xD8\xA7\xD8\xAF \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u201E\xD9\u2020\xD8\xB8\xD8\xA7\xD9\u2026.", ephemeral: true });
             }
             const hasTypes = ticket.ticketTypes && ticket.ticketTypes.length > 0;
             let row;
             if (hasTypes) {
-              const selectMenu = new StringSelectMenuBuilder().setCustomId("open_ticket_select").setPlaceholder("\u{1F4E5} \xB7 \u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 | Select Support Category...").addOptions(
+              const selectMenu = new StringSelectMenuBuilder().setCustomId("open_ticket_select").setPlaceholder("\xC2\xB7 \xD8\xA7\xD8\xAE\xD8\xAA\xD8\xB1 \xD9\u2020\xD9\u02C6\xD8\xB9 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 | Select Support Category...").addOptions(
                 ticket.ticketTypes.map(
-                  (typ) => new StringSelectMenuOptionBuilder().setLabel(typ.name).setValue(typ.id).setDescription(typ.description || `${typ.name} Support`).setEmoji(typ.emoji || "\u{1F3AB}")
+                  (typ) => new StringSelectMenuOptionBuilder().setLabel(typ.name).setValue(typ.id).setDescription(typ.description || `${typ.name} Support`).setEmoji(typ.emoji || "")
                 )
               );
               row = new ActionRowBuilder().addComponents(selectMenu);
             } else {
               row = new ActionRowBuilder().addComponents(
-                new ButtonBuilder().setCustomId("open_ticket").setLabel(ticket.buttonLabel || "\u0641\u062A\u062D \u062A\u0630\u0643\u0631\u0629 | Open Ticket \u{1F4E9}").setStyle(ButtonStyle.Primary)
+                new ButtonBuilder().setCustomId("open_ticket").setLabel(ticket.buttonLabel || "\xD9\x81\xD8\xAA\xD8\xAD \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 | Open Ticket").setStyle(ButtonStyle.Primary)
               );
             }
-            const chanEmbed = new EmbedBuilder().setTitle(ticket.panelTitle || "\u{1F3AB} \u0646\u0638\u0627\u0645 \u0641\u062A\u062D \u0627\u0644\u062A\u0630\u0627\u0643\u0631").setDescription(ticket.panelDescription || "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0632\u0631 \u0623\u062F\u0646\u0627\u0647 \u0628\u0627\u0644\u062A\u0648\u0627\u0635\u0644 \u0623\u0648 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062E\u0635\u0635\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0627\u0644\u0645\u0631\u064A\u062D \u0648\u062A\u0641\u0627\u062F\u064A \u0627\u0644\u062A\u0639\u0637\u064A\u0644.").setColor(parseColor(ticket.embedColor, 3447003));
+            const chanEmbed = new EmbedBuilder().setTitle(ticket.panelTitle || "\xD9\u2020\xD8\xB8\xD8\xA7\xD9\u2026 \xD9\x81\xD8\xAA\xD8\xAD \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD8\xA7\xD9\u0192\xD8\xB1").setDescription(ticket.panelDescription || "\xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xB2\xD8\xB1 \xD8\xA3\xD8\xAF\xD9\u2020\xD8\xA7\xD9\u2021 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAA\xD9\u02C6\xD8\xA7\xD8\xB5\xD9\u201E \xD8\xA3\xD9\u02C6 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xA7\xD8\xA6\xD9\u2026\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAE\xD8\xB5\xD8\xB5\xD8\xA9 \xD9\u201E\xD9\u201E\xD8\xAA\xD9\u02C6\xD8\xAC\xD9\u0160\xD9\u2021 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB1\xD9\u0160\xD8\xAD \xD9\u02C6\xD8\xAA\xD9\x81\xD8\xA7\xD8\xAF\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD8\xB7\xD9\u0160\xD9\u201E.").setColor(parseColor(ticket.embedColor, 3447003));
             if (ticket.bannerUrl) {
               chanEmbed.setImage(ticket.bannerUrl);
             }
@@ -533,12 +533,12 @@ async function startDiscordBot(token, clientId, botPayload) {
           }
           if (commandName === "setup-staff" && staffApp?.enabled) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-              return interaction.reply({ content: "\u274C \u0644\u0627 \u062A\u0645\u062A\u0644\u0643 \u0627\u0644\u0631\u062A\u0628\u0629 \u0627\u0644\u0639\u0633\u0643\u0631\u064A\u0629 \u0627\u0644\u0643\u0627\u0641\u064A\u0629 \u0644\u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u0628\u0648\u0631\u062F.", ephemeral: true });
+              return interaction.reply({ content: "\xD9\u201E\xD8\xA7 \xD8\xAA\xD9\u2026\xD8\xAA\xD9\u201E\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xB3\xD9\u0192\xD8\xB1\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xAA\xD8\xB9\xD9\u0160\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u02C6\xD8\xB1\xD8\xAF.", ephemeral: true });
             }
             const row = new ActionRowBuilder().addComponents(
-              new ButtonBuilder().setCustomId("apply_staff").setLabel("\u062A\u0642\u062F\u064A\u0645 \u0639\u0644\u0649 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u{1F6E1}\uFE0F Apply for Staff").setStyle(ButtonStyle.Success)
+              new ButtonBuilder().setCustomId("apply_staff").setLabel("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 Apply for Staff").setStyle(ButtonStyle.Success)
             );
-            const embed = new EmbedBuilder().setTitle("\u{1F6E1}\uFE0F \u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0644\u0637\u0627\u0642\u0645 \u0627\u0644\u0625\u062F\u0627\u0631\u0629").setDescription("\u0625\u0630\u0627 \u0643\u0646\u062A \u062A\u062C\u062F \u0641\u064A \u0646\u0641\u0633\u0643 \u0627\u0644\u0643\u0641\u0627\u0621\u0629 \u0648\u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0644\u0645\u0633\u0627\u0639\u062F\u062A\u0646\u0627\u060C \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u062A\u0642\u062F\u064A\u0645 \u0623\u062F\u0646\u0627\u0647.").setColor(parseColor(staffApp.embedColor, 3066993));
+            const embed = new EmbedBuilder().setTitle("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA7\xD9\u2020\xD8\xB6\xD9\u2026\xD8\xA7\xD9\u2026 \xD9\u201E\xD8\xB7\xD8\xA7\xD9\u201A\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9").setDescription("\xD8\xA5\xD8\xB0\xD8\xA7 \xD9\u0192\xD9\u2020\xD8\xAA \xD8\xAA\xD8\xAC\xD8\xAF \xD9\x81\xD9\u0160 \xD9\u2020\xD9\x81\xD8\xB3\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\u0192\xD9\x81\xD8\xA7\xD8\xA1\xD8\xA9 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB2\xD8\xA7\xD9\u2026 \xD9\u201E\xD9\u2026\xD8\xB3\xD8\xA7\xD8\xB9\xD8\xAF\xD8\xAA\xD9\u2020\xD8\xA7\xD8\u0152 \xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB2\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA3\xD8\xAF\xD9\u2020\xD8\xA7\xD9\u2021.").setColor(parseColor(staffApp.embedColor, 3066993));
             if (staffApp.botName) embed.setFooter({ text: staffApp.botName });
             if (staffApp.bannerUrl) {
               embed.setImage(staffApp.bannerUrl);
@@ -548,12 +548,12 @@ async function startDiscordBot(token, clientId, botPayload) {
           }
           if (commandName === "setup-verify" && security?.enabled && security.verificationEnabled) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-              return interaction.reply({ content: "\u274C \u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0643\u0627\u0628\u062A\u0634\u0627 \u0645\u062D\u0635\u0648\u0631\u0629 \u0644\u0644\u0625\u0645\u0628\u0631\u0627\u0637\u0648\u0631 \u0648\u0627\u0644\u0645\u0634\u0631\u0641 \u0627\u0644\u0639\u0627\u0645 \u0641\u0642\u0637.", ephemeral: true });
+              return interaction.reply({ content: "\xD8\xAD\xD9\u2026\xD8\xA7\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u0192\xD8\xA7\xD8\xA8\xD8\xAA\xD8\xB4\xD8\xA7 \xD9\u2026\xD8\xAD\xD8\xB5\xD9\u02C6\xD8\xB1\xD8\xA9 \xD9\u201E\xD9\u201E\xD8\xA5\xD9\u2026\xD8\xA8\xD8\xB1\xD8\xA7\xD8\xB7\xD9\u02C6\xD8\xB1 \xD9\u02C6\xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB4\xD8\xB1\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xA7\xD9\u2026 \xD9\x81\xD9\u201A\xD8\xB7.", ephemeral: true });
             }
             const row = new ActionRowBuilder().addComponents(
-              new ButtonBuilder().setCustomId("verify_user").setLabel(security.verificationButtonLabel || "\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062D\u0633\u0627\u0628 (Verify Profile) \u2705").setStyle(ButtonStyle.Success)
+              new ButtonBuilder().setCustomId("verify_user").setLabel(security.verificationButtonLabel || "\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAD\xD8\xB3\xD8\xA7\xD8\xA8 (Verify Profile)").setStyle(ButtonStyle.Success)
             );
-            const embed = new EmbedBuilder().setTitle("\u{1F510} \u0628\u0648\u0627\u0628\u0629 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u0628\u0634\u0631\u064A \u0627\u0644\u0622\u0645\u0646 (Server Verification Gate)").setDescription("\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u062A\u0641\u0639\u064A\u0644 \u0644\u062A\u0623\u0643\u064A\u062F \u062D\u0645\u0627\u064A\u062A\u0643 \u0648\u0645\u0646\u062D\u0643 \u0627\u0644\u0631\u062A\u0628\u0629 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B.").setColor(parseColor(security.embedColor, 3447003));
+            const embed = new EmbedBuilder().setTitle("\xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xAD\xD9\u201A\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xA8\xD8\xB4\xD8\xB1\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA2\xD9\u2026\xD9\u2020 (Server Verification Gate)").setDescription("\xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB2\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD9\u201E\xD8\xAA\xD8\xA3\xD9\u0192\xD9\u0160\xD8\xAF \xD8\xAD\xD9\u2026\xD8\xA7\xD9\u0160\xD8\xAA\xD9\u0192 \xD9\u02C6\xD9\u2026\xD9\u2020\xD8\xAD\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9 \xD8\xAA\xD9\u201E\xD9\u201A\xD8\xA7\xD8\xA6\xD9\u0160\xD8\xA7\xD9\u2039.").setColor(parseColor(security.embedColor, 3447003));
             if (security.bannerUrl) {
               embed.setImage(security.bannerUrl);
             }
@@ -562,7 +562,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           }
           if (commandName === "setup-rules" && rulesBot?.enabled) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) return;
-            const mainEmbed = new EmbedBuilder().setTitle("\u2696\uFE0F \u062F\u0633\u062A\u0648\u0631 \u0648\u0642\u0648\u0627\u0646\u064A\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0627\u0644\u0631\u0633\u0645\u064A\u0629").setDescription("\u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0642\u0633\u0645 \u0623\u0648 \u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646 \u0627\u0644\u062A\u064A \u062A\u0648\u062F \u0645\u0631\u0627\u062C\u0639\u062A\u0647\u0627 \u0645\u0646 \u062E\u0644\u0627\u0644 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0646\u0633\u062F\u0644\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0641\u0644 \u0644\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0628\u0646\u0648\u062F \u0648\u0627\u0644\u062A\u0639\u0644\u064A\u0645\u0627\u062A \u0628\u0643\u0644 \u0633\u0644\u0627\u0633\u0629.").setColor(parseColor(rulesBot.embedColor, 10181046));
+            const mainEmbed = new EmbedBuilder().setTitle("\xD8\xAF\xD8\xB3\xD8\xAA\xD9\u02C6\xD8\xB1 \xD9\u02C6\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9").setDescription("\xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD8\xA7\xD8\xAE\xD8\xAA\xD9\u0160\xD8\xA7\xD8\xB1 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA3\xD9\u02C6 \xD9\u201E\xD8\xA7\xD8\xA6\xD8\xAD\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u0160 \xD8\xAA\xD9\u02C6\xD8\xAF \xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xAA\xD9\u2021\xD8\xA7 \xD9\u2026\xD9\u2020 \xD8\xAE\xD9\u201E\xD8\xA7\xD9\u201E \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xA7\xD8\xA6\xD9\u2026\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u2020\xD8\xB3\xD8\xAF\xD9\u201E\xD8\xA9 \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB3\xD9\x81\xD9\u201E \xD9\u201E\xD9\u201A\xD8\xB1\xD8\xA7\xD8\xA1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u2020\xD9\u02C6\xD8\xAF \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD9\u201E\xD9\u0160\xD9\u2026\xD8\xA7\xD8\xAA \xD8\xA8\xD9\u0192\xD9\u201E \xD8\xB3\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xA9.").setColor(parseColor(rulesBot.embedColor, 10181046));
             if (rulesBot.botName) {
               mainEmbed.setFooter({ text: rulesBot.botName });
             }
@@ -570,14 +570,14 @@ async function startDiscordBot(token, clientId, botPayload) {
               mainEmbed.setImage(rulesBot.bannerUrl);
             }
             const options = (rulesBot.categories || []).map(
-              (cat) => new StringSelectMenuOptionBuilder().setLabel(cat.name || "\u0642\u0633\u0645 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646").setValue(cat.id).setEmoji(cat.icon || "\u{1F4DC}")
+              (cat) => new StringSelectMenuOptionBuilder().setLabel(cat.name || "\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020").setValue(cat.id).setEmoji(cat.icon || "")
             );
             if (options.length === 0) {
               options.push(
-                new StringSelectMenuOptionBuilder().setLabel("\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0642\u0633\u0627\u0645 \u062D\u0627\u0644\u064A\u0627\u064B").setValue("none").setEmoji("\u26A0\uFE0F")
+                new StringSelectMenuOptionBuilder().setLabel("\xD9\u201E\xD8\xA7 \xD8\xAA\xD9\u02C6\xD8\xAC\xD8\xAF \xD8\xA3\xD9\u201A\xD8\xB3\xD8\xA7\xD9\u2026 \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039").setValue("none").setEmoji("")
               );
             }
-            const selectMenu = new StringSelectMenuBuilder().setCustomId("select_rules_category").setPlaceholder("\u0627\u062E\u062A\u0631 \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0642\u0631\u0627\u0621\u062A\u0647 | Select Category \u{1F4DC}").addOptions(options);
+            const selectMenu = new StringSelectMenuBuilder().setCustomId("select_rules_category").setPlaceholder("\xD8\xA7\xD8\xAE\xD8\xAA\xD8\xB1 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB7\xD9\u201E\xD9\u02C6\xD8\xA8 \xD9\u201A\xD8\xB1\xD8\xA7\xD8\xA1\xD8\xAA\xD9\u2021 | Select Category").addOptions(options);
             const row = new ActionRowBuilder().addComponents(selectMenu);
             await interaction.reply({ embeds: [mainEmbed], components: [row] });
             addLiveBotLog("Generated rules panel with select category dropdown menu via slash command successfully in Discord.", "COMMAND");
@@ -585,12 +585,12 @@ async function startDiscordBot(token, clientId, botPayload) {
           }
           if (commandName === "setup-suggestions" && suggestion?.enabled) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-              return interaction.reply({ content: "\u274C \u0644\u0627 \u062A\u0645\u062A\u0644\u0643 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0643\u0627\u0641\u064A\u0629 \u0644\u062A\u0647\u064A\u0626\u0629 \u0648\u0625\u0639\u062F\u0627\u062F \u0647\u0630\u0627 \u0627\u0644\u0646\u0638\u0627\u0645.", ephemeral: true });
+              return interaction.reply({ content: "\xD9\u201E\xD8\xA7 \xD8\xAA\xD9\u2026\xD8\xAA\xD9\u201E\xD9\u0192 \xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA7\xD8\xAA \xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xAA\xD9\u2021\xD9\u0160\xD8\xA6\xD8\xA9 \xD9\u02C6\xD8\xA5\xD8\xB9\xD8\xAF\xD8\xA7\xD8\xAF \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u201E\xD9\u2020\xD8\xB8\xD8\xA7\xD9\u2026.", ephemeral: true });
             }
             const row = new ActionRowBuilder().addComponents(
-              new ButtonBuilder().setCustomId("submit_suggestion_btn").setLabel("\u062A\u0642\u062F\u064A\u0645 \u0627\u0642\u062A\u0631\u0627\u062D \u062C\u062F\u064A\u062F \u{1F4A1} Submit Suggestion").setStyle(ButtonStyle.Primary)
+              new ButtonBuilder().setCustomId("submit_suggestion_btn").setLabel("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF Submit Suggestion").setStyle(ButtonStyle.Primary)
             );
-            const sugEmbed = new EmbedBuilder().setTitle("\u{1F4A1} \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0642\u062A\u0631\u062D\u0627\u062A \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0627\u062A \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629").setDescription("\u0623\u0647\u0644\u0627\u064B \u0628\u0643! \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0645\u0633\u0627\u0647\u0645\u0629 \u0641\u064A \u062A\u0637\u0648\u064A\u0631 \u0648\u062A\u062D\u0633\u064A\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0639\u0628\u0631 \u062A\u0642\u062F\u064A\u0645 \u0627\u0642\u062A\u0631\u0627\u062D\u0627\u062A\u0643 \u0648\u0622\u0631\u0627\u0626\u0643 \u0645\u0628\u0627\u0634\u0631\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0632\u0631 \u0623\u062F\u0646\u0627\u0647 \u0644\u0643\u062A\u0627\u0628\u0629 \u0627\u0642\u062A\u0631\u0627\u062D\u0643.").setColor(parseColor(suggestion.embedColor, 15859727));
+            const sugEmbed = new EmbedBuilder().setTitle("\xD9\u201E\xD9\u02C6\xD8\xAD\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xAD\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB1\xD9\u201A\xD9\u0160\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xA7\xD8\xB9\xD9\u201E\xD9\u0160\xD8\xA9").setDescription("\xD8\xA3\xD9\u2021\xD9\u201E\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u0192! \xD9\u0160\xD9\u2026\xD9\u0192\xD9\u2020\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB3\xD8\xA7\xD9\u2021\xD9\u2026\xD8\xA9 \xD9\x81\xD9\u0160 \xD8\xAA\xD8\xB7\xD9\u02C6\xD9\u0160\xD8\xB1 \xD9\u02C6\xD8\xAA\xD8\xAD\xD8\xB3\xD9\u0160\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1 \xD8\xB9\xD8\xA8\xD8\xB1 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD\xD8\xA7\xD8\xAA\xD9\u0192 \xD9\u02C6\xD8\xA2\xD8\xB1\xD8\xA7\xD8\xA6\xD9\u0192 \xD9\u2026\xD8\xA8\xD8\xA7\xD8\xB4\xD8\xB1\xD8\xA9. \xD8\xA7\xD8\xB6\xD8\xBA\xD8\xB7 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD8\xB2\xD8\xB1 \xD8\xA3\xD8\xAF\xD9\u2020\xD8\xA7\xD9\u2021 \xD9\u201E\xD9\u0192\xD8\xAA\xD8\xA7\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD\xD9\u0192.").setColor(parseColor(suggestion.embedColor, 15859727));
             if (suggestion.botName) sugEmbed.setFooter({ text: suggestion.botName });
             if (suggestion.bannerUrl) sugEmbed.setImage(suggestion.bannerUrl);
             await interaction.reply({ embeds: [sugEmbed], components: [row] });
@@ -600,10 +600,10 @@ async function startDiscordBot(token, clientId, botPayload) {
           if (commandName === "setup-hr" && leaveConfig?.enabled) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) return;
             const row = new ActionRowBuilder().addComponents(
-              new ButtonBuilder().setCustomId("hr_apply_leave").setLabel("\u0637\u0644\u0628 \u0625\u062C\u0627\u0632\u0629 \u0645\u0624\u0642\u062A\u0629 \u{1F334}").setStyle(ButtonStyle.Primary),
-              new ButtonBuilder().setCustomId("hr_apply_resignation").setLabel("\u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u{1F6AA}").setStyle(ButtonStyle.Danger)
+              new ButtonBuilder().setCustomId("hr_apply_leave").setLabel("\xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9").setStyle(ButtonStyle.Primary),
+              new ButtonBuilder().setCustomId("hr_apply_resignation").setLabel("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9").setStyle(ButtonStyle.Danger)
             );
-            const embed = new EmbedBuilder().setTitle("\u{1F334} \u0634\u0624\u0648\u0646 \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646 \u0648\u0627\u0644\u0625\u062C\u0627\u0632\u0627\u062A \u0648\u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0627\u062A").setDescription("\u062E\u0627\u0635 \u0628\u062A\u0642\u062F\u064A\u0645 \u0631\u063A\u0628\u0627\u062A \u0627\u0644\u0625\u062C\u0627\u0632\u0627\u062A \u0627\u0644\u0645\u0624\u0642\u062A\u0629 \u0623\u0648 \u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0643\u0639\u0636\u0648 \u0641\u064A \u0627\u0644\u0625\u062F\u0627\u0631\u0629. \u0627\u0646\u0642\u0631 \u0641\u0648\u0642 \u0627\u0644\u0632\u0631 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0644\u0644\u0628\u062F\u0621.").setColor(parseColor(leaveConfig.embedColor, 1752220));
+            const embed = new EmbedBuilder().setTitle("\xD8\xB4\xD8\xA4\xD9\u02C6\xD9\u2020 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xB8\xD9\x81\xD9\u0160\xD9\u2020 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xAA").setDescription("\xD8\xAE\xD8\xA7\xD8\xB5 \xD8\xA8\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB1\xD8\xBA\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9 \xD8\xA3\xD9\u02C6 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9 \xD9\u0192\xD8\xB9\xD8\xB6\xD9\u02C6 \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9. \xD8\xA7\xD9\u2020\xD9\u201A\xD8\xB1 \xD9\x81\xD9\u02C6\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xB2\xD8\xB1 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u2020\xD8\xA7\xD8\xB3\xD8\xA8 \xD9\u201E\xD9\u201E\xD8\xA8\xD8\xAF\xD8\xA1.").setColor(parseColor(leaveConfig.embedColor, 1752220));
             if (leaveConfig.bannerUrl) {
               embed.setImage(leaveConfig.bannerUrl);
             }
@@ -624,7 +624,7 @@ async function startDiscordBot(token, clientId, botPayload) {
               try {
                 const aiClient = getGeminiClient();
                 if (!aiClient) {
-                  await interaction.editReply({ content: "\u{1F916} Gemini core is offline! Hook up Process.env.GEMINI_API_KEY inside Settings." });
+                  await interaction.editReply({ content: "Gemini core is offline! Hook up Process.env.GEMINI_API_KEY inside Settings." });
                   return;
                 }
                 const prompt = `Act as simulated Discord Bot named "${config?.name}". Custom instruction constraints: "${userCmd.responseText}". Respond to this user query: "/${commandName}" in an engaging Discord style.`;
@@ -634,7 +634,7 @@ async function startDiscordBot(token, clientId, botPayload) {
                 });
                 await interaction.editReply({ content: output.text || "Cannot query thoughts." });
               } catch (err) {
-                await interaction.editReply({ content: "\u274C Mindcore connection fault error." });
+                await interaction.editReply({ content: "Mindcore connection fault error." });
               }
             }
           }
@@ -644,7 +644,7 @@ async function startDiscordBot(token, clientId, botPayload) {
           if (customId === "verify_user") {
             await interaction.deferReply({ ephemeral: true });
             try {
-              let role = interaction.guild?.roles.cache.find((r) => r.name.toLowerCase() === "member" || r.name === "\u0627\u0644\u0623\u0639\u0636\u0627\u0621" || r.name === "\u0639\u0636\u0648");
+              let role = interaction.guild?.roles.cache.find((r) => r.name.toLowerCase() === "member" || r.name === "\xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB9\xD8\xB6\xD8\xA7\xD8\xA1" || r.name === "\xD8\xB9\xD8\xB6\xD9\u02C6");
               if (!role) {
                 role = await interaction.guild?.roles.create({
                   name: "Member",
@@ -654,23 +654,23 @@ async function startDiscordBot(token, clientId, botPayload) {
               }
               if (role) {
                 await interaction.member.roles.add(role);
-                await interaction.editReply({ content: security?.verificationSuccessMessage || "\u062A\u0647\u0627\u0646\u064A\u0646\u0627! \u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u062D\u0633\u0627\u0628\u0643 \u0648\u0645\u0646\u062D\u0643 \u0631\u062A\u0628\u0629 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0648\u0632\u0648\u0627\u0644 \u0627\u0644\u062D\u0638\u0631 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643\u064A\u064B\u0627. \u2705" });
+                await interaction.editReply({ content: security?.verificationSuccessMessage || "\xD8\xAA\xD9\u2021\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020\xD8\xA7! \xD8\xAA\xD9\u2026 \xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD8\xAD\xD8\xB3\xD8\xA7\xD8\xA8\xD9\u0192 \xD9\u02C6\xD9\u2026\xD9\u2020\xD8\xAD\xD9\u0192 \xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB9\xD8\xB6\xD8\xA7\xD8\xA1 \xD9\u02C6\xD8\xB2\xD9\u02C6\xD8\xA7\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAD\xD8\xB8\xD8\xB1 \xD8\xA3\xD9\u02C6\xD8\xAA\xD9\u02C6\xD9\u2026\xD8\xA7\xD8\xAA\xD9\u0160\xD9\u0192\xD9\u0160\xD9\u2039\xD8\xA7." });
                 addLiveBotLog(`Security verification successful, member role granted: ${interaction.user.tag}`, "EVENT");
               } else {
-                await interaction.editReply({ content: "\u26A0\uFE0F \u0644\u0645 \u0623\u0633\u062A\u0637\u0639 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0631\u062A\u0628\u0629 \u0627\u0644\u0639\u0636\u0648 (Member) \u0644\u062A\u0639\u064A\u064A\u0646\u0647\u0627 \u0644\u0643 \u062D\u0627\u0644\u064A\u064B\u0627." });
+                await interaction.editReply({ content: "\xD9\u201E\xD9\u2026 \xD8\xA3\xD8\xB3\xD8\xAA\xD8\xB7\xD8\xB9 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xAB\xD9\u02C6\xD8\xB1 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xB6\xD9\u02C6 (Member) \xD9\u201E\xD8\xAA\xD8\xB9\xD9\u0160\xD9\u0160\xD9\u2020\xD9\u2021\xD8\xA7 \xD9\u201E\xD9\u0192 \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD9\u2039\xD8\xA7." });
               }
             } catch (err) {
-              await interaction.editReply({ content: "\u274C \u0644\u0645 \u062A\u0645\u062A\u0644\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0643\u0627\u0641\u064A\u0629 \u0644\u062A\u0633\u064A\u064A\u0631 \u0627\u0644\u0631\u062A\u0628\u0629! \u062A\u0623\u0643\u062F \u0645\u0646 \u0633\u062D\u0628 \u0631\u062A\u0628\u0629 \u0627\u0644\u0628\u0648\u062A \u0644\u0644\u0623\u0639\u0644\u0649 \u0641\u0648\u0642 \u0631\u062A\u0628\u0629 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0641\u064A \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0631\u062A\u0628 \u0627\u0644\u0633\u064A\u0631\u0641\u0631!" });
+              await interaction.editReply({ content: "\xD9\u201E\xD9\u2026 \xD8\xAA\xD9\u2026\xD8\xAA\xD9\u201E\xD9\u0192 \xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA9 \xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xAA\xD8\xB3\xD9\u0160\xD9\u0160\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9! \xD8\xAA\xD8\xA3\xD9\u0192\xD8\xAF \xD9\u2026\xD9\u2020 \xD8\xB3\xD8\xAD\xD8\xA8 \xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u02C6\xD8\xAA \xD9\u201E\xD9\u201E\xD8\xA3\xD8\xB9\xD9\u201E\xD9\u2030 \xD9\x81\xD9\u02C6\xD9\u201A \xD8\xB1\xD8\xAA\xD8\xA8\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB9\xD8\xB6\xD8\xA7\xD8\xA1 \xD9\x81\xD9\u0160 \xD8\xA5\xD8\xB9\xD8\xAF\xD8\xA7\xD8\xAF\xD8\xA7\xD8\xAA \xD8\xB1\xD8\xAA\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1!" });
             }
             return;
           }
           if (customId === "open_ticket") {
             await interaction.deferReply({ ephemeral: true });
             try {
-              const roomName = `\u{1F3AB}-\u062A\u0630\u0643\u0631\u0629-${interaction.user.username.toLowerCase()}`;
+              const roomName = `-\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9-${interaction.user.username.toLowerCase()}`;
               const exists = interaction.guild?.channels.cache.find((c) => c.name === roomName);
               if (exists) {
-                return interaction.editReply({ content: `\u26A0\uFE0F \u0644\u062F\u064A\u0643 \u062A\u0630\u0643\u0631\u0629 \u062F\u0639\u0645 \u0641\u0646\u064A \u0645\u0641\u062A\u0648\u062D\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0644\u0644\u062D\u062F\u064A\u062B: ${exists}` });
+                return interaction.editReply({ content: `\xD9\u201E\xD8\xAF\xD9\u0160\xD9\u0192 \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 \xD8\xAF\xD8\xB9\xD9\u2026 \xD9\x81\xD9\u2020\xD9\u0160 \xD9\u2026\xD9\x81\xD8\xAA\xD9\u02C6\xD8\xAD\xD8\xA9 \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039 \xD9\u201E\xD9\u201E\xD8\xAD\xD8\xAF\xD9\u0160\xD8\xAB: ${exists}` });
               }
               const room = await interaction.guild?.channels.create({
                 name: roomName,
@@ -693,7 +693,7 @@ async function startDiscordBot(token, clientId, botPayload) {
                   }
                 ]
               });
-              const categoryPrefix = ticket?.ticketCategoryName || "\u062A\u0630\u0627\u0643\u0631 \u0627\u0644\u062F\u0639\u0645 Open Tickets";
+              const categoryPrefix = ticket?.ticketCategoryName || "\xD8\xAA\xD8\xB0\xD8\xA7\xD9\u0192\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD9\u2026 Open Tickets";
               let cat = interaction.guild?.channels.cache.get(categoryPrefix);
               if (!cat) {
                 cat = interaction.guild?.channels.cache.find((c) => c.name.toLowerCase().includes(categoryPrefix.toLowerCase()) && c.type === 4);
@@ -703,11 +703,11 @@ async function startDiscordBot(token, clientId, botPayload) {
                 });
               }
               const closeRow = new ActionRowBuilder().addComponents(
-                new ButtonBuilder().setCustomId("close_ticket").setLabel("\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u{1F512} Close Ticket").setStyle(ButtonStyle.Danger)
+                new ButtonBuilder().setCustomId("close_ticket").setLabel("\xD8\xA5\xD8\xBA\xD9\u201E\xD8\xA7\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 Close Ticket").setStyle(ButtonStyle.Danger)
               );
-              const ticketEmbed = new EmbedBuilder().setTitle(ticket?.panelTitle || "\u062A\u0630\u0643\u0631\u0629 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0645\u0641\u062A\u0648\u062D\u0629").setDescription(`\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 \u064A\u0627 ${interaction.user}!
+              const ticketEmbed = new EmbedBuilder().setTitle(ticket?.panelTitle || "\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\x81\xD8\xAA\xD9\u02C6\xD8\xAD\xD8\xA9").setDescription(`\xD9\u2026\xD8\xB1\xD8\xAD\xD8\xA8\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u0192 \xD9\u0160\xD8\xA7 ${interaction.user}!
 
-${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0643 \u0643\u0627\u0628\u062A\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0642\u0631\u064A\u0628\u0627\u064B \u0628\u0645\u062C\u0631\u062F \u062A\u0648\u0641\u0631\u0647. \u064A\u0631\u062C\u0649 \u062A\u0648\u0636\u064A\u062D \u0627\u0633\u062A\u0641\u0633\u0627\u0631\u0643."}`).setColor(3447003).setTimestamp();
+${ticket?.welcomeMessage || "\xD8\xB3\xD9\u0160\xD8\xAA\xD9\u02C6\xD8\xA7\xD8\xB5\xD9\u201E \xD9\u2026\xD8\xB9\xD9\u0192 \xD9\u0192\xD8\xA7\xD8\xA8\xD8\xAA\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 \xD9\u201A\xD8\xB1\xD9\u0160\xD8\xA8\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u2026\xD8\xAC\xD8\xB1\xD8\xAF \xD8\xAA\xD9\u02C6\xD9\x81\xD8\xB1\xD9\u2021. \xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD8\xAA\xD9\u02C6\xD8\xB6\xD9\u0160\xD8\xAD \xD8\xA7\xD8\xB3\xD8\xAA\xD9\x81\xD8\xB3\xD8\xA7\xD8\xB1\xD9\u0192."}`).setColor(3447003).setTimestamp();
               if (ticket?.botName) ticketEmbed.setFooter({ text: ticket.botName });
               if (room) {
                 await room.send({
@@ -716,27 +716,27 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                   components: [closeRow]
                 });
               }
-              await interaction.editReply({ content: `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u0629 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643 \u0628\u0646\u062C\u0627\u062D! \u062A\u0648\u062C\u0647 \u0625\u0644\u064A\u0647\u0627 \u0647\u0646\u0627: ${room}` });
+              await interaction.editReply({ content: `\xD8\xAA\xD9\u2026 \xD8\xA5\xD9\u2020\xD8\xB4\xD8\xA7\xD8\xA1 \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\x81\xD9\u2020\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB5\xD8\xA9 \xD8\xA8\xD9\u0192 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD! \xD8\xAA\xD9\u02C6\xD8\xAC\xD9\u2021 \xD8\xA5\xD9\u201E\xD9\u0160\xD9\u2021\xD8\xA7 \xD9\u2021\xD9\u2020\xD8\xA7: ${room}` });
               addLiveBotLog(`New privatized Support Channel ticket room opened for: ${interaction.user.tag}`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: "\u274C \u0644\u0645 \u064A\u0645\u0644\u0643 \u0627\u0644\u0628\u0648\u062A \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0643\u0627\u0641\u064A\u0629 \u0644\u0625\u0646\u0634\u0627\u0621 \u0648\u0625\u0639\u062F\u0627\u062F \u063A\u0631\u0641 \u0627\u0644\u062A\u0630\u0627\u0643\u0631!" });
+              await interaction.editReply({ content: "\xD9\u201E\xD9\u2026 \xD9\u0160\xD9\u2026\xD9\u201E\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u02C6\xD8\xAA \xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA7\xD8\xAA \xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xA5\xD9\u2020\xD8\xB4\xD8\xA7\xD8\xA1 \xD9\u02C6\xD8\xA5\xD8\xB9\xD8\xAF\xD8\xA7\xD8\xAF \xD8\xBA\xD8\xB1\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD8\xA7\xD9\u0192\xD8\xB1!" });
             }
             return;
           }
           if (customId === "close_ticket") {
-            await interaction.reply({ content: "\u{1F512} \u062C\u0627\u0631\u064A \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0631\u0633\u0627\u0626\u0644\u060C \u062A\u0648\u0644\u064A\u062F \u0645\u0644\u0641 \u0627\u0644\u0623\u0631\u0634\u064A\u0641 \u0648\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u063A\u0631\u0641\u0629 \u0646\u0647\u0627\u0626\u064A\u064B\u0627 \u0628\u0639\u062F 5 \u062B\u0648\u0627\u0646\u064D..." });
+            await interaction.reply({ content: "\xD8\xAC\xD8\xA7\xD8\xB1\xD9\u0160 \xD9\u201A\xD8\xB1\xD8\xA7\xD8\xA1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD8\xA7\xD8\xA6\xD9\u201E\xD8\u0152 \xD8\xAA\xD9\u02C6\xD9\u201E\xD9\u0160\xD8\xAF \xD9\u2026\xD9\u201E\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB1\xD8\xB4\xD9\u0160\xD9\x81 \xD9\u02C6\xD8\xA5\xD8\xBA\xD9\u201E\xD8\xA7\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xBA\xD8\xB1\xD9\x81\xD8\xA9 \xD9\u2020\xD9\u2021\xD8\xA7\xD8\xA6\xD9\u0160\xD9\u2039\xD8\xA7 \xD8\xA8\xD8\xB9\xD8\xAF 5 \xD8\xAB\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\x8D..." });
             try {
               let transcriptText = `==================================================
 `;
-              transcriptText += `\u{1F4DC} TICKET TRANSCRIPT (\u0623\u0631\u0650\u0634\u064A\u0641 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0644\u063A\u0631\u0641\u0629 \u0627\u0644\u062A\u0630\u0643\u0631\u0629)
+              transcriptText += `TICKET TRANSCRIPT (\xD8\xA3\xD8\xB1\xD9\x90\xD8\xB4\xD9\u0160\xD9\x81 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAD\xD8\xA7\xD8\xAF\xD8\xAB\xD8\xA9 \xD9\u201E\xD8\xBA\xD8\xB1\xD9\x81\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9)
 `;
               transcriptText += `==================================================
 `;
-              transcriptText += `\u0627\u0633\u0645 \u0627\u0644\u063A\u0631\u0641\u0629 (Channel Name): ${interaction.channel.name}
+              transcriptText += `\xD8\xA7\xD8\xB3\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xBA\xD8\xB1\xD9\x81\xD8\xA9 (Channel Name): ${interaction.channel.name}
 `;
-              transcriptText += `\u0623\u063A\u0644\u0642\u062A \u0628\u0648\u0627\u0633\u0637\u0629 (Closed By): ${interaction.user.tag} (${interaction.user.id})
+              transcriptText += `\xD8\xA3\xD8\xBA\xD9\u201E\xD9\u201A\xD8\xAA \xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xB7\xD8\xA9 (Closed By): ${interaction.user.tag} (${interaction.user.id})
 `;
-              transcriptText += `\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u063A\u0644\u0627\u0642 (Closed At): ${(/* @__PURE__ */ new Date()).toLocaleString("ar-EG")}
+              transcriptText += `\xD8\xAA\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xAE \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xBA\xD9\u201E\xD8\xA7\xD9\u201A (Closed At): ${(/* @__PURE__ */ new Date()).toLocaleString("ar-EG")}
 `;
               transcriptText += `==================================================
 
@@ -750,7 +750,7 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                   let msgContent = msg.content || "";
                   if (msg.attachments && msg.attachments.size > 0) {
                     const attachmentsUrls = Array.from(msg.attachments.values()).map((a) => a.url).join(", ");
-                    msgContent += ` [\u0627\u0644\u0645\u0631\u0641\u0642\u0627\u062A: ${attachmentsUrls}]`;
+                    msgContent += ` [\xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB1\xD9\x81\xD9\u201A\xD8\xA7\xD8\xAA: ${attachmentsUrls}]`;
                   }
                   if (msg.embeds && msg.embeds.length > 0) {
                     const embedsText = msg.embeds.map((emb) => {
@@ -768,13 +768,13 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
 `;
                 }
               } catch (fetchErr) {
-                transcriptText += `\u26A0\uFE0F \u0641\u0634\u0644 \u062C\u0644\u0628 \u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629: ${fetchErr.message || fetchErr}
+                transcriptText += `\xD9\x81\xD8\xB4\xD9\u201E \xD8\xAC\xD9\u201E\xD8\xA8 \xD8\xB1\xD8\xB3\xD8\xA7\xD8\xA6\xD9\u201E \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAD\xD8\xA7\xD8\xAF\xD8\xAB\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u0192\xD8\xA7\xD9\u2026\xD9\u201E\xD8\xA9: ${fetchErr.message || fetchErr}
 `;
               }
               transcriptText += `
 ==================================================
 `;
-              transcriptText += `\u0646\u0647\u0627\u064A\u0629 \u0645\u0644\u0641 \u0627\u0644\u0623\u0631\u0634\u064A\u0641 (End of Ticket Transcript)
+              transcriptText += `\xD9\u2020\xD9\u2021\xD8\xA7\xD9\u0160\xD8\xA9 \xD9\u2026\xD9\u201E\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB1\xD8\xB4\xD9\u0160\xD9\x81 (End of Ticket Transcript)
 `;
               transcriptText += `==================================================
 `;
@@ -785,9 +785,9 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                 if (logChan) {
                   await logChan.send({
                     embeds: [
-                      new EmbedBuilder().setTitle("\u{1F4CB} \u0623\u0631\u0634\u064A\u0641 \u0648\u0625\u063A\u0644\u0627\u0642 \u062A\u0630\u0643\u0631\u0629").setDescription(`\u062A\u0645 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u063A\u0631\u0641\u0629 **${interaction.channel.name}** \u0628\u0648\u0627\u0633\u0637\u0629 **${interaction.user.tag}**.
+                      new EmbedBuilder().setTitle("\xD8\xA3\xD8\xB1\xD8\xB4\xD9\u0160\xD9\x81 \xD9\u02C6\xD8\xA5\xD8\xBA\xD9\u201E\xD8\xA7\xD9\u201A \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9").setDescription(`\xD8\xAA\xD9\u2026 \xD8\xA5\xD8\xBA\xD9\u201E\xD8\xA7\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xBA\xD8\xB1\xD9\x81\xD8\xA9 **${interaction.channel.name}** \xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xB7\xD8\xA9 **${interaction.user.tag}**.
 
-\u{1F4C2} \u062A\u0645 \u0625\u0631\u0641\u0627\u0642 \u0633\u062C\u0644 \u0627\u0644\u0623\u0631\u0634\u064A\u0641 \u0627\u0644\u0643\u0627\u0645\u0644 (Transcript.txt) \u0623\u062F\u0646\u0627\u0647 \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0648\u0633\u062C\u0644\u0627\u062A \u0627\u0644\u0623\u0631\u0634\u0641\u0629.`).setColor(15158332).setTimestamp()
+ \xD8\xAA\xD9\u2026 \xD8\xA5\xD8\xB1\xD9\x81\xD8\xA7\xD9\u201A \xD8\xB3\xD8\xAC\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB1\xD8\xB4\xD9\u0160\xD9\x81 \xD8\xA7\xD9\u201E\xD9\u0192\xD8\xA7\xD9\u2026\xD9\u201E (Transcript.txt) \xD8\xA3\xD8\xAF\xD9\u2020\xD8\xA7\xD9\u2021 \xD9\u201E\xD9\u201E\xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9 \xD9\u02C6\xD8\xB3\xD8\xAC\xD9\u201E\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB1\xD8\xB4\xD9\x81\xD8\xA9.`).setColor(15158332).setTimestamp()
                     ],
                     files: [attachment]
                   }).catch(() => {
@@ -805,10 +805,10 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
           }
           if (customId === "submit_suggestion_btn") {
             if (!suggestion || !suggestion.enabled) {
-              return interaction.reply({ content: "\u26A0\uFE0F \u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0642\u062A\u0631\u062D\u0627\u062A \u0645\u0639\u0637\u0644 \u0648\u0645\u063A\u0644\u0642 \u062D\u0627\u0644\u064A\u0627\u064B.", ephemeral: true });
+              return interaction.reply({ content: "\xD9\u2020\xD8\xB8\xD8\xA7\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xAD\xD8\xA7\xD8\xAA \xD9\u2026\xD8\xB9\xD8\xB7\xD9\u201E \xD9\u02C6\xD9\u2026\xD8\xBA\xD9\u201E\xD9\u201A \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039.", ephemeral: true });
             }
-            const modal = new ModalBuilder().setCustomId("submit_suggestion_modal").setTitle("\u062A\u0642\u062F\u064A\u0645 \u0627\u0642\u062A\u0631\u0627\u062D \u062C\u062F\u064A\u062F \u{1F4A1}");
-            const input = new TextInputBuilder().setCustomId("suggestion_text_input").setLabel("\u0627\u0643\u062A\u0628 \u0627\u0642\u062A\u0631\u0627\u062D\u0643 \u0628\u0627\u0644\u062A\u0641\u0635\u064A\u0644 | Type your suggestion:").setPlaceholder("\u064A\u0631\u062C\u0649 \u0643\u062A\u0627\u0628\u0629 \u0645\u0642\u062A\u0631\u062D\u0643 \u0627\u0644\u0641\u0639\u0627\u0644 \u0647\u0646\u0627 \u0644\u0645\u0633\u0627\u0639\u062F\u062A\u0646\u0627 \u0641\u064A \u062A\u0637\u0648\u064A\u0631 \u0627\u0644\u0633\u064A\u0631\u0641\u0631...").setStyle(TextInputStyle.Paragraph).setRequired(true);
+            const modal = new ModalBuilder().setCustomId("submit_suggestion_modal").setTitle("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF");
+            const input = new TextInputBuilder().setCustomId("suggestion_text_input").setLabel("\xD8\xA7\xD9\u0192\xD8\xAA\xD8\xA8 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD\xD9\u0192 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB5\xD9\u0160\xD9\u201E | Type your suggestion:").setPlaceholder("\xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD9\u0192\xD8\xAA\xD8\xA7\xD8\xA8\xD8\xA9 \xD9\u2026\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xAD\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD8\xA7\xD9\u201E \xD9\u2021\xD9\u2020\xD8\xA7 \xD9\u201E\xD9\u2026\xD8\xB3\xD8\xA7\xD8\xB9\xD8\xAF\xD8\xAA\xD9\u2020\xD8\xA7 \xD9\x81\xD9\u0160 \xD8\xAA\xD8\xB7\xD9\u02C6\xD9\u0160\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1...").setStyle(TextInputStyle.Paragraph).setRequired(true);
             const row = new ActionRowBuilder().addComponents(input);
             modal.addComponents(row);
             await interaction.showModal(modal);
@@ -816,16 +816,16 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
           }
           if (customId === "apply_staff") {
             if (!staffApp || !staffApp.enabled) {
-              return interaction.reply({ content: "\u26A0\uFE0F \u0627\u0644\u062A\u0642\u062F\u064A\u0645 \u0645\u063A\u0644\u0642 \u0648\u0645\u062D\u062C\u0648\u0628 \u062D\u0627\u0644\u064A\u0627\u064B.", ephemeral: true });
+              return interaction.reply({ content: "\xD8\xA7\xD9\u201E\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD9\u2026\xD8\xBA\xD9\u201E\xD9\u201A \xD9\u02C6\xD9\u2026\xD8\xAD\xD8\xAC\xD9\u02C6\xD8\xA8 \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039.", ephemeral: true });
             }
             const rQ = staffApp.questions || [];
             if (rQ.length === 0) {
-              return interaction.reply({ content: "\u26A0\uFE0F \u0644\u0645 \u064A\u062A\u0645 \u0625\u0639\u062F\u0627\u062F \u0627\u0633\u062A\u0628\u064A\u0627\u0646 \u0623\u0633\u0626\u0644\u0629 \u0644\u0644\u0628\u0648\u062A.", ephemeral: true });
+              return interaction.reply({ content: "\xD9\u201E\xD9\u2026 \xD9\u0160\xD8\xAA\xD9\u2026 \xD8\xA5\xD8\xB9\xD8\xAF\xD8\xA7\xD8\xAF \xD8\xA7\xD8\xB3\xD8\xAA\xD8\xA8\xD9\u0160\xD8\xA7\xD9\u2020 \xD8\xA3\xD8\xB3\xD8\xA6\xD9\u201E\xD8\xA9 \xD9\u201E\xD9\u201E\xD8\xA8\xD9\u02C6\xD8\xAA.", ephemeral: true });
             }
-            const modal = new ModalBuilder().setCustomId("staff_app_modal").setTitle("\u0637\u0644\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0644\u0637\u0627\u0642\u0645 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u{1F6E1}\uFE0F");
+            const modal = new ModalBuilder().setCustomId("staff_app_modal").setTitle("\xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD9\u2020\xD8\xB6\xD9\u2026\xD8\xA7\xD9\u2026 \xD9\u201E\xD8\xB7\xD8\xA7\xD9\u201A\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9");
             const rows = [];
             rQ.slice(0, 5).forEach((q, idx) => {
-              const input = new TextInputBuilder().setCustomId(`q_${idx}`).setLabel(q.length > 45 ? q.slice(0, 42) + "..." : q).setPlaceholder("\u0627\u0643\u062A\u0628 \u0625\u062C\u0627\u0628\u062A\u0643 \u0627\u0644\u0648\u0627\u0636\u062D\u0629 \u0647\u0646\u0627...").setStyle(TextInputStyle.Paragraph).setRequired(true);
+              const input = new TextInputBuilder().setCustomId(`q_${idx}`).setLabel(q.length > 45 ? q.slice(0, 42) + "..." : q).setPlaceholder("\xD8\xA7\xD9\u0192\xD8\xAA\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xA8\xD8\xAA\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\u02C6\xD8\xA7\xD8\xB6\xD8\xAD\xD8\xA9 \xD9\u2021\xD9\u2020\xD8\xA7...").setStyle(TextInputStyle.Paragraph).setRequired(true);
               rows.push(new ActionRowBuilder().addComponents(input));
             });
             modal.addComponents(rows);
@@ -834,10 +834,10 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
           }
           if (customId === "hr_apply_leave") {
             if (!leaveConfig || !leaveConfig.enabled) {
-              return interaction.reply({ content: "\u26A0\uFE0F \u062A\u0642\u062F\u064A\u0645 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0627\u062A \u0648\u0627\u0644\u0625\u062C\u0627\u0632\u0627\u062A \u0645\u0639\u0637\u0644 \u062D\u0627\u0644\u064A\u0627\u064B.", ephemeral: true });
+              return interaction.reply({ content: "\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA7\xD8\xAA \xD9\u2026\xD8\xB9\xD8\xB7\xD9\u201E \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039.", ephemeral: true });
             }
-            const modal = new ModalBuilder().setCustomId("hr_leave_modal").setTitle("\u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628 \u0625\u062C\u0627\u0632\u0629 \u0645\u0624\u0642\u062A\u0629 \u{1F334}");
-            const rInput = new TextInputBuilder().setCustomId("leave_reason").setLabel("\u0627\u0644\u0633\u0628\u0628 \u0627\u0644\u0641\u0639\u0644\u064A \u0648\u0627\u0644\u0645\u062F\u0629 \u0627\u0644\u0645\u0642\u062A\u0631\u062D\u0629 \u0644\u0644\u0625\u062C\u0627\u0632\u0629").setPlaceholder("\u062D\u062F\u062F \u0645\u062F\u0629 \u063A\u064A\u0627\u0628\u0643 \u0648\u0638\u0631\u0648\u0641 \u0627\u0644\u0625\u062C\u0627\u0632\u0629 \u0628\u0627\u0644\u062A\u0641\u0635\u064A\u0644...").setRequired(true).setStyle(TextInputStyle.Paragraph);
+            const modal = new ModalBuilder().setCustomId("hr_leave_modal").setTitle("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9");
+            const rInput = new TextInputBuilder().setCustomId("leave_reason").setLabel("\xD8\xA7\xD9\u201E\xD8\xB3\xD8\xA8\xD8\xA8 \xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD9\u201E\xD9\u0160 \xD9\u02C6\xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAF\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xAD\xD8\xA9 \xD9\u201E\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9").setPlaceholder("\xD8\xAD\xD8\xAF\xD8\xAF \xD9\u2026\xD8\xAF\xD8\xA9 \xD8\xBA\xD9\u0160\xD8\xA7\xD8\xA8\xD9\u0192 \xD9\u02C6\xD8\xB8\xD8\xB1\xD9\u02C6\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB5\xD9\u0160\xD9\u201E...").setRequired(true).setStyle(TextInputStyle.Paragraph);
             modal.addComponents(
               new ActionRowBuilder().addComponents(rInput)
             );
@@ -846,10 +846,10 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
           }
           if (customId === "hr_apply_resignation") {
             if (!leaveConfig || !leaveConfig.enabled) {
-              return interaction.reply({ content: "\u26A0\uFE0F \u062A\u0642\u062F\u064A\u0645 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0627\u062A \u0648\u0627\u0644\u0625\u062C\u0627\u0632\u0627\u062A \u0645\u0639\u0637\u0644 \u062D\u0627\u0644\u064A\u0627\u064B.", ephemeral: true });
+              return interaction.reply({ content: "\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA7\xD8\xAA \xD9\u2026\xD8\xB9\xD8\xB7\xD9\u201E \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039.", ephemeral: true });
             }
-            const modal = new ModalBuilder().setCustomId("hr_resignation_modal").setTitle("\u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u{1F6AA}");
-            const rInput = new TextInputBuilder().setCustomId("resignation_reason").setLabel("\u0627\u0644\u0623\u0633\u0628\u0627\u0628 \u0627\u0644\u0641\u0639\u0627\u0644\u0629 \u0644\u062A\u0642\u062F\u064A\u0645 \u0637\u0644\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629").setPlaceholder("\u064A\u0631\u062C\u0649 \u0643\u062A\u0627\u0628\u0629 \u0623\u0633\u0628\u0627\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0648\u062A\u0648\u0636\u064A\u062D \u0631\u063A\u0628\u062A\u0643 \u0628\u0627\u0644\u062A\u0641\u0635\u064A\u0644...").setRequired(true).setStyle(TextInputStyle.Paragraph);
+            const modal = new ModalBuilder().setCustomId("hr_resignation_modal").setTitle("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9");
+            const rInput = new TextInputBuilder().setCustomId("resignation_reason").setLabel("\xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB3\xD8\xA8\xD8\xA7\xD8\xA8 \xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD8\xA7\xD9\u201E\xD8\xA9 \xD9\u201E\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9").setPlaceholder("\xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD9\u0192\xD8\xAA\xD8\xA7\xD8\xA8\xD8\xA9 \xD8\xA3\xD8\xB3\xD8\xA8\xD8\xA7\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD9\u02C6\xD8\xAA\xD9\u02C6\xD8\xB6\xD9\u0160\xD8\xAD \xD8\xB1\xD8\xBA\xD8\xA8\xD8\xAA\xD9\u0192 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB5\xD9\u0160\xD9\u201E...").setRequired(true).setStyle(TextInputStyle.Paragraph);
             modal.addComponents(
               new ActionRowBuilder().addComponents(rInput)
             );
@@ -858,7 +858,7 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
           }
           if (customId.startsWith("hr_approve_") || customId.startsWith("hr_reject_")) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-              return interaction.reply({ content: "\u274C \u0635\u0644\u0627\u062D\u064A\u0627\u062A\u0643 \u0636\u0639\u064A\u0641\u0629 \u0644\u062A\u0646\u0641\u064A\u0630 \u0627\u0644\u0645\u0639\u0627\u0647\u062F\u0629.", ephemeral: true });
+              return interaction.reply({ content: "\xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA7\xD8\xAA\xD9\u0192 \xD8\xB6\xD8\xB9\xD9\u0160\xD9\x81\xD8\xA9 \xD9\u201E\xD8\xAA\xD9\u2020\xD9\x81\xD9\u0160\xD8\xB0 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB9\xD8\xA7\xD9\u2021\xD8\xAF\xD8\xA9.", ephemeral: true });
             }
             await interaction.deferReply({ ephemeral: true });
             const isApprove = customId.startsWith("hr_approve_");
@@ -878,7 +878,7 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
               if (target) {
                 let text = "";
                 if (requestType === "leave") {
-                  text = isApprove ? "\u{1F389} \u0646\u0648\u062F \u0625\u0639\u0644\u0627\u0645\u0643 \u0628\u0623\u0646\u0647 \u062A\u0645 **\u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0637\u0644\u0628 \u0625\u062C\u0627\u0632\u062A\u0643** \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0641\u064A \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0628\u0646\u062C\u0627\u062D \u0648\u0627\u0644\u0627\u0639\u062A\u0645\u0627\u062F." : "\u26A0\uFE0F \u0646\u0648\u062F \u0625\u0639\u0644\u0627\u0645\u0643 \u0628\u0623\u0646\u0647 \u062A\u0645 **\u0627\u0644\u0627\u0639\u062A\u0631\u0627\u0636 \u0648\u0631\u0641\u0636 \u0637\u0644\u0628 \u0625\u062C\u0627\u0632\u062A\u0643** \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u0646\u0638\u0631\u0627\u064B \u0644\u0644\u062D\u0627\u062C\u0629 \u0627\u0644\u0647\u0627\u0645\u0629 \u0644\u0644\u0639\u0645\u0644.";
+                  text = isApprove ? "\xD9\u2020\xD9\u02C6\xD8\xAF \xD8\xA5\xD8\xB9\xD9\u201E\xD8\xA7\xD9\u2026\xD9\u0192 \xD8\xA8\xD8\xA3\xD9\u2020\xD9\u2021 \xD8\xAA\xD9\u2026 **\xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xA7\xD9\x81\xD9\u201A\xD8\xA9 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xAA\xD9\u0192** \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9 \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB9\xD8\xAA\xD9\u2026\xD8\xA7\xD8\xAF." : "\xD9\u2020\xD9\u02C6\xD8\xAF \xD8\xA5\xD8\xB9\xD9\u201E\xD8\xA7\xD9\u2026\xD9\u0192 \xD8\xA8\xD8\xA3\xD9\u2020\xD9\u2021 \xD8\xAA\xD9\u2026 **\xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB9\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xB6 \xD9\u02C6\xD8\xB1\xD9\x81\xD8\xB6 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xAA\xD9\u0192** \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB3\xD8\xA7\xD8\xA8\xD9\u201A\xD8\xA9 \xD9\u2020\xD8\xB8\xD8\xB1\xD8\xA7\xD9\u2039 \xD9\u201E\xD9\u201E\xD8\xAD\xD8\xA7\xD8\xAC\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2021\xD8\xA7\xD9\u2026\xD8\xA9 \xD9\u201E\xD9\u201E\xD8\xB9\xD9\u2026\xD9\u201E.";
                   if (isApprove && leaveConfig?.leaveRoleId) {
                     const role = interaction.guild?.roles.cache.get(leaveConfig.leaveRoleId) || interaction.guild?.roles.cache.find((r) => r.name.toLowerCase() === leaveConfig.leaveRoleId?.toLowerCase() || r.id === leaveConfig.leaveRoleId);
                     if (role) {
@@ -887,7 +887,7 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                     }
                   }
                 } else {
-                  text = isApprove ? "\u{1F6AA} \u062A\u0645 **\u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0637\u0644\u0628 \u0627\u0633\u062A\u0642\u0627\u0644\u062A\u0643 \u0631\u0633\u0645\u064A\u064B\u0627** \u0648\u0633\u062D\u0628 \u0643\u0627\u0641\u0629 \u0631\u062A\u0628\u0643 \u0648\u0635\u0644\u0627\u062D\u064A\u0627\u062A\u0643 \u0648\u062A\u0633\u0648\u064A\u0647 \u0645\u0633\u062A\u062D\u0642\u0627\u062A\u0643 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629. \u0646\u0634\u0643\u0631\u0643 \u0639\u0644\u0649 \u0641\u062A\u0631\u062A\u0643 \u0648\u062E\u062F\u0645\u062A\u0643." : "\u274C \u062A\u0645 **\u0631\u0641\u0636 \u0637\u0644\u0628 \u0627\u0633\u062A\u0642\u0627\u0644\u062A\u0643 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629**. \u064A\u0631\u062C\u0649 \u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u0644\u064A\u0627 \u0644\u0644\u062A\u0641\u0627\u0647\u0645 \u0648\u062A\u0633\u0648\u064A\u0629 \u0627\u0644\u0623\u0648\u0636\u0627\u0639 \u0628\u0634\u0643\u0644 \u062F\u0627\u062E\u0644\u064A.";
+                  text = isApprove ? "\xD8\xAA\xD9\u2026 **\xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xA7\xD9\x81\xD9\u201A\xD8\xA9 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xAA\xD9\u0192 \xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD9\u2039\xD8\xA7** \xD9\u02C6\xD8\xB3\xD8\xAD\xD8\xA8 \xD9\u0192\xD8\xA7\xD9\x81\xD8\xA9 \xD8\xB1\xD8\xAA\xD8\xA8\xD9\u0192 \xD9\u02C6\xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA7\xD8\xAA\xD9\u0192 \xD9\u02C6\xD8\xAA\xD8\xB3\xD9\u02C6\xD9\u0160\xD9\u2021 \xD9\u2026\xD8\xB3\xD8\xAA\xD8\xAD\xD9\u201A\xD8\xA7\xD8\xAA\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9. \xD9\u2020\xD8\xB4\xD9\u0192\xD8\xB1\xD9\u0192 \xD8\xB9\xD9\u201E\xD9\u2030 \xD9\x81\xD8\xAA\xD8\xB1\xD8\xAA\xD9\u0192 \xD9\u02C6\xD8\xAE\xD8\xAF\xD9\u2026\xD8\xAA\xD9\u0192." : "\xD8\xAA\xD9\u2026 **\xD8\xB1\xD9\x81\xD8\xB6 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xAA\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9**. \xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB9\xD9\u201E\xD9\u0160\xD8\xA7 \xD9\u201E\xD9\u201E\xD8\xAA\xD9\x81\xD8\xA7\xD9\u2021\xD9\u2026 \xD9\u02C6\xD8\xAA\xD8\xB3\xD9\u02C6\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA3\xD9\u02C6\xD8\xB6\xD8\xA7\xD8\xB9 \xD8\xA8\xD8\xB4\xD9\u0192\xD9\u201E \xD8\xAF\xD8\xA7\xD8\xAE\xD9\u201E\xD9\u0160.";
                   if (isApprove && leaveConfig?.resignationRemoveRoleIds) {
                     const roleIds = leaveConfig.resignationRemoveRoleIds.split(",").map((id) => id.trim()).filter(Boolean);
                     for (const rId of roleIds) {
@@ -903,19 +903,19 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                 });
               }
               const orig = interaction.message.embeds[0];
-              const updated = EmbedBuilder.from(orig).setTitle(orig.title + (isApprove ? " [\u0645\u0642\u0628\u0648\u0644\u0629 \u0625\u062F\u0627\u0631\u064A\u0627\u064B \u2705]" : " [\u0645\u0631\u0641\u0648\u0636\u0629 \u0625\u062F\u0627\u0631\u064A\u0627\u064B \u274C]")).setColor(isApprove ? 3066993 : 15158332).setFooter({ text: `\u0627\u0644\u0645\u0648\u0642\u0651\u0639: ${interaction.user.tag}` });
+              const updated = EmbedBuilder.from(orig).setTitle(orig.title + (isApprove ? "[\xD9\u2026\xD9\u201A\xD8\xA8\xD9\u02C6\xD9\u201E\xD8\xA9 \xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA7\xD9\u2039 ]" : "[\xD9\u2026\xD8\xB1\xD9\x81\xD9\u02C6\xD8\xB6\xD8\xA9 \xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA7\xD9\u2039 ]")).setColor(isApprove ? 3066993 : 15158332).setFooter({ text: `\xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD9\u201A\xD9\u2018\xD8\xB9: ${interaction.user.tag}` });
               await interaction.message.edit({ embeds: [updated], components: [] }).catch(() => {
               });
-              await interaction.editReply({ content: "\u2705 \u062A\u0645 \u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0629 \u0628\u0627\u0644\u062E\u0627\u0635 \u0648\u0627\u0639\u062A\u0645\u0627\u062F\u0647\u0627 \u0628\u0646\u062C\u0627\u062D!" });
+              await interaction.editReply({ content: "\xD8\xAA\xD9\u2026 \xD8\xAA\xD9\u02C6\xD9\u201A\xD9\u0160\xD8\xB9 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB9\xD8\xA7\xD9\u2026\xD9\u201E\xD8\xA9 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB5 \xD9\u02C6\xD8\xA7\xD8\xB9\xD8\xAA\xD9\u2026\xD8\xA7\xD8\xAF\xD9\u2021\xD8\xA7 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD!" });
               addLiveBotLog(`HR petition (${requestType}) processed successfully [${isApprove ? "Approved" : "Rejected"}] for User UID: ${userId}`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0641\u0634\u0644 \u0627\u0644\u062A\u0633\u064A\u064A\u0631: ${err.message}` });
+              await interaction.editReply({ content: `\xD9\x81\xD8\xB4\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB3\xD9\u0160\xD9\u0160\xD8\xB1: ${err.message}` });
             }
             return;
           }
           if (customId.startsWith("staff_approve_") || customId.startsWith("staff_reject_")) {
             if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-              return interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0627\u0644\u0623\u0642\u062F\u0645\u064A\u0629 \u0627\u0644\u0643\u0627\u0641\u064A\u0629 \u0644\u062A\u0642\u0631\u064A\u0631 \u0634\u0624\u0648\u0646 \u0627\u0644\u062A\u0639\u064A\u064A\u0646\u0627\u062A.", ephemeral: true });
+              return interaction.reply({ content: "\xD9\u201E\xD9\u0160\xD8\xB3 \xD9\u201E\xD8\xAF\xD9\u0160\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xA3\xD9\u201A\xD8\xAF\xD9\u2026\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xAA\xD9\u201A\xD8\xB1\xD9\u0160\xD8\xB1 \xD8\xB4\xD8\xA4\xD9\u02C6\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD9\u0160\xD9\u0160\xD9\u2020\xD8\xA7\xD8\xAA.", ephemeral: true });
             }
             await interaction.deferReply({ ephemeral: true });
             const isApprove = customId.startsWith("staff_approve_");
@@ -923,7 +923,7 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
             try {
               const target = await interaction.guild?.members.fetch(userId).catch(() => null);
               if (target) {
-                const rule = isApprove ? staffApp.autoMessageOnApprove || "\u{1F389} Application Accepted!" : staffApp.autoMessageOnReject || "Thank you. App Rejected.";
+                const rule = isApprove ? staffApp.autoMessageOnApprove || "Application Accepted!" : staffApp.autoMessageOnReject || "Thank you. App Rejected.";
                 const text = rule.replace(/{user}/g, target.toString()).replace(/{username}/g, target.user.username);
                 await target.send({ content: text }).catch(() => {
                 });
@@ -936,13 +936,13 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                 }
               }
               const orig = interaction.message.embeds[0];
-              const updated = EmbedBuilder.from(orig).setTitle(orig.title + (isApprove ? " [\u062A\u0645 \u0642\u0628\u0648\u0644 \u0627\u0644\u062A\u0648\u0638\u064A\u0641 \u2705]" : " [\u062A\u0645 \u0631\u0641\u0636 \u0627\u0644\u0637\u0644\u0628 \u274C]")).setColor(isApprove ? 3066993 : 15158332).setFooter({ text: `\u0627\u0644\u0639\u0645\u064A\u062F \u0627\u0644\u0645\u0633\u0624\u0648\u0644: ${interaction.user.tag}` });
+              const updated = EmbedBuilder.from(orig).setTitle(orig.title + (isApprove ? "[\xD8\xAA\xD9\u2026 \xD9\u201A\xD8\xA8\xD9\u02C6\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u02C6\xD8\xB8\xD9\u0160\xD9\x81 ]" : "[\xD8\xAA\xD9\u2026 \xD8\xB1\xD9\x81\xD8\xB6 \xD8\xA7\xD9\u201E\xD8\xB7\xD9\u201E\xD8\xA8 ]")).setColor(isApprove ? 3066993 : 15158332).setFooter({ text: `\xD8\xA7\xD9\u201E\xD8\xB9\xD9\u2026\xD9\u0160\xD8\xAF \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB3\xD8\xA4\xD9\u02C6\xD9\u201E: ${interaction.user.tag}` });
               await interaction.message.edit({ embeds: [updated], components: [] }).catch(() => {
               });
-              await interaction.editReply({ content: "\u2705 \u062A\u0645 \u062A\u0648\u0642\u064A\u0639 \u0648\u0627\u0633\u062A\u062F\u0639\u0627\u0621 \u0627\u0644\u0639\u0642\u062F \u0648\u0625\u0628\u0644\u0627\u063A \u0627\u0644\u0645\u062A\u0637\u0648\u0639 \u0628\u0627\u0644\u062E\u0627\u0635." });
+              await interaction.editReply({ content: "\xD8\xAA\xD9\u2026 \xD8\xAA\xD9\u02C6\xD9\u201A\xD9\u0160\xD8\xB9 \xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xAA\xD8\xAF\xD8\xB9\xD8\xA7\xD8\xA1 \xD8\xA7\xD9\u201E\xD8\xB9\xD9\u201A\xD8\xAF \xD9\u02C6\xD8\xA5\xD8\xA8\xD9\u201E\xD8\xA7\xD8\xBA \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAA\xD8\xB7\xD9\u02C6\xD8\xB9 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB5." });
               addLiveBotLog(`Staff Recruiting decision closed [${isApprove ? "Admitted" : "Dismissed"}] for user candidate UID: ${userId}`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0641\u0634\u0644 \u0627\u0644\u062A\u0648\u0638\u064A\u0641: ${err.message}` });
+              await interaction.editReply({ content: `\xD9\x81\xD8\xB4\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u02C6\xD8\xB8\xD9\u0160\xD9\x81: ${err.message}` });
             }
             return;
           }
@@ -954,13 +954,13 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
             const chosenTypeId = values[0];
             const selectedType = ticket.ticketTypes?.find((t) => t.id === chosenTypeId);
             if (!selectedType) {
-              return interaction.editReply({ content: "\u274C \u0639\u0630\u0631\u0627\u064B\u060C \u0644\u0645 \u0646\u062A\u0645\u0643\u0646 \u0645\u0646 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0641\u0626\u0629 \u0623\u0648 \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0645\u062E\u062A\u0627\u0631 \u0644\u0644\u062A\u0630\u0643\u0631\u0629." });
+              return interaction.editReply({ content: "\xD8\xB9\xD8\xB0\xD8\xB1\xD8\xA7\xD9\u2039\xD8\u0152 \xD9\u201E\xD9\u2026 \xD9\u2020\xD8\xAA\xD9\u2026\xD9\u0192\xD9\u2020 \xD9\u2026\xD9\u2020 \xD8\xAA\xD8\xAD\xD8\xAF\xD9\u0160\xD8\xAF \xD8\xA7\xD9\u201E\xD9\x81\xD8\xA6\xD8\xA9 \xD8\xA3\xD9\u02C6 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAE\xD8\xAA\xD8\xA7\xD8\xB1 \xD9\u201E\xD9\u201E\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9." });
             }
             try {
-              const roomName = `\u{1F3AB}-${selectedType.emoji || "\u062A\u0643\u062A"}-${selectedType.name.toLowerCase().replace(/\s+/g, "-")}-${interaction.user.username.toLowerCase()}`;
+              const roomName = `-${selectedType.emoji || "\xD8\xAA\xD9\u0192\xD8\xAA"}-${selectedType.name.toLowerCase().replace(/\s+/g, "-")}-${interaction.user.username.toLowerCase()}`;
               const exists = interaction.guild?.channels.cache.find((c) => c.name === roomName);
               if (exists) {
-                return interaction.editReply({ content: `\u26A0\uFE0F \u0644\u062F\u064A\u0643 \u062A\u0630\u0643\u0631\u0629 \u062F\u0639\u0645 \u0641\u0646\u064A \u0645\u0641\u062A\u0648\u062D\u0629 \u0628\u0627\u0644\u0641\u0639\u0644 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645: ${exists}` });
+                return interaction.editReply({ content: `\xD9\u201E\xD8\xAF\xD9\u0160\xD9\u0192 \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 \xD8\xAF\xD8\xB9\xD9\u2026 \xD9\x81\xD9\u2020\xD9\u0160 \xD9\u2026\xD9\x81\xD8\xAA\xD9\u02C6\xD8\xAD\xD8\xA9 \xD8\xA8\xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD9\u201E \xD9\x81\xD9\u0160 \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026: ${exists}` });
               }
               const room = await interaction.guild?.channels.create({
                 name: roomName,
@@ -983,7 +983,7 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                   }
                 ]
               });
-              const categoryPrefix = selectedType.ticketCategoryName || ticket?.ticketCategoryName || "\u062A\u0630\u0627\u0643\u0631 \u0627\u0644\u062F\u0639\u0645 Open Tickets";
+              const categoryPrefix = selectedType.ticketCategoryName || ticket?.ticketCategoryName || "\xD8\xAA\xD8\xB0\xD8\xA7\xD9\u0192\xD8\xB1 \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD9\u2026 Open Tickets";
               let cat = interaction.guild?.channels.cache.get(categoryPrefix);
               if (!cat) {
                 cat = interaction.guild?.channels.cache.find((c) => c.name.toLowerCase().includes(categoryPrefix.toLowerCase()) && c.type === 4);
@@ -993,10 +993,10 @@ ${ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u
                 });
               }
               const closeRow = new ActionRowBuilder().addComponents(
-                new ButtonBuilder().setCustomId("close_ticket").setLabel("\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u{1F512} Close Ticket").setStyle(ButtonStyle.Danger)
+                new ButtonBuilder().setCustomId("close_ticket").setLabel("\xD8\xA5\xD8\xBA\xD9\u201E\xD8\xA7\xD9\u201A \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 Close Ticket").setStyle(ButtonStyle.Danger)
               );
-              const welcomeText = selectedType.welcomeMessage || ticket?.welcomeMessage || "\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0643 \u0643\u0627\u0628\u062A\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0642\u0631\u064A\u0628\u0627\u064B \u0628\u0645\u062C\u0631\u062F \u062A\u0648\u0641\u0631\u0647. \u064A\u0631\u062C\u0649 \u062A\u0648\u0636\u064A\u062D \u0627\u0633\u062A\u0641\u0633\u0627\u0631\u0643.";
-              const ticketEmbed = new EmbedBuilder().setTitle(`\u{1F3AB} \u062A\u0630\u0643\u0631\u0629 \u062C\u062F\u064A\u062F\u0629: ${selectedType.emoji || ""} ${selectedType.name}`).setDescription(`\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 \u064A\u0627 ${interaction.user}!
+              const welcomeText = selectedType.welcomeMessage || ticket?.welcomeMessage || "\xD8\xB3\xD9\u0160\xD8\xAA\xD9\u02C6\xD8\xA7\xD8\xB5\xD9\u201E \xD9\u2026\xD8\xB9\xD9\u0192 \xD9\u0192\xD8\xA7\xD8\xA8\xD8\xAA\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 \xD9\u201A\xD8\xB1\xD9\u0160\xD8\xA8\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u2026\xD8\xAC\xD8\xB1\xD8\xAF \xD8\xAA\xD9\u02C6\xD9\x81\xD8\xB1\xD9\u2021. \xD9\u0160\xD8\xB1\xD8\xAC\xD9\u2030 \xD8\xAA\xD9\u02C6\xD8\xB6\xD9\u0160\xD8\xAD \xD8\xA7\xD8\xB3\xD8\xAA\xD9\x81\xD8\xB3\xD8\xA7\xD8\xB1\xD9\u0192.";
+              const ticketEmbed = new EmbedBuilder().setTitle(`\xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF\xD8\xA9: ${selectedType.emoji || ""} ${selectedType.name}`).setDescription(`\xD9\u2026\xD8\xB1\xD8\xAD\xD8\xA8\xD8\xA7\xD9\u2039 \xD8\xA8\xD9\u0192 \xD9\u0160\xD8\xA7 ${interaction.user}!
 
 ${welcomeText}`).setColor(3447003).setTimestamp();
               if (ticket?.botName) ticketEmbed.setFooter({ text: ticket.botName });
@@ -1007,10 +1007,10 @@ ${welcomeText}`).setColor(3447003).setTimestamp();
                   components: [closeRow]
                 });
               }
-              await interaction.editReply({ content: `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u0629 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643 \u0628\u0646\u062C\u0627\u062D! \u062A\u0648\u062C\u0647 \u0625\u0644\u064A\u0647\u0627 \u0647\u0646\u0627: ${room}` });
+              await interaction.editReply({ content: `\xD8\xAA\xD9\u2026 \xD8\xA5\xD9\u2020\xD8\xB4\xD8\xA7\xD8\xA1 \xD8\xAA\xD8\xB0\xD9\u0192\xD8\xB1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xB9\xD9\u2026 \xD8\xA7\xD9\u201E\xD9\x81\xD9\u2020\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB5\xD8\xA9 \xD8\xA8\xD9\u0192 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD! \xD8\xAA\xD9\u02C6\xD8\xAC\xD9\u2021 \xD8\xA5\xD9\u201E\xD9\u0160\xD9\u2021\xD8\xA7 \xD9\u2021\xD9\u2020\xD8\xA7: ${room}` });
               addLiveBotLog(`New privatized Support Channel ticket room opened for: ${interaction.user.tag} in section [${selectedType.name}]`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0644\u0645 \u064A\u0645\u0644\u0643 \u0627\u0644\u0628\u0648\u062A \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0643\u0627\u0641\u064A\u0629 \u0644\u0625\u0646\u0634\u0627\u0621 \u0648\u0625\u0639\u062F\u0627\u062F \u063A\u0631\u0641 \u0627\u0644\u062A\u0630\u0627\u0643\u0631! \u0627\u0644\u062E\u0637\u0623: ${err.message}` });
+              await interaction.editReply({ content: `\xD9\u201E\xD9\u2026 \xD9\u0160\xD9\u2026\xD9\u201E\xD9\u0192 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u02C6\xD8\xAA \xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA7\xD8\xAA \xD9\u0192\xD8\xA7\xD9\x81\xD9\u0160\xD8\xA9 \xD9\u201E\xD8\xA5\xD9\u2020\xD8\xB4\xD8\xA7\xD8\xA1 \xD9\u02C6\xD8\xA5\xD8\xB9\xD8\xAF\xD8\xA7\xD8\xAF \xD8\xBA\xD8\xB1\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB0\xD8\xA7\xD9\u0192\xD8\xB1! \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xB7\xD8\xA3: ${err.message}` });
             }
             return;
           }
@@ -1019,12 +1019,12 @@ ${welcomeText}`).setColor(3447003).setTimestamp();
             const catId = values[0];
             const cat = rulesBot.categories?.find((c) => c.id === catId);
             if (!cat) {
-              return interaction.editReply({ content: "\u274C \u0627\u0644\u0642\u0633\u0645 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F." });
+              return interaction.editReply({ content: "\xD8\xA7\xD9\u201E\xD9\u201A\xD8\xB3\xD9\u2026 \xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD9\u02C6\xD8\xAC\xD9\u02C6\xD8\xAF." });
             }
-            const lawsIntro = `\u{1F4DC} **\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646 \u0648\u0627\u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u062A\u062D\u062A \u0645\u0633\u0645\u0649 [ ${cat.name} ]:**
+            const lawsIntro = `**\xD9\u201A\xD8\xA7\xD8\xA6\xD9\u2026\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u201A\xD9\u02C6\xD8\xA7\xD9\u2020\xD9\u0160\xD9\u2020 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA3\xD9\u2020\xD8\xB8\xD9\u2026\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9 \xD8\xAA\xD8\xAD\xD8\xAA \xD9\u2026\xD8\xB3\xD9\u2026\xD9\u2030 [ ${cat.name} ]:**
 
-` + cat.rules.map((rule, index) => `**\u0627\u0644\u0628\u0646\u062F (${index + 1}):** ${rule}`).join("\n\n");
-            const embed = new EmbedBuilder().setTitle(`${cat.icon || "\u{1F4DC}"} \u0644\u0627\u0626\u062D\u0629: ${cat.name}`).setDescription(lawsIntro || "\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u0646\u0648\u062F \u0645\u0636\u0627\u0641\u0629 \u0628\u062F\u0627\u062E\u0644 \u0647\u0630\u0647 \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u062D\u0627\u0644\u064A\u0627\u064B.").setColor(parseColor(rulesBot.embedColor, 10181046)).setTimestamp();
+` + cat.rules.map((rule, index) => `**\xD8\xA7\xD9\u201E\xD8\xA8\xD9\u2020\xD8\xAF (${index + 1}):** ${rule}`).join("\n\n");
+            const embed = new EmbedBuilder().setTitle(`${cat.icon || ""} \xD9\u201E\xD8\xA7\xD8\xA6\xD8\xAD\xD8\xA9: ${cat.name}`).setDescription(lawsIntro || "\xD9\u201E\xD8\xA7 \xD8\xAA\xD9\u02C6\xD8\xAC\xD8\xAF \xD8\xA8\xD9\u2020\xD9\u02C6\xD8\xAF \xD9\u2026\xD8\xB6\xD8\xA7\xD9\x81\xD8\xA9 \xD8\xA8\xD8\xAF\xD8\xA7\xD8\xAE\xD9\u201E \xD9\u2021\xD8\xB0\xD9\u2021 \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAC\xD9\u2026\xD9\u02C6\xD8\xB9\xD8\xA9 \xD8\xAD\xD8\xA7\xD9\u201E\xD9\u0160\xD8\xA7\xD9\u2039.").setColor(parseColor(rulesBot.embedColor, 10181046)).setTimestamp();
             if (rulesBot.botName) {
               embed.setFooter({ text: rulesBot.botName });
             }
@@ -1042,24 +1042,24 @@ ${welcomeText}`).setColor(3447003).setTimestamp();
               rQ.slice(0, 5).forEach((item, idx) => {
                 answers.push({
                   q: item,
-                  a: interaction.fields.getTextInputValue(`q_${idx}`) || "\u0628\u0644\u0627 \u0625\u062C\u0627\u0628\u0629"
+                  a: interaction.fields.getTextInputValue(`q_${idx}`) || "\xD8\xA8\xD9\u201E\xD8\xA7 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xA8\xD8\xA9"
                 });
               });
-              const embed = new EmbedBuilder().setTitle("\u26A1 \u0637\u0644\u0628 \u0639\u0636\u0648\u064A\u0629 \u062C\u062F\u064A\u062F \u0637\u0627\u0642\u0645 \u0627\u0644\u0625\u062F\u0627\u0631\u0629").setDescription(`\u062A\u0642\u062F\u0651\u0645 \u0627\u0644\u0633\u064A\u0631\u0629 \u0627\u0644\u0630\u0627\u062A\u064A\u0629 \u0628\u0648\u0627\u0633\u0637\u0629 \u0627\u0644\u0639\u0636\u0648: ${interaction.user} (${interaction.user.tag})
+              const embed = new EmbedBuilder().setTitle("\xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xB9\xD8\xB6\xD9\u02C6\xD9\u0160\xD8\xA9 \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF \xD8\xB7\xD8\xA7\xD9\u201A\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9").setDescription(`\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u2018\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB0\xD8\xA7\xD8\xAA\xD9\u0160\xD8\xA9 \xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xB7\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xB6\xD9\u02C6: ${interaction.user} (${interaction.user.tag})
 ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
               answers.forEach((ans, idx) => {
-                embed.addFields({ name: `\u{1F4CC} ${idx + 1}. ${ans.q}`, value: ans.a });
+                embed.addFields({ name: `${idx + 1}. ${ans.q}`, value: ans.a });
               });
               const row = new ActionRowBuilder().addComponents(
-                new ButtonBuilder().setCustomId(`staff_approve_${interaction.user.id}`).setLabel("\u0642\u0628\u0648\u0644 \u0627\u0644\u062A\u0639\u064A\u064A\u0646 \u2705 Approve").setStyle(ButtonStyle.Success),
-                new ButtonBuilder().setCustomId(`staff_reject_${interaction.user.id}`).setLabel("\u0631\u0641\u0636 \u0627\u0644\u062A\u0639\u064A\u064A\u0646 \u274C Reject").setStyle(ButtonStyle.Danger)
+                new ButtonBuilder().setCustomId(`staff_approve_${interaction.user.id}`).setLabel("\xD9\u201A\xD8\xA8\xD9\u02C6\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD9\u0160\xD9\u0160\xD9\u2020 Approve").setStyle(ButtonStyle.Success),
+                new ButtonBuilder().setCustomId(`staff_reject_${interaction.user.id}`).setLabel("\xD8\xB1\xD9\x81\xD8\xB6 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB9\xD9\u0160\xD9\u0160\xD9\u2020 Reject").setStyle(ButtonStyle.Danger)
               );
               let audit = null;
               if (staffApp?.reviewChannelId) {
                 audit = interaction.guild?.channels.cache.get(staffApp.reviewChannelId);
               }
               if (!audit) {
-                audit = interaction.guild?.channels.cache.find((c) => c.name.toLowerCase().includes("\u062A\u0642\u062F\u064A\u0645\u0627\u062A") || c.name.toLowerCase().includes("staff"));
+                audit = interaction.guild?.channels.cache.find((c) => c.name.toLowerCase().includes("\xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026\xD8\xA7\xD8\xAA") || c.name.toLowerCase().includes("staff"));
               }
               if (!audit) {
                 audit = interaction.guild?.channels.cache.find((c) => c.type === 0);
@@ -1067,10 +1067,10 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
               if (audit) {
                 await audit.send({ embeds: [embed], components: [row] });
               }
-              await interaction.editReply({ content: "\u2705 \u062A\u0645 \u062A\u0633\u064A\u064A\u0631 \u0637\u0644\u0628 \u062A\u0642\u062F\u064A\u0645\u0643 \u0628\u0646\u062C\u0627\u062D! \u0633\u064A\u062A\u0645 \u0645\u0631\u0627\u062C\u0639\u062A\u0647 \u0645\u0646 \u0642\u0628\u0644 \u0627\u0644\u0627\u0633\u062A\u062E\u0628\u0627\u0631\u0627\u062A \u0648\u0639\u0645\u062F\u0627\u0621 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0648\u0625\u0628\u0644\u0627\u063A\u0643 \u0628\u0627\u0644\u0646\u064A\u0627\u0628\u0629 \u0641\u064A \u0623\u0642\u0631\u0628 \u0648\u0642\u062A." });
+              await interaction.editReply({ content: "\xD8\xAA\xD9\u2026 \xD8\xAA\xD8\xB3\xD9\u0160\xD9\u0160\xD8\xB1 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026\xD9\u0192 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD! \xD8\xB3\xD9\u0160\xD8\xAA\xD9\u2026 \xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xAA\xD9\u2021 \xD9\u2026\xD9\u2020 \xD9\u201A\xD8\xA8\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD8\xAE\xD8\xA8\xD8\xA7\xD8\xB1\xD8\xA7\xD8\xAA \xD9\u02C6\xD8\xB9\xD9\u2026\xD8\xAF\xD8\xA7\xD8\xA1 \xD8\xA7\xD9\u201E\xD8\xB3\xD9\u0160\xD8\xB1\xD9\x81\xD8\xB1 \xD9\u02C6\xD8\xA5\xD8\xA8\xD9\u201E\xD8\xA7\xD8\xBA\xD9\u0192 \xD8\xA8\xD8\xA7\xD9\u201E\xD9\u2020\xD9\u0160\xD8\xA7\xD8\xA8\xD8\xA9 \xD9\x81\xD9\u0160 \xD8\xA3\xD9\u201A\xD8\xB1\xD8\xA8 \xD9\u02C6\xD9\u201A\xD8\xAA." });
               addLiveBotLog(`Staff Recruiting questionnaire answers captured for applicant: ${interaction.user.tag}`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0639\u0630\u0631\u0627\u064B \u0644\u0645 \u062A\u0643\u062A\u0645\u0644 \u0639\u0645\u0644\u064A\u0629 \u0627\u0644\u062A\u0633\u0644\u064A\u0645: ${err.message}` });
+              await interaction.editReply({ content: `\xD8\xB9\xD8\xB0\xD8\xB1\xD8\xA7\xD9\u2039 \xD9\u201E\xD9\u2026 \xD8\xAA\xD9\u0192\xD8\xAA\xD9\u2026\xD9\u201E \xD8\xB9\xD9\u2026\xD9\u201E\xD9\u0160\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB3\xD9\u201E\xD9\u0160\xD9\u2026: ${err.message}` });
             }
             return;
           }
@@ -1079,11 +1079,11 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
             try {
               const text = interaction.fields.getTextInputValue("suggestion_text_input");
               if (!text || text.trim().length === 0) {
-                return interaction.editReply({ content: "\u274C \u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0631\u0633\u0627\u0644 \u0627\u0642\u062A\u0631\u0627\u062D \u0641\u0627\u0631\u063A." });
+                return interaction.editReply({ content: "\xD9\u201E\xD8\xA7 \xD9\u0160\xD9\u2026\xD9\u0192\xD9\u2020 \xD8\xA5\xD8\xB1\xD8\xB3\xD8\xA7\xD9\u201E \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD \xD9\x81\xD8\xA7\xD8\xB1\xD8\xBA." });
               }
-              const suggestEmbed = new EmbedBuilder().setTitle("\u{1F4A1} \u0627\u0642\u062A\u0631\u0627\u062D \u062C\u062F\u064A\u062F | New Suggestion").setDescription(text).setColor(parseColor(suggestion.embedColor, 15859727)).setTimestamp();
+              const suggestEmbed = new EmbedBuilder().setTitle("\xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF | New Suggestion").setDescription(text).setColor(parseColor(suggestion.embedColor, 15859727)).setTimestamp();
               if (suggestion.anonymous) {
-                suggestEmbed.setAuthor({ name: "\u0639\u0636\u0648 \u0645\u0633\u0627\u0647\u0645 | Anonymous Member" });
+                suggestEmbed.setAuthor({ name: "\xD8\xB9\xD8\xB6\xD9\u02C6 \xD9\u2026\xD8\xB3\xD8\xA7\xD9\u2021\xD9\u2026 | Anonymous Member" });
               } else {
                 suggestEmbed.setAuthor({
                   name: interaction.user.tag,
@@ -1115,9 +1115,9 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
               const sentMsg = await targetChannel.send({ embeds: [suggestEmbed] });
               addLiveBotLog(`Generated fresh suggestion embed from ${suggestion.anonymous ? "Anonymous" : interaction.user.tag} in channel ${targetChannel.name || "Current Channel"}.`, "EVENT");
               if (suggestion.autoReact) {
-                await sentMsg.react("\u{1F44D}").catch(() => {
+                await sentMsg.react("").catch(() => {
                 });
-                await sentMsg.react("\u{1F44E}").catch(() => {
+                await sentMsg.react("").catch(() => {
                 });
               }
               if (!suggestion.suggestionsList) suggestion.suggestionsList = [];
@@ -1131,9 +1131,9 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
                 status: "pending",
                 timestamp: (/* @__PURE__ */ new Date()).toLocaleTimeString()
               });
-              await interaction.editReply({ content: `\u2705 \u062A\u0645 \u062A\u0642\u062F\u064A\u0645 \u0627\u0642\u062A\u0631\u0627\u062D\u0643 \u0628\u0646\u062C\u0627\u062D \u0641\u064A \u0642\u0646\u0627\u0629 ${targetChannel}!` });
+              await interaction.editReply({ content: `\xD8\xAA\xD9\u2026 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD\xD9\u0192 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD \xD9\x81\xD9\u0160 \xD9\u201A\xD9\u2020\xD8\xA7\xD8\xA9 ${targetChannel}!` });
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0639\u0630\u0631\u0627\u064B \u0644\u0645 \u062A\u0643\u062A\u0645\u0644 \u0639\u0645\u0644\u064A\u0629 \u062A\u0642\u062F\u064A\u0645 \u0627\u0644\u0627\u0642\u062A\u0631\u0627\u062D: ${err.message}` });
+              await interaction.editReply({ content: `\xD8\xB9\xD8\xB0\xD8\xB1\xD8\xA7\xD9\u2039 \xD9\u201E\xD9\u2026 \xD8\xAA\xD9\u0192\xD8\xAA\xD9\u2026\xD9\u201E \xD8\xB9\xD9\u2026\xD9\u201E\xD9\u0160\xD8\xA9 \xD8\xAA\xD9\u201A\xD8\xAF\xD9\u0160\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xA7\xD9\u201A\xD8\xAA\xD8\xB1\xD8\xA7\xD8\xAD: ${err.message}` });
             }
             return;
           }
@@ -1141,20 +1141,20 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
             await interaction.deferReply({ ephemeral: true });
             try {
               const leaveReason = interaction.fields.getTextInputValue("leave_reason");
-              const embed = new EmbedBuilder().setTitle("\u{1F334} \u0637\u0644\u0628 \u0625\u062C\u0627\u0632\u0629 \u0625\u062F\u0627\u0631\u064A\u0629 \u0645\u0624\u0642\u062A\u0629 \u062C\u062F\u064A\u062F").setDescription(`\u0642\u062F\u0651\u0645 \u0628\u0648\u0627\u0633\u0637\u0629 \u0627\u0644\u0645\u0648\u0638\u0641 \u0627\u0644\u0625\u062F\u0627\u0631\u064A: ${interaction.user} (${interaction.user.tag})`).setColor(3447003).addFields(
-                { name: "\u{1F3F7}\uFE0F \u0646\u0648\u0639 \u0627\u0644\u062A\u0645\u0627\u0633", value: "\u0625\u062C\u0627\u0632\u0629 \u0645\u0624\u0642\u062A\u0629 \u{1F334}", inline: true },
-                { name: "\u{1F4DD} \u0634\u0631\u062D \u0627\u0644\u0623\u0633\u0628\u0627\u0628 \u0648\u0627\u0644\u0645\u062F\u0629", value: leaveReason || "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F", inline: false }
+              const embed = new EmbedBuilder().setTitle("\xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9 \xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9 \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF").setDescription(`\xD9\u201A\xD8\xAF\xD9\u2018\xD9\u2026 \xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xB7\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xB8\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160: ${interaction.user} (${interaction.user.tag})`).setColor(3447003).addFields(
+                { name: "\xD9\u2020\xD9\u02C6\xD8\xB9 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u2026\xD8\xA7\xD8\xB3", value: "\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD9\u2026\xD8\xA4\xD9\u201A\xD8\xAA\xD8\xA9", inline: true },
+                { name: "\xD8\xB4\xD8\xB1\xD8\xAD \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB3\xD8\xA8\xD8\xA7\xD8\xA8 \xD9\u02C6\xD8\xA7\xD9\u201E\xD9\u2026\xD8\xAF\xD8\xA9", value: leaveReason || "\xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xAD\xD8\xAF\xD8\xAF", inline: false }
               ).setTimestamp();
               const row = new ActionRowBuilder().addComponents(
-                new ButtonBuilder().setCustomId(`hr_approve_leave_${interaction.user.id}`).setLabel("\u0645\u0648\u0627\u0641\u0642 \u0639\u0644\u064A\u0647\u0627 \u2705 Accept").setStyle(ButtonStyle.Success),
-                new ButtonBuilder().setCustomId(`hr_reject_leave_${interaction.user.id}`).setLabel("\u0645\u0631\u0641\u0648\u0636\u0629 \u274C Dismiss").setStyle(ButtonStyle.Danger)
+                new ButtonBuilder().setCustomId(`hr_approve_leave_${interaction.user.id}`).setLabel("\xD9\u2026\xD9\u02C6\xD8\xA7\xD9\x81\xD9\u201A \xD8\xB9\xD9\u201E\xD9\u0160\xD9\u2021\xD8\xA7 Accept").setStyle(ButtonStyle.Success),
+                new ButtonBuilder().setCustomId(`hr_reject_leave_${interaction.user.id}`).setLabel("\xD9\u2026\xD8\xB1\xD9\x81\xD9\u02C6\xD8\xB6\xD8\xA9 Dismiss").setStyle(ButtonStyle.Danger)
               );
               let hrLogs = null;
               if (leaveConfig?.reviewChannelId) {
                 hrLogs = interaction.guild?.channels.cache.get(leaveConfig.reviewChannelId);
               }
               if (!hrLogs) {
-                hrLogs = interaction.guild?.channels.cache.find((c) => c.name.includes("\u0625\u062C\u0627\u0632\u0629") || c.name.includes("hr"));
+                hrLogs = interaction.guild?.channels.cache.find((c) => c.name.includes("\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9") || c.name.includes("hr"));
               }
               if (!hrLogs) {
                 hrLogs = interaction.guild?.channels.cache.find((c) => c.type === 0);
@@ -1162,10 +1162,10 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
               if (hrLogs) {
                 await hrLogs.send({ embeds: [embed], components: [row] });
               }
-              await interaction.editReply({ content: "\u2705 \u062A\u0645 \u0625\u062D\u0627\u0644\u0629 \u0637\u0644\u0628 \u0627\u0644\u0625\u062C\u0627\u0632\u0629 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0644\u062C\u0647\u0627\u0632 \u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0627\u0644\u0628\u0634\u0631\u064A\u0629 \u0628\u0646\u062C\u0627\u062D \u0648\u0645\u0631\u0627\u062C\u0639\u062A\u0647 \u062C\u0627\u0631\u064A\u0629!" });
+              await interaction.editReply({ content: "\xD8\xAA\xD9\u2026 \xD8\xA5\xD8\xAD\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB5 \xD8\xA8\xD9\u0192 \xD9\u201E\xD8\xAC\xD9\u2021\xD8\xA7\xD8\xB2 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xA7\xD8\xB1\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xA8\xD8\xB4\xD8\xB1\xD9\u0160\xD8\xA9 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD \xD9\u02C6\xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xAA\xD9\u2021 \xD8\xAC\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9!" });
               addLiveBotLog(`Employee HR Leave request submission dispatched: ${interaction.user.tag}`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0639\u0637\u0644 \u0641\u064A \u0627\u0644\u0628\u062B: ${err.message}` });
+              await interaction.editReply({ content: `\xD8\xB9\xD8\xB7\xD9\u201E \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA8\xD8\xAB: ${err.message}` });
             }
             return;
           }
@@ -1173,20 +1173,20 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
             await interaction.deferReply({ ephemeral: true });
             try {
               const resignReason = interaction.fields.getTextInputValue("resignation_reason");
-              const embed = new EmbedBuilder().setTitle("\u{1F6AA} \u0637\u0644\u0628 \u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0625\u062F\u0627\u0631\u064A\u0629 \u0631\u0633\u0645\u064A\u0629 \u062C\u062F\u064A\u062F").setDescription(`\u0642\u062F\u0651\u0645 \u0628\u0648\u0627\u0633\u0637\u0629 \u0627\u0644\u0645\u0648\u0638\u0641 \u0627\u0644\u0625\u062F\u0627\u0631\u064A: ${interaction.user} (${interaction.user.tag})`).setColor(15158332).addFields(
-                { name: "\u{1F3F7}\uFE0F \u0646\u0648\u0639 \u0627\u0644\u062A\u0645\u0627\u0633", value: "\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0631\u0633\u0645\u064A\u0629 \u{1F6AA}", inline: true },
-                { name: "\u{1F4DD} \u0634\u0631\u062D \u0627\u0644\u0623\u0633\u0628\u0627\u0628 \u0648\u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0628\u0627\u0644\u062A\u0633\u0644\u064A\u0645", value: resignReason || "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F", inline: false }
+              const embed = new EmbedBuilder().setTitle("\xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160\xD8\xA9 \xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9 \xD8\xAC\xD8\xAF\xD9\u0160\xD8\xAF").setDescription(`\xD9\u201A\xD8\xAF\xD9\u2018\xD9\u2026 \xD8\xA8\xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xB7\xD8\xA9 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\u02C6\xD8\xB8\xD9\x81 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD9\u0160: ${interaction.user} (${interaction.user.tag})`).setColor(15158332).addFields(
+                { name: "\xD9\u2020\xD9\u02C6\xD8\xB9 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u2026\xD8\xA7\xD8\xB3", value: "\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xB1\xD8\xB3\xD9\u2026\xD9\u0160\xD8\xA9", inline: true },
+                { name: "\xD8\xB4\xD8\xB1\xD8\xAD \xD8\xA7\xD9\u201E\xD8\xA3\xD8\xB3\xD8\xA8\xD8\xA7\xD8\xA8 \xD9\u02C6\xD8\xA7\xD9\u201E\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB2\xD8\xA7\xD9\u2026 \xD8\xA8\xD8\xA7\xD9\u201E\xD8\xAA\xD8\xB3\xD9\u201E\xD9\u0160\xD9\u2026", value: resignReason || "\xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xAD\xD8\xAF\xD8\xAF", inline: false }
               ).setTimestamp();
               const row = new ActionRowBuilder().addComponents(
-                new ButtonBuilder().setCustomId(`hr_approve_resignation_${interaction.user.id}`).setLabel("\u0645\u0648\u0627\u0641\u0642\u0629 \u0648\u0627\u0639\u062A\u0645\u0627\u062F \u0648\u0628\u062F\u0621 \u0633\u062D\u0628 \u0627\u0644\u0631\u062A\u0628 \u{1F6AA} Approve & Demote").setStyle(ButtonStyle.Success),
-                new ButtonBuilder().setCustomId(`hr_reject_resignation_${interaction.user.id}`).setLabel("\u0645\u0631\u0641\u0648\u0636\u0629 \u274C Dismiss").setStyle(ButtonStyle.Danger)
+                new ButtonBuilder().setCustomId(`hr_approve_resignation_${interaction.user.id}`).setLabel("\xD9\u2026\xD9\u02C6\xD8\xA7\xD9\x81\xD9\u201A\xD8\xA9 \xD9\u02C6\xD8\xA7\xD8\xB9\xD8\xAA\xD9\u2026\xD8\xA7\xD8\xAF \xD9\u02C6\xD8\xA8\xD8\xAF\xD8\xA1 \xD8\xB3\xD8\xAD\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xB1\xD8\xAA\xD8\xA8 Approve & Demote").setStyle(ButtonStyle.Success),
+                new ButtonBuilder().setCustomId(`hr_reject_resignation_${interaction.user.id}`).setLabel("\xD9\u2026\xD8\xB1\xD9\x81\xD9\u02C6\xD8\xB6\xD8\xA9 Dismiss").setStyle(ButtonStyle.Danger)
               );
               let hrLogs = null;
               if (leaveConfig?.reviewChannelId) {
                 hrLogs = interaction.guild?.channels.cache.get(leaveConfig.reviewChannelId);
               }
               if (!hrLogs) {
-                hrLogs = interaction.guild?.channels.cache.find((c) => c.name.includes("\u0625\u062C\u0627\u0632\u0629") || c.name.includes("hr"));
+                hrLogs = interaction.guild?.channels.cache.find((c) => c.name.includes("\xD8\xA5\xD8\xAC\xD8\xA7\xD8\xB2\xD8\xA9") || c.name.includes("hr"));
               }
               if (!hrLogs) {
                 hrLogs = interaction.guild?.channels.cache.find((c) => c.type === 0);
@@ -1194,10 +1194,10 @@ ID: \`${interaction.user.id}\``).setColor(3447003).setTimestamp();
               if (hrLogs) {
                 await hrLogs.send({ embeds: [embed], components: [row] });
               }
-              await interaction.editReply({ content: "\u2705 \u062A\u0645 \u0625\u062D\u0627\u0644\u0629 \u0637\u0644\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0627\u0644\u0629 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0644\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u0644\u064A\u0627 \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0648\u0633\u062D\u0628 \u0627\u0644\u062A\u0643\u0627\u0644\u064A\u0641." });
+              await interaction.editReply({ content: "\xD8\xAA\xD9\u2026 \xD8\xA5\xD8\xAD\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xB7\xD9\u201E\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD9\u201A\xD8\xA7\xD9\u201E\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xAE\xD8\xA7\xD8\xB5 \xD8\xA8\xD9\u0192 \xD9\u201E\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xB9\xD9\u201E\xD9\u0160\xD8\xA7 \xD9\u201E\xD9\u201E\xD9\u2026\xD8\xB1\xD8\xA7\xD8\xAC\xD8\xB9\xD8\xA9 \xD9\u02C6\xD8\xB3\xD8\xAD\xD8\xA8 \xD8\xA7\xD9\u201E\xD8\xAA\xD9\u0192\xD8\xA7\xD9\u201E\xD9\u0160\xD9\x81." });
               addLiveBotLog(`Employee HR Resignation request submission dispatched: ${interaction.user.tag}`, "EVENT");
             } catch (err) {
-              await interaction.editReply({ content: `\u274C \u0639\u0637\u0644 \u0641\u064A \u0627\u0644\u0628\u062B: ${err.message}` });
+              await interaction.editReply({ content: `\xD8\xB9\xD8\xB7\xD9\u201E \xD9\x81\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xA8\xD8\xAB: ${err.message}` });
             }
             return;
           }
@@ -1267,7 +1267,7 @@ async function startServer() {
         const fallbackReplies = [
           `beep boop! I am ${botName || "Discord Bot"}. I heard you say: "${message}". Please configure your GEMINI_API_KEY in the Settings panel to enable real-time artificial intelligence dialogues!`,
           `Hello! I'm acting under my "${personality || "Default"}" programming. To ignite my fully independent AI synapses, link your Gemini API key in AI Studio.`,
-          `Processing command... \u{1F916} System intact! Direct integrations can be enabled securely through your workspace's Settings menu.`
+          `Processing command... System intact! Direct integrations can be enabled securely through your workspace's Settings menu.`
         ];
         const randomReply = fallbackReplies[Math.floor(Math.random() * fallbackReplies.length)];
         return res.json({ reply: randomReply, isSimulated: true });
@@ -1348,22 +1348,22 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     }
     const cleanKey = (subscriptionKey || "").toString().trim().toUpperCase();
     if (!cleanKey) {
-      return res.status(403).json({ status: "error", message: "\u064A\u062C\u0628 \u0625\u062F\u062E\u0627\u0644 \u0643\u0648\u062F \u0627\u0634\u062A\u0631\u0627\u0643 \u0646\u0634\u0637 \u0644\u062A\u0641\u0639\u064A\u0644\u0647 \u0648\u0627\u0633\u062A\u0636\u0627\u0641\u062A\u0647 \u0623\u0648\u0646\u0644\u0627\u064A\u0646!" });
+      return res.status(403).json({ status: "error", message: "\xD9\u0160\xD8\xAC\xD8\xA8 \xD8\xA5\xD8\xAF\xD8\xAE\xD8\xA7\xD9\u201E \xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192 \xD9\u2020\xD8\xB4\xD8\xB7 \xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E\xD9\u2021 \xD9\u02C6\xD8\xA7\xD8\xB3\xD8\xAA\xD8\xB6\xD8\xA7\xD9\x81\xD8\xAA\xD9\u2021 \xD8\xA3\xD9\u02C6\xD9\u2020\xD9\u201E\xD8\xA7\xD9\u0160\xD9\u2020!" });
     }
     const subData = loadSubscriptions();
     const foundKey = subData.keys.find((k) => k.key.toUpperCase() === cleanKey);
     if (!foundKey) {
-      return res.status(403).json({ status: "error", message: "\u0643\u0648\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0627\u0644\u0645\u064F\u062F\u062E\u0644 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D \u0623\u0648 \u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u062C\u062F \u0628\u0633\u062C\u0644\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0636\u0627\u0641\u0629!" });
+      return res.status(403).json({ status: "error", message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\x8F\xD8\xAF\xD8\xAE\xD9\u201E \xD8\xBA\xD9\u0160\xD8\xB1 \xD8\xB5\xD8\xAD\xD9\u0160\xD8\xAD \xD8\xA3\xD9\u02C6 \xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xAA\xD9\u02C6\xD8\xA7\xD8\xAC\xD8\xAF \xD8\xA8\xD8\xB3\xD8\xAC\xD9\u201E\xD8\xA7\xD8\xAA \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB3\xD8\xAA\xD8\xB6\xD8\xA7\xD9\x81\xD8\xA9!" });
     }
     if (foundKey.status === "expired") {
-      return res.status(403).json({ status: "error", message: "\u0643\u0648\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0647\u0630\u0627 \u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u064A\u062C\u0627\u0631\u0647 \u0628\u0627\u0644\u0641\u0639\u0644!" });
+      return res.status(403).json({ status: "error", message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192 \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u2020\xD8\xAA\xD9\u2021\xD8\xAA \xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA9 \xD8\xA5\xD9\u0160\xD8\xAC\xD8\xA7\xD8\xB1\xD9\u2021 \xD8\xA8\xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD9\u201E!" });
     }
     if (foundKey.status === "active" && foundKey.expiresAt && foundKey.expiresAt !== "lifetime") {
       const expDate = new Date(foundKey.expiresAt);
       if (expDate.getTime() < Date.now()) {
         foundKey.status = "expired";
         saveSubscriptions(subData);
-        return res.status(403).json({ status: "error", message: "\u0643\u0648\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0645\u0646\u062A\u0647\u064A \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629!" });
+        return res.status(403).json({ status: "error", message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192 \xD9\u2026\xD9\u2020\xD8\xAA\xD9\u2021\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA9!" });
       }
     }
     if (foundKey.status === "unused") {
@@ -1410,13 +1410,13 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
   app.get("/api/subscription/validate", (req, res) => {
     const { key } = req.query;
     if (!key) {
-      return res.status(400).json({ valid: false, message: "\u0627\u0644\u0643\u0648\u062F \u0645\u0637\u0644\u0648\u0628" });
+      return res.status(400).json({ valid: false, message: "\xD8\xA7\xD9\u201E\xD9\u0192\xD9\u02C6\xD8\xAF \xD9\u2026\xD8\xB7\xD9\u201E\xD9\u02C6\xD8\xA8" });
     }
     const subData = loadSubscriptions();
     const cleanKey = key.toString().trim().toUpperCase();
     const found = subData.keys.find((k) => k.key.toUpperCase() === cleanKey);
     if (!found) {
-      return res.json({ valid: false, message: "\u0643\u0648\u062F \u0627\u0644\u062A\u0641\u0639\u064A\u0644 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D \u0623\u0648 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F!" });
+      return res.json({ valid: false, message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD8\xBA\xD9\u0160\xD8\xB1 \xD8\xB5\xD8\xA7\xD9\u201E\xD8\xAD \xD8\xA3\xD9\u02C6 \xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD9\u02C6\xD8\xAC\xD9\u02C6\xD8\xAF!" });
     }
     if (found.status === "active" && found.expiresAt && found.expiresAt !== "lifetime") {
       const expDate = new Date(found.expiresAt);
@@ -1426,7 +1426,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
       }
     }
     if (found.status === "expired") {
-      return res.json({ valid: false, status: "expired", message: "\u0643\u0648\u062F \u0627\u0644\u062A\u0641\u0639\u064A\u0644 \u0647\u0630\u0627 \u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0647!" });
+      return res.json({ valid: false, status: "expired", message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u2020\xD8\xAA\xD9\u2021\xD9\u2030 \xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192\xD9\u2021!" });
     }
     return res.json({
       valid: true,
@@ -1443,22 +1443,22 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
   app.post("/api/subscription/activate", (req, res) => {
     const { key, clientId } = req.body;
     if (!key) {
-      return res.status(400).json({ status: "error", message: "\u0627\u0644\u0631\u062C\u0627\u0621 \u0625\u062F\u062E\u0627\u0644 \u0643\u0648\u062F \u0627\u0644\u062A\u0641\u0639\u064A\u0644" });
+      return res.status(400).json({ status: "error", message: "\xD8\xA7\xD9\u201E\xD8\xB1\xD8\xAC\xD8\xA7\xD8\xA1 \xD8\xA5\xD8\xAF\xD8\xAE\xD8\xA7\xD9\u201E \xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E" });
     }
     const subData = loadSubscriptions();
     const cleanKey = key.toString().trim().toUpperCase();
     const index = subData.keys.findIndex((k) => k.key.toUpperCase() === cleanKey);
     if (index === -1) {
-      return res.status(404).json({ status: "error", message: "\u0643\u0648\u062F \u0627\u0644\u062A\u0641\u0639\u064A\u0644 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D!" });
+      return res.status(404).json({ status: "error", message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD8\xBA\xD9\u0160\xD8\xB1 \xD8\xB5\xD8\xAD\xD9\u0160\xD8\xAD!" });
     }
     const found = subData.keys[index];
     if (found.status === "expired") {
-      return res.status(400).json({ status: "error", message: "\u0643\u0648\u062F \u0627\u0644\u062A\u0641\u0639\u064A\u0644 \u0647\u0630\u0627 \u0645\u0646\u062A\u0647\u064A \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629 \u0628\u0627\u0644\u0641\u0639\u0644!" });
+      return res.status(400).json({ status: "error", message: "\xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD9\u2021\xD8\xB0\xD8\xA7 \xD9\u2026\xD9\u2020\xD8\xAA\xD9\u2021\xD9\u0160 \xD8\xA7\xD9\u201E\xD8\xB5\xD9\u201E\xD8\xA7\xD8\xAD\xD9\u0160\xD8\xA9 \xD8\xA8\xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD9\u201E!" });
     }
     if (found.status === "active") {
       return res.json({
         status: "success",
-        message: "\u0647\u0630\u0627 \u0627\u0644\u0643\u0648\u062F \u0645\u0641\u0639\u0644 \u0648\u0646\u0634\u0637 \u0628\u0627\u0644\u0641\u0639\u0644!",
+        message: "\xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA7\xD9\u201E\xD9\u0192\xD9\u02C6\xD8\xAF \xD9\u2026\xD9\x81\xD8\xB9\xD9\u201E \xD9\u02C6\xD9\u2020\xD8\xB4\xD8\xB7 \xD8\xA8\xD8\xA7\xD9\u201E\xD9\x81\xD8\xB9\xD9\u201E!",
         data: {
           ...found,
           allowedModules: found.allowedModules || ALL_SYSTEM_MODULES
@@ -1480,7 +1480,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     saveSubscriptions(subData);
     return res.json({
       status: "success",
-      message: `\u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0646\u062C\u0627\u062D \u0644\u0645\u062F\u0629 (${found.duration})!`,
+      message: `\xD8\xAA\xD9\u2026 \xD8\xAA\xD9\x81\xD8\xB9\xD9\u0160\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD \xD9\u201E\xD9\u2026\xD8\xAF\xD8\xA9 (${found.duration})!`,
       data: {
         ...found,
         allowedModules: found.allowedModules || ALL_SYSTEM_MODULES
@@ -1490,19 +1490,19 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
   app.post("/api/subscription/admin/login", (req, res) => {
     const { code } = req.body;
     if (!code) {
-      return res.status(400).json({ success: false, message: "\u0631\u0645\u0632 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0645\u0637\u0644\u0648\u0628" });
+      return res.status(400).json({ success: false, message: "\xD8\xB1\xD9\u2026\xD8\xB2 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 \xD9\u2026\xD8\xB7\xD9\u201E\xD9\u02C6\xD8\xA8" });
     }
     const subData = loadSubscriptions();
     if (code.toString().trim() === subData.masterCode) {
-      return res.json({ success: true, message: "\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0643\u0645\u0633\u0624\u0648\u0644 \u0628\u0646\u062C\u0627\u062D" });
+      return res.json({ success: true, message: "\xD8\xAA\xD9\u2026 \xD8\xAA\xD8\xB3\xD8\xAC\xD9\u0160\xD9\u201E \xD8\xA7\xD9\u201E\xD8\xAF\xD8\xAE\xD9\u02C6\xD9\u201E \xD9\u0192\xD9\u2026\xD8\xB3\xD8\xA4\xD9\u02C6\xD9\u201E \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD" });
     }
-    return res.status(401).json({ success: false, message: "\u0631\u0645\u0632 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D!" });
+    return res.status(401).json({ success: false, message: "\xD8\xB1\xD9\u2026\xD8\xB2 \xD8\xA7\xD9\u201E\xD8\xA5\xD8\xAF\xD8\xA7\xD8\xB1\xD8\xA9 \xD8\xBA\xD9\u0160\xD8\xB1 \xD8\xB5\xD8\xAD\xD9\u0160\xD8\xAD!" });
   });
   app.post("/api/subscription/admin/keys", (req, res) => {
     const { adminCode } = req.body;
     const subData = loadSubscriptions();
     if (!adminCode || adminCode.toString().trim() !== subData.masterCode) {
-      return res.status(403).json({ status: "error", message: "\u063A\u064A\u0631 \u0645\u0635\u0631\u062D \u0644\u0643 \u0628\u0627\u0633\u062A\u0639\u0631\u0627\u0636 \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D!" });
+      return res.status(403).json({ status: "error", message: "\xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xB5\xD8\xB1\xD8\xAD \xD9\u201E\xD9\u0192 \xD8\xA8\xD8\xA7\xD8\xB3\xD8\xAA\xD8\xB9\xD8\xB1\xD8\xA7\xD8\xB6 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\x81\xD8\xA7\xD8\xAA\xD9\u0160\xD8\xAD!" });
     }
     let changed = false;
     subData.keys.forEach((key) => {
@@ -1530,7 +1530,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const { adminCode, count, duration, note, allowedModules } = req.body;
     const subData = loadSubscriptions();
     if (!adminCode || adminCode.toString().trim() !== subData.masterCode) {
-      return res.status(403).json({ status: "error", message: "\u063A\u064A\u0631 \u0645\u0635\u0631\u062D \u0644\u0643 \u0628\u062A\u0648\u0644\u064A\u062F \u0645\u0641\u0627\u062A\u064A\u062D!" });
+      return res.status(403).json({ status: "error", message: "\xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xB5\xD8\xB1\xD8\xAD \xD9\u201E\xD9\u0192 \xD8\xA8\xD8\xAA\xD9\u02C6\xD9\u201E\xD9\u0160\xD8\xAF \xD9\u2026\xD9\x81\xD8\xA7\xD8\xAA\xD9\u0160\xD8\xAD!" });
     }
     const numCount = parseInt(count) || 1;
     const selectedDuration = duration || "30 Days";
@@ -1554,7 +1554,7 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     saveSubscriptions(subData);
     return res.json({
       status: "success",
-      message: `\u062A\u0645 \u062A\u0648\u0644\u064A\u062F \u0639\u062F\u062F ${numCount} \u0645\u0646 \u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0628\u0646\u062C\u0627\u062D.`,
+      message: `\xD8\xAA\xD9\u2026 \xD8\xAA\xD9\u02C6\xD9\u201E\xD9\u0160\xD8\xAF \xD8\xB9\xD8\xAF\xD8\xAF ${numCount} \xD9\u2026\xD9\u2020 \xD8\xA7\xD9\u201E\xD8\xA3\xD9\u0192\xD9\u02C6\xD8\xA7\xD8\xAF \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD.`,
       keys: generated
     });
   });
@@ -1562,17 +1562,17 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     const { adminCode, keyToDelete } = req.body;
     const subData = loadSubscriptions();
     if (!adminCode || adminCode.toString().trim() !== subData.masterCode) {
-      return res.status(403).json({ status: "error", message: "\u063A\u064A\u0631 \u0645\u0635\u0631\u062D \u0644\u0643 \u0628\u062D\u0630\u0641 \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D!" });
+      return res.status(403).json({ status: "error", message: "\xD8\xBA\xD9\u0160\xD8\xB1 \xD9\u2026\xD8\xB5\xD8\xB1\xD8\xAD \xD9\u201E\xD9\u0192 \xD8\xA8\xD8\xAD\xD8\xB0\xD9\x81 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\x81\xD8\xA7\xD8\xAA\xD9\u0160\xD8\xAD!" });
     }
     const filtered = subData.keys.filter((k) => k.key.toUpperCase() !== keyToDelete.toString().trim().toUpperCase());
     if (filtered.length === subData.keys.length) {
-      return res.status(404).json({ status: "error", message: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0645\u0641\u062A\u0627\u062D \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u062A\u062F\u0645\u064A\u0631\u0647" });
+      return res.status(404).json({ status: "error", message: "\xD9\u201E\xD9\u2026 \xD9\u0160\xD8\xAA\xD9\u2026 \xD8\xA7\xD9\u201E\xD8\xB9\xD8\xAB\xD9\u02C6\xD8\xB1 \xD8\xB9\xD9\u201E\xD9\u2030 \xD8\xA7\xD9\u201E\xD9\u2026\xD9\x81\xD8\xAA\xD8\xA7\xD8\xAD \xD8\xA7\xD9\u201E\xD9\u2026\xD8\xB7\xD9\u201E\xD9\u02C6\xD8\xA8 \xD8\xAA\xD8\xAF\xD9\u2026\xD9\u0160\xD8\xB1\xD9\u2021" });
     }
     subData.keys = filtered;
     saveSubscriptions(subData);
     return res.json({
       status: "success",
-      message: "\u062A\u0645 \u062A\u062F\u0645\u064A\u0631 \u0648\u062D\u0630\u0641 \u0643\u0648\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0647\u0630\u0627 \u0628\u0646\u062C\u0627\u062D \u0645\u0646 \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A!"
+      message: "\xD8\xAA\xD9\u2026 \xD8\xAA\xD8\xAF\xD9\u2026\xD9\u0160\xD8\xB1 \xD9\u02C6\xD8\xAD\xD8\xB0\xD9\x81 \xD9\u0192\xD9\u02C6\xD8\xAF \xD8\xA7\xD9\u201E\xD8\xA7\xD8\xB4\xD8\xAA\xD8\xB1\xD8\xA7\xD9\u0192 \xD9\u2021\xD8\xB0\xD8\xA7 \xD8\xA8\xD9\u2020\xD8\xAC\xD8\xA7\xD8\xAD \xD9\u2026\xD9\u2020 \xD9\u201A\xD8\xA7\xD8\xB9\xD8\xAF\xD8\xA9 \xD8\xA7\xD9\u201E\xD8\xA8\xD9\u0160\xD8\xA7\xD9\u2020\xD8\xA7\xD8\xAA!"
     });
   });
   if (process.env.NODE_ENV !== "production") {
@@ -1583,7 +1583,16 @@ Respond in a friendly, conversational, authentic Discord user/bot tone. Use Disc
     app.use(vite.middlewares);
   } else {
     const distPath = import_path.default.join(process.cwd(), "dist");
-    app.use(import_express.default.static(distPath));
+    app.use(import_express.default.static(distPath, {
+      maxAge: "1y",
+      immutable: true,
+      etag: true,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith(".html")) {
+          res.setHeader("Cache-Control", "no-cache");
+        }
+      }
+    }));
     app.get("*", (req, res) => {
       res.sendFile(import_path.default.join(distPath, "index.html"));
     });

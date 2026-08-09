@@ -3,7 +3,7 @@ import { BotConfig, BotCommand, WelcomeConfig, TicketConfig, StaffAppConfig, Sec
 import { generateProjectFiles, GeneratedProject } from "../utils/codeGenerator";
 import { 
   FileCode, FolderOpen, Copy, Check, Download, Info, ExternalLink, 
-  HelpCircle, BookOpen, ChevronDown, CheckSquare, Layers 
+  BookOpen, Layers 
 } from "lucide-react";
 
 interface CodeExporterProps {
@@ -103,7 +103,7 @@ export default function CodeExporter({
       bullets: [
         "من القائمة اليسرى داخل موقع المطورين، انتقل إلى قسم Bot.",
         "اضغط على زر Reset Token ثم أدخل رمز التحقق إذا طلب منك، وقم بنسخ الرمز الطويل (Token) فوراً.",
-        "⚠️ هام جداً: لا تشارك هذا الرمز مع أي شخص! هذا هو التوكن الذي ستضعه في ملف .env ليتمكن كود البوت من إقلاع السيرفر."
+        "هام جداً: لا تشارك هذا الرمز مع أي شخص! هذا هو التوكن الذي ستضعه في ملف .env ليتمكن كود البوت من إقلاع السيرفر."
       ]
     },
     {
@@ -120,7 +120,7 @@ export default function CodeExporter({
       desc: "الآن حان الوقت لجلب البوت كعضو إلى سيرفر الديسكورد الخاص بك:",
       bullets: [
         "من القائمة اليسرى، اضغط على OAuth2 ثم اختر URL Generator.",
-        "من جدول Scopes، ضع علامة صح ✅ على خيار bot وخيار applications.commands.",
+        "من جدول Scopes، ضع علامة صح على خيار bot وخيار applications.commands.",
         "سيظهر لك جدول جديد بالأسفل لصلاحيات البوت (Bot Permissions)، حدد الصلاحيات الأساسية مثل (Send Messages, Embed Links, Read Message History, Manage Messages).",
         "انسخ الرابط الذي تولد بالأسفل بالكامل، وافتحه في علامة تبويب جديدة بالمتصفح، واختر السيرفر الخاص بك ثم وافق على دخوله!"
       ]
@@ -160,8 +160,8 @@ export default function CodeExporter({
       desc: "Authorize your newly registered bot character to secure a position inside your server.",
       bullets: [
         "Select the OAuth2 tab on the left margin menu, then select URL Generator nested underneath.",
-        "Under Scopes checklist, check: ☑ bot and ☑ applications.commands.",
-        "Under the secondary Bot Permissions checklist, check: ☑ Send Messages, ☑ Embed Links, ☑ Read Message History, and ☑ Manage Messages.",
+        "Under Scopes checklist, check: bot and applications.commands.",
+        "Under the secondary Bot Permissions checklist, check: Send Messages, Embed Links, Read Message History, and Manage Messages.",
         "Copy the generated link at the bottom. Paste it inside a separate internet browser tab, choose a target Discord server, and click Authorize!"
       ]
     }
@@ -288,7 +288,7 @@ export default function CodeExporter({
           <div className="text-right">
             <h3 className="text-sm font-bold text-slate-200 flex items-center justify-start md:justify-end gap-1.5 flex-row-reverse">
               <BookOpen className="w-5 h-5 text-indigo-400" />
-              <span>دليل المبتدئين خطوة بخطوة للتشغيل 🚀</span>
+              <span>دليل المبتدئين خطوة بخطوة للتشغيل </span>
             </h3>
             <p className="text-[11px] text-slate-400 mt-1">كيف تقوم بتشغيل كود البوت أو تعديل موقع لوحة التحكم وتنزيله على جهازك بسهولة تامة</p>
           </div>
@@ -303,7 +303,7 @@ export default function CodeExporter({
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span>🤖 تشغيل كود البوت</span>
+              <span> تشغيل كود البوت</span>
             </button>
             <button
               onClick={() => setActiveGuide("website")}
@@ -313,7 +313,7 @@ export default function CodeExporter({
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span>🖥️ تشغيل الموقع بالكامل</span>
+              <span> تشغيل الموقع بالكامل</span>
             </button>
           </div>
         </div>
@@ -323,7 +323,7 @@ export default function CodeExporter({
           <div className="space-y-6 text-right animate-fadeIn">
             {/* Quick Overview */}
             <div className="p-4 bg-indigo-950/20 rounded-xl border border-indigo-900/40 text-xs text-slate-300 leading-relaxed">
-              <p className="font-bold text-indigo-400 mb-1">💡 فكرة تشغيل البوت:</p>
+              <p className="font-bold text-indigo-400 mb-1"> فكرة تشغيل البوت:</p>
               الكود الذي أمامك بالأعلى هو المحرك الفعلي لبوت الديسكورد الخاص بك (مكتوب بـ <strong>Discord.js v14</strong>). لتشغيله في سيرفرك الحقيقي، ستقوم بنسخ هذه الملفات ووضعها في مجلد على كمبيوترك الخاص وتشغيلها باستخدام بيئة <strong>Node.js</strong>.
             </div>
 
@@ -350,7 +350,7 @@ export default function CodeExporter({
             {/* Run Local Bot Commands Setup */}
             <div className="p-5 bg-slate-950 border border-slate-850 rounded-xl space-y-4">
               <h4 className="text-xs font-black text-slate-100 border-b border-slate-900 pb-2 flex items-center gap-2 flex-row-reverse">
-                <span className="p-1 bg-emerald-500/10 rounded text-emerald-400 font-bold">🔨 خطوة التشغيل الفعلي على كمبيوترك</span>
+                <span className="p-1 bg-emerald-500/10 rounded text-emerald-400 font-bold"> خطوة التشغيل الفعلي على كمبيوترك</span>
               </h4>
 
               <div className="space-y-3 text-right text-[11px] text-slate-400 font-sans">
@@ -359,7 +359,7 @@ export default function CodeExporter({
                 <p>3. قم بتحميل الملفات المعروضة في القائمة اليسرى بالأعلى وضعها جميعاً داخل هذا المجلد:</p>
                 
                 <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-[10px] font-mono text-left space-y-1 my-2">
-                  <div>📁 my-discord-bot/</div>
+                  <div> my-discord-bot/</div>
                   <div className="pl-4">├── index.js      {"<-"} (انسخ ولصق كود هذا الملف)</div>
                   <div className="pl-4">├── config.json   {"<-"} (انسخ ولصق كود الكوفنج)</div>
                   <div className="pl-4">├── .env          {"<-"} (ضع فيه التوكن والـ Client ID الخاص بك)</div>
@@ -383,7 +383,7 @@ export default function CodeExporter({
                 </div>
 
                 <div className="p-3.5 bg-indigo-500/5 rounded-lg border border-indigo-500/10 text-[10px] text-slate-400 mt-2">
-                  💡 **الاستضافة السحابية المجانية (للعمل دون انقطاع):** إذا أردت أن يعمل البوت حتى لو أغلقت كمبيوترك، يمكنك رفع هذه الملفات إلى مستودع <strong>GitHub</strong> وربطه بمواقع استضافة مجانية لبوتات الديسكورد مثل <strong>Render.com</strong> أو <strong>Railway.app</strong>!
+                   **الاستضافة السحابية المجانية (للعمل دون انقطاع):** إذا أردت أن يعمل البوت حتى لو أغلقت كمبيوترك، يمكنك رفع هذه الملفات إلى مستودع <strong>GitHub</strong> وربطه بمواقع استضافة مجانية لبوتات الديسكورد مثل <strong>Render.com</strong> أو <strong>Railway.app</strong>!
                 </div>
               </div>
             </div>
@@ -395,13 +395,13 @@ export default function CodeExporter({
           <div className="space-y-6 text-right animate-fadeIn">
             {/* Quick Website Overview */}
             <div className="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-xs text-slate-300 leading-relaxed">
-              <p className="font-bold text-emerald-400 mb-1">💡 تشغيل هذا الموقع بالكامل على جهازك (المحاكي ولوحة التحكم):</p>
+              <p className="font-bold text-emerald-400 mb-1"> تشغيل هذا الموقع بالكامل على جهازك (المحاكي ولوحة التحكم):</p>
               هذا الموقع مبني كلياً كبرنامج ويب ديناميكي متكامل باستخدام لغة <strong>React (TypeScript)</strong> مع أداة البناء الفائقة <strong>Vite</strong> وستايل <strong>Tailwind CSS</strong>. يمكنك تشغيل وتخصيص الموقع بالكامل محلياً على جهازك لتعديله كما تحب ومشاركته مع أصدقائك.
             </div>
 
             {/* Run Website Steps */}
             <div className="bg-slate-950 border border-slate-850 rounded-xl p-5 space-y-4">
-              <h4 className="text-xs font-black text-slate-100 border-b border-slate-900 pb-2">💻 خطوات تنزيل وتشغيل الموقع خطوة بخطوة</h4>
+              <h4 className="text-xs font-black text-slate-100 border-b border-slate-900 pb-2"> خطوات تنزيل وتشغيل الموقع خطوة بخطوة</h4>
               
               <div className="space-y-3.5 text-[11px] text-slate-400 font-sans leading-relaxed">
                 <div>

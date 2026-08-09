@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ServerLog } from "../types";
-import { Terminal, RefreshCw, Cpu, Activity, Database, AlertCircle, Sparkles } from "lucide-react";
+import { Terminal, Cpu, Activity, Database, AlertCircle, Sparkles } from "lucide-react";
 
 interface BotDashboardProps {
   logs: ServerLog[];
@@ -46,7 +46,7 @@ export default function BotDashboard({ logs, setLogs, commandsCount }: BotDashbo
         id: crypto.randomUUID(),
         timestamp: new Date().toLocaleTimeString(),
         type: "info",
-        message: "🧹 Terminal console buffer cleared out by developer."
+        message: "Terminal console buffer cleared out by developer."
       }
     ]);
   };
